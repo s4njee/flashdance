@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Recto
+GenericName=Flashcards
+Comment=Study flashcards with spaced repetition
+Exec=recto %f
+Icon=dev.recto.app
+Categories=Education;Languages;
+Keywords=study;learn;memorise;anki;srs;
+MimeType=application/vnd.recto.archive;application/vnd.anki.apkg;
+StartupNotify=true
+StartupWMClass=dev-recto-desktop-MainKt

@@ -1,0 +1,21 @@
+# Over the tarball that `./gradlew :apps:desktop:linuxTarball` makes. Put both in one folder and run makepkg.
+# shellcheck disable=SC2034,SC2154
+pkgname=recto
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Study flashcards with spaced repetition'
+arch=('x86_64')
+# Until the owner has chosen one.
+license=('LicenseRef-proprietary')
+depends=('alsa-lib' 'fontconfig' 'freetype2' 'hicolor-icon-theme' 'libglvnd' 'libx11' 'libxext' 'libxi'
+    'libxrender' 'libxtst')
+optdepends=('org.freedesktop.secrets: keeps the password for syncing in the keyring')
+# Its Java runtime comes along, already without what is not used.
+options=('!strip' '!debug')
+source=("recto-$pkgver-linux-x64.tar.gz")
+# The release fills it in.
+sha256sums=('SKIP')
+
+package() {
+    DESTDIR="$pkgdir" "recto-$pkgver-linux-x64/install.sh" /usr
+}

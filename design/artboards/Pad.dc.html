@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recto for iPad</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&display=swap">
+<style>
+@font-face{font-family:"Xcalibur Inter";font-weight:400;src:url("/_blob/193bc1f25f8c002cd57805d9e931bb82")}
+@font-face{font-family:"Xcalibur Inter";font-weight:500;src:url("/_blob/3cb872b32f3f129fdd938c420df795a6")}
+@font-face{font-family:"Xcalibur Inter";font-weight:600;src:url("/_blob/1a1065b26d3c9b2593356f1ef931ced2")}
+@font-face{font-family:"Xcalibur OpenMono";font-weight:400;src:url("/_blob/0d1ad516d086dfe07204c41389dfb64d")}
+body{margin:0;background:#040303}
+a{color:#f29b96}a:hover{color:#fafafa}
+.win button,.win input,.win textarea{font:inherit;color:inherit;box-sizing:border-box}
+.win button{border:0;background:transparent;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.win .row:hover{background:rgba(255,255,255,.06)}
+.win .btn{height:28px;padding:0 12px;background:#161414;box-shadow:inset 0 0 0 1px #383636;color:#fafafa;justify-content:center}
+.win .btn:hover{background:#242222}.win .btn:active{background:#2e2c2c}
+.win .pri,.win .pri:hover,.win .pri:active{background:color-mix(in srgb,var(--accent) 88%,#000);box-shadow:none;color:#fff}.win .pri:hover{filter:brightness(1.1)}.win .good,.win .good:hover,.win .good:active{background:#fafafa;box-shadow:none}
+.win button:disabled{color:#5c5c5c;background:#0e0b0b;cursor:default;filter:none;box-shadow:none}.win .row:disabled{background:transparent}
+.win .field{background:#161414;border:1px solid #383636;border-radius:6px;padding:4px 8px;color:#fafafa}
+.win .field::placeholder{color:#aeaeae}
+.win :focus-visible{outline:2px solid #f29b96;outline-offset:1px}.win .quiet:focus{outline:none}
+.win td,.win th{padding:0 8px;height:36px;text-align:left;font-weight:400;border-bottom:1px solid #262323}
+.win .t{border-collapse:separate;border-spacing:0;width:100%}.win .t tbody tr:last-child td{border-bottom:0}.win .t tbody tr:hover td{background:rgba(255,255,255,.04)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.win *{animation:none!important}}
+.win.tp .btn{height:44px;padding:0 16px;font-size:15px;flex-shrink:0}.win ::-webkit-scrollbar{display:none}
+.win.tp *{scrollbar-width:none}
+</style>
+</helmet>
+<div class="win tp" style="--accent: {{accent}}; position: relative; width: {{W}}; height: {{H}}; min-height: 0; box-sizing: border-box; overflow: hidden; padding: 32px 8px 8px; display: flex; gap: 8px; background: #040303; color: #aeaeae; font-family: 'Xcalibur Inter', Inter, 'Noto Sans JP', system-ui, sans-serif; font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums">
+
+<sc-if value="{{sidebar}}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Main" style="width: 248px; flex-shrink: 0; box-sizing: border-box; padding: 8px 4px; overflow: auto; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 8px; padding: 4px 12px; color: #fafafa; font-size: 20px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="14" rx="2.5"></rect><path d="M8 3h10.5A2.5 2.5 0 0 1 21 5.5V17"></path></svg><span>Recto</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<button class="row" onClick="{{goDecks}}" style="height: 44px; padding: 0 12px; gap: 12px; width: 100%; background: {{nav.decks.bg}}; color: {{nav.decks.fg}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"></path></svg>Decks</button>
+<button class="row" onClick="{{goBrowse}}" style="height: 44px; padding: 0 12px; gap: 12px; width: 100%; background: {{nav.browse.bg}}; color: {{nav.browse.fg}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>Browse</button>
+<button class="row" onClick="{{goStats}}" style="height: 44px; padding: 0 12px; gap: 12px; width: 100%; background: {{nav.stats.bg}}; color: {{nav.stats.fg}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-6M12 20V4M19 20v-9"></path></svg>Statistics</button>
+<button class="row" onClick="{{goAdd}}" style="height: 44px; padding: 0 12px; gap: 12px; width: 100%; background: {{nav.add.bg}}; color: {{nav.add.fg}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add card</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="padding: 0 12px 4px; font-weight: 500">Study</div><sc-for list="{{deckRows}}" as="d" hint-placeholder-count="6"><button class="row" onClick="{{d.study}}" aria-label="{{d.aria}}" style="height: 44px; padding: 0 12px 0 {{d.touchPad}}; width: 100%"><span style="flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis">{{d.name}}</span><span style="color: #808080">{{d.total}}</span></button></sc-for></div>
+</nav>
+</sc-if>
+
+<main style="flex: 1; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; background: #0c0909; border: 1px solid #2f2c2c; border-radius: 10px; overflow: hidden">
+
+<sc-if value="{{is.decks}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; min-height: 0; overflow: auto; padding: 24px; display: flex; flex-direction: column; gap: 24px">
+<section style="flex-shrink: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 8px"><h1 style="margin: 0; flex: 1; font-size: 28px; line-height: 36px; font-weight: 600; color: #fafafa">{{headline}}</h1><button class="btn" onClick="{{openNewDeck}}">New deck…</button><button class="btn pri" onClick="{{studyAll}}" disabled="{{noneDue}}">Study all</button></div>
+<div aria-hidden="true" style="display: flex; gap: 2px; height: 8px; border-radius: 9999px; overflow: hidden; background: #282626"><div style="flex: {{all.n}} 0 0; background: #9e99f7"></div><div style="flex: {{all.l}} 0 0; background: #f2cf76"></div><div style="flex: {{all.r}} 0 0; background: #65d9eb"></div></div>
+<div style="display: flex; gap: 24px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #9e99f7"></span>New <span style="color: #fafafa">{{all.n}}</span></span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #f2cf76"></span>Learning <span style="color: #fafafa">{{all.l}}</span></span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #65d9eb"></span>Review <span style="color: #fafafa">{{all.r}}</span></span></div>
+</section>
+<section style="flex-shrink: 0">
+<table class="t"><thead><tr><th scope="col" style="width: 42%; height: 32px; color: #808080">Deck</th><th scope="col" style="width: 11%; height: 32px; color: #808080; text-align: right">New</th><th scope="col" style="width: 13%; height: 32px; color: #808080; text-align: right">Learning</th><th scope="col" style="width: 12%; height: 32px; color: #808080; text-align: right">Review</th><th scope="col" style="width: 22%; height: 32px"><br></th></tr></thead>
+<tbody><sc-for list="{{deckRows}}" as="d" hint-placeholder-count="6"><tr><td style="height: 56px; font-size: 17px; color: #fafafa"><span style="padding-left: {{d.pad}}">{{d.name}}</span></td><td style="height: 56px; text-align: right; color: {{d.nc}}">{{d.n}}</td><td style="height: 56px; text-align: right; color: {{d.lc}}">{{d.l}}</td><td style="height: 56px; text-align: right; color: {{d.rc}}">{{d.r}}</td><td style="height: 56px; text-align: right"><button class="btn" onClick="{{d.study}}" disabled="{{d.done}}" aria-label="{{d.aria}}" style="min-width: 80px">{{d.action}}</button></td></tr></sc-for></tbody></table>
+<sc-if value="{{newDeckOpen}}" hint-placeholder-val="{{ false }}"><form onSubmit="{{createDeck}}" style="display: flex; gap: 8px; padding: 12px 8px 0"><input class="field" aria-label="Deck name" placeholder="Deck name" value="{{newDeck}}" onChange="{{typeNewDeck}}" style="flex: 1; min-width: 0; height: 44px; padding: 0 12px; font-size: 17px"><button class="btn pri" type="submit">Create</button><button class="btn" type="button" onClick="{{closeNewDeck}}">Cancel</button></form></sc-if>
+</section>
+<section style="flex-shrink: 0; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; align-items: baseline; justify-content: space-between"><h2 style="margin: 0; font-size: 15px; font-weight: 500; color: #fafafa">Reviews per day</h2><span style="font-size: 13px; color: #808080">Sample history up to yesterday</span></div>
+<div role="img" aria-label="Reviews per day over the last 36 weeks" style="display: grid; grid-auto-flow: column; grid-template-rows: 16px repeat(7, 14px); grid-auto-columns: minmax(0, 1fr); gap: 3px"><sc-for list="{{heat}}" as="h" hint-placeholder-count="288"><div title="{{h.tip}}" style="border-radius: 3px; background: {{h.bg}}; font-size: 12px; line-height: 14px; color: #808080; white-space: nowrap; box-shadow: {{h.ring}}">{{h.text}}</div></sc-for></div></section>
+</div>
+</sc-if>
+
+<sc-if value="{{is.study}}" hint-placeholder-val="{{ false }}">
+<header style="height: 60px; flex-shrink: 0; padding: 0 12px; display: flex; align-items: center; gap: 4px"><button class="row" onClick="{{goDecks}}" style="height: 44px; padding: 0 12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg>Decks</button><span style="flex: 1; font-size: 17px; color: #fafafa; font-weight: 500">{{studyName}}</span><button class="row" onClick="{{undo}}" disabled="{{noUndo}}" style="height: 44px; padding: 0 12px">Undo</button><sc-if value="{{hasCard}}" hint-placeholder-val="{{ true }}"><button class="row" onClick="{{editCurrent}}" style="height: 44px; padding: 0 12px">Edit</button><button class="row" onClick="{{suspendCurrent}}" style="height: 44px; padding: 0 12px">Suspend</button></sc-if></header>
+<div role="progressbar" aria-label="Session progress" aria-valuenow="{{pct}}" style="height: 3px; flex-shrink: 0; background: #2f2c2c"><div style="height: 3px; width: {{pctW}}; background: var(--accent); transition: width .2s"></div></div>
+<div class="quiet" ref="{{studyRef}}" tabindex="-1" onKeyDown="{{keys}}" style="flex: 1; min-height: 0; box-sizing: border-box; padding: 24px; display: flex; flex-direction: {{studyDir}}; gap: 24px">
+<sc-if value="{{hasCard}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{rails}}" hint-placeholder-val="{{ true }}"><div style="width: 132px; flex-shrink: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding-bottom: 16px"><sc-for list="{{leftGrades}}" as="g" hint-placeholder-count="2"><button class="{{g.cls}}" onClick="{{g.go}}" style="height: 96px; border-radius: 10px; flex-direction: column; gap: 4px; font-size: 20px; font-weight: 500; color: {{g.fg}}"><span>{{g.label}}</span><span style="font-size: 13px; font-weight: 400; color: {{g.sub}}">{{g.when}}</span></button></sc-for></div></sc-if>
+<div style="flex: 1; min-width: 0; min-height: 0; position: relative; padding-bottom: 16px; display: flex">
+<div aria-hidden="true" style="position: absolute; inset: 16px 28px 0; border-radius: 10px; background: #0e0b0b; border: 1px solid #262323; opacity: {{stack2}}"></div>
+<div aria-hidden="true" style="position: absolute; inset: 16px 14px 8px; border-radius: 10px; background: #110e0e; border: 1px solid #2b2828; opacity: {{stack1}}"></div>
+<article style="position: relative; flex: 1; min-width: 0; box-sizing: border-box; padding: 24px 40px 32px; display: flex; flex-direction: column; background: #161414; border: 1px solid #2f2c2c; border-radius: 10px; text-align: center">
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 9999px; background: {{cur.dot}}"></span>{{cur.kind}}</span><span>{{cur.deckName}}</span></div>
+<div style="flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column"><div style="margin: auto 0; display: flex; flex-direction: column; gap: 32px">
+<sc-if value="{{cur.basic}}" hint-placeholder-val="{{ true }}"><div style="font-size: {{cur.bigSize}}; line-height: 1.3; color: #fafafa; text-wrap: balance; overflow-wrap: anywhere">{{cur.front}}</div></sc-if>
+<sc-if value="{{cur.cloze}}" hint-placeholder-val="{{ false }}"><div style="font-size: 28px; line-height: 1.6; color: #fafafa; text-wrap: balance">{{cur.pre}}<span style="padding: 2px 10px; border-radius: 6px; background: #2e2c2c; color: #f29b96">{{cur.gapShown}}</span>{{cur.post}}</div></sc-if>
+<sc-if value="{{showBack}}" hint-placeholder-val="{{ false }}"><div style="border-top: 1px solid #2e2c2c; padding-top: 32px; display: flex; flex-direction: column; gap: 12px; animation: rise .18s ease-out"><div style="font-size: 28px; line-height: 36px; font-weight: 600; color: #fafafa; text-wrap: balance">{{cur.back}}</div><div style="font-size: 20px; line-height: 28px; text-wrap: balance">{{cur.note}}</div></div></sc-if>
+</div></div>
+</article>
+</div>
+<sc-if value="{{rails}}" hint-placeholder-val="{{ true }}"><div style="width: 132px; flex-shrink: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding-bottom: 16px"><sc-if value="{{hidden}}" hint-placeholder-val="{{ false }}"><button class="btn pri" onClick="{{reveal}}" style="height: 204px; border-radius: 10px; font-size: 20px; line-height: 26px; font-weight: 500; white-space: normal">Show answer</button></sc-if><sc-for list="{{rightGrades}}" as="g" hint-placeholder-count="2"><button class="{{g.cls}}" onClick="{{g.go}}" style="height: 96px; border-radius: 10px; flex-direction: column; gap: 4px; font-size: 20px; font-weight: 500; color: {{g.fg}}"><span>{{g.label}}</span><span style="font-size: 13px; font-weight: 400; color: {{g.sub}}">{{g.when}}</span></button></sc-for></div></sc-if>
+<sc-if value="{{barHidden}}" hint-placeholder-val="{{ false }}"><button class="btn pri" onClick="{{reveal}}" style="height: 80px; flex-shrink: 0; border-radius: 10px; font-size: 20px; font-weight: 500">Show answer</button></sc-if>
+<sc-if value="{{barShown}}" hint-placeholder-val="{{ false }}"><div style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px"><sc-for list="{{grades}}" as="g" hint-placeholder-count="4"><button class="{{g.cls}}" onClick="{{g.go}}" style="height: 80px; border-radius: 10px; flex-direction: column; gap: 4px; font-size: 20px; font-weight: 500; color: {{g.fg}}"><span>{{g.label}}</span><span style="font-size: 13px; font-weight: 400; color: {{g.sub}}">{{g.when}}</span></button></sc-for></div></sc-if>
+</sc-if>
+<sc-if value="{{finished}}" hint-placeholder-val="{{ false }}"><div style="margin: auto; max-width: 480px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; animation: rise .18s ease-out"><h1 style="margin: 0; font-size: 28px; line-height: 36px; font-weight: 600; color: #fafafa; text-wrap: balance">{{doneTitle}}</h1><p style="margin: 0; font-size: 17px; line-height: 24px">{{doneText}}</p><button class="btn pri" onClick="{{goDecks}}">Back to decks</button></div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.browse}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<div style="padding: 12px 12px 8px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #2f2c2c"><input class="field" type="search" aria-label="Search cards" placeholder="Search cards, decks and tags" value="{{query}}" onChange="{{search}}" style="height: 44px; width: 100%; padding: 0 12px; font-size: 17px"><div role="group" aria-label="Card state" style="display: flex; gap: 2px; overflow-x: auto"><sc-for list="{{filters}}" as="f" hint-placeholder-count="5"><button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="flex-shrink: 0; height: 44px; padding: 0 12px; background: {{f.bg}}; color: {{f.fg}}">{{f.name}}</button></sc-for></div></div>
+<div style="flex: 1; min-height: 0; overflow: auto; padding: 8px"><sc-for list="{{rows}}" as="r" hint-placeholder-count="20"><button class="row" onClick="{{r.pick}}" style="width: 100%; height: 60px; padding: 0 12px; gap: 12px; background: {{r.bg}}"><span style="width: 8px; height: 8px; flex-shrink: 0; border-radius: 9999px; background: {{r.dot}}"></span><span style="flex: 1; min-width: 0; text-align: left"><span style="display: block; overflow: hidden; text-overflow: ellipsis; font-size: 17px; line-height: 24px; color: #fafafa">{{r.front}}</span><span style="display: block; font-size: 13px; line-height: 18px">{{r.kind}} · {{r.deckName}}</span></span><span style="font-size: 13px">{{r.dueText}}</span></button></sc-for><sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 48px 16px; text-align: center">No cards match. Try fewer words or another state.</p></sc-if></div>
+</div>
+<sc-if value="{{sel}}" hint-placeholder-val="{{ true }}">
+<aside aria-label="Selected card" style="flex: 1; min-width: 0; box-sizing: border-box; overflow: auto; border-left: 1px solid #2f2c2c; padding: 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="flex: 1; min-height: 320px; box-sizing: border-box; padding: 32px 24px; display: flex; flex-direction: column; justify-content: center; gap: 24px; background: #161414; border: 1px solid #2f2c2c; border-radius: 10px; text-align: center">
+<sc-if value="{{sel.basic}}" hint-placeholder-val="{{ true }}"><div style="font-size: {{sel.size}}; line-height: 1.35; color: #fafafa; text-wrap: balance">{{sel.front}}</div><div style="border-top: 1px solid #2e2c2c; padding-top: 24px; font-size: 20px; line-height: 28px; font-weight: 600; color: #fafafa; text-wrap: balance">{{sel.back}}</div></sc-if>
+<sc-if value="{{sel.cloze}}" hint-placeholder-val="{{ false }}"><div style="font-size: 24px; line-height: 1.6; color: #fafafa">{{sel.pre}}<span style="padding: 2px 8px; border-radius: 6px; background: #2e2c2c; color: #f29b96">{{sel.gap}}</span>{{sel.post}}</div></sc-if>
+<div style="font-size: 17px; line-height: 24px">{{sel.note}}</div></div>
+<dl style="margin: 0; display: grid; grid-template-columns: 96px 1fr; gap: 8px"><dt>Tags</dt><dd style="margin: 0; color: #fafafa">{{sel.tagText}}</dd><dt>Ease</dt><dd style="margin: 0; color: #fafafa">{{sel.easeText}}</dd><dt>Lapses</dt><dd style="margin: 0; color: #fafafa">{{sel.lapses}}</dd></dl>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><button class="btn" onClick="{{editSel}}">Edit</button><button class="btn" onClick="{{suspendSel}}">{{sel.susText}}</button><button class="btn" onClick="{{deleteSel}}" style="color: #f17471">Delete</button></div>
+</aside>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.add}}" hint-placeholder-val="{{ false }}">
+<header style="height: 60px; flex-shrink: 0; padding: 0 12px 0 24px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #2f2c2c"><h1 style="margin: 0; flex: 1; font-size: 17px; font-weight: 500; color: #fafafa">{{formTitle}}</h1><button class="btn" onClick="{{goBrowse}}">Close</button><button class="btn pri" onClick="{{save}}" disabled="{{cantSave}}">{{saveText}}</button></header>
+<div style="flex: 1; min-height: 0; overflow: auto; padding: 24px; display: flex; flex-direction: {{formDir}}; gap: 24px">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div role="group" aria-label="Card type" style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 2px; border-radius: 8px; background: #161414"><sc-for list="{{types}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="height: 44px; justify-content: center; background: {{t.bg}}; color: {{t.fg}}">{{t.name}}</button></sc-for></div><span style="font-size: 13px">{{typeHelp}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span id="td" style="color: #dbdbdb; font-weight: 500">Deck</span><div role="group" aria-labelledby="td" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{deckPicks}}" as="t" hint-placeholder-count="5"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="height: 44px; padding: 0 14px; background: {{t.bg}}; color: {{t.fg}}">{{t.name}}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="tf" style="color: #dbdbdb; font-weight: 500">{{frontLabel}}</label><textarea id="tf" class="field" rows="3" value="{{form.front}}" onChange="{{setFront}}" style="width: 100%; padding: 10px 12px; resize: none; font-size: 17px; line-height: 24px"></textarea><sc-if value="{{dup}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #f2cf76">Duplicate: {{dup}} already has a card with this text.</span></sc-if></div>
+<sc-if value="{{needsBack}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 6px"><label for="tb" style="color: #dbdbdb; font-weight: 500">Back</label><textarea id="tb" class="field" rows="3" value="{{form.back}}" onChange="{{setBack}}" style="width: 100%; padding: 10px 12px; resize: none; font-size: 17px; line-height: 24px"></textarea></div></sc-if>
+<div style="display: flex; gap: 12px"><div style="flex: 2; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="tn" style="color: #dbdbdb; font-weight: 500">Note</label><input id="tn" class="field" value="{{form.note}}" onChange="{{setNote}}" style="height: 44px; width: 100%; padding: 0 12px; font-size: 17px"></div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="tg" style="color: #dbdbdb; font-weight: 500">Tags</label><input id="tg" class="field" value="{{form.tags}}" onChange="{{setTags}}" style="height: 44px; width: 100%; padding: 0 12px; font-size: 17px"></div></div>
+</div>
+<div aria-label="Preview" style="flex: 1 1 0; min-width: 0; min-height: 320px; box-sizing: border-box; padding: 32px 24px; display: flex; flex-direction: column; justify-content: center; gap: 24px; background: #161414; border: 1px solid #2f2c2c; border-radius: 10px; text-align: center; overflow-wrap: anywhere">
+<sc-if value="{{pv.basic}}" hint-placeholder-val="{{ true }}"><div style="font-size: {{pv.size}}; line-height: 1.3; color: {{pv.fc}}; text-wrap: balance">{{pv.front}}</div><div style="border-top: 1px solid #2e2c2c; padding-top: 24px; font-size: 20px; line-height: 28px; font-weight: 600; color: {{pv.bc}}; text-wrap: balance">{{pv.back}}</div></sc-if>
+<sc-if value="{{pv.cloze}}" hint-placeholder-val="{{ false }}"><div style="font-size: 24px; line-height: 1.6; color: #fafafa; text-wrap: balance">{{pv.pre}}<span style="padding: 2px 10px; border-radius: 6px; background: #2e2c2c; color: #f29b96">{{pv.gap}}</span>{{pv.post}}</div></sc-if>
+<div style="font-size: 17px; line-height: 24px">{{pv.note}}</div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{is.stats}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow: auto; padding: 24px; display: flex; flex-direction: column; gap: 40px">
+<h1 style="margin: 0; font-size: 28px; line-height: 36px; font-weight: 600; color: #fafafa">Statistics</h1>
+<div style="display: grid; grid-template-columns: repeat({{tileCols}}, minmax(0, 1fr)); gap: 24px"><sc-for list="{{tiles}}" as="t" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 4px"><span>{{t.label}}</span><span style="font-size: 28px; line-height: 36px; font-weight: 600; color: #fafafa">{{t.value}}</span><span style="font-size: 13px; line-height: 18px; color: #808080">{{t.help}}</span></div></sc-for></div>
+<section style="display: flex; flex-direction: column; gap: 16px"><h2 style="margin: 0; font-size: 15px; font-weight: 500; color: #fafafa">Reviews due, next 14 days</h2><div style="display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 6px; height: 210px"><sc-for list="{{forecast}}" as="b" hint-placeholder-count="14"><div title="{{b.tip}}" style="display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0"><span style="padding-bottom: 4px; font-size: 13px; color: #fafafa">{{b.n}}</span><div style="width: 100%; max-width: 40px; height: {{b.h}}; border-radius: 4px 4px 0 0; background: #aeaeae"></div><span style="width: 100%; border-top: 1px solid #454545; padding-top: 4px; font-size: 12px; text-align: center; color: #808080">{{b.day}}</span></div></sc-for></div></section>
+<section style="display: flex; flex-direction: column; gap: 16px"><h2 style="margin: 0; font-size: 15px; font-weight: 500; color: #fafafa">Cards by state</h2><sc-for list="{{states}}" as="s" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 96px 1fr 32px; gap: 12px; align-items: center"><span>{{s.name}}</span><div style="height: 8px; border-radius: 9999px; background: #282626"><div style="height: 8px; width: {{s.w}}; border-radius: 9999px; background: {{s.c}}"></div></div><span style="text-align: right; color: #fafafa">{{s.n}}</span></div></sc-for></section>
+<section style="display: flex; flex-direction: column"><h2 style="margin: 0 0 4px; font-size: 15px; font-weight: 500; color: #fafafa">Hardest cards</h2><sc-for list="{{hard}}" as="h" hint-placeholder-count="5"><div style="height: 48px; display: grid; grid-template-columns: 1fr 88px 88px; align-items: center; border-bottom: 1px solid #262323"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fafafa">{{h.front}}</span><span style="text-align: right">{{h.lapseText}}</span><span style="text-align: right">{{h.easeText}} ease</span></div></sc-for></section>
+</div>
+</sc-if>
+</main>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; right: 24px; bottom: 24px; height: 48px; padding: 0 4px 0 16px; display: flex; align-items: center; gap: 16px; background: #282626; border-radius: 10px; box-shadow: 0 8px 16px rgba(0,0,0,.3); color: #fafafa"><span>{{toast}}</span><button onClick="{{undo}}" style="height: 44px; padding: 0 12px; color: #f29b96">Undo</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["decks","study","browse","add","stats"],"default":"decks"},"answered":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#e5484d","options":["#e5484d","#3b5cf6","#9b59d0","#3fa94f"]},"portrait":{"editor":"boolean","default":false},"$preview":{"width":1194,"height":834}}'>
+const INK = { new: '#9e99f7', learning: '#f2cf76', review: '#65d9eb', suspended: '#808080' };
+const KIND = { new: 'New', learning: 'Learning', review: 'Review', suspended: 'Suspended' };
+const DECKS = [
+  { id: 'ja', name: 'Japanese' }, { id: 'jv', name: 'Vocabulary', parent: 'ja' }, { id: 'jk', name: 'Kanji', parent: 'ja' },
+  { id: 'rs', name: 'Rust' }, { id: 'an', name: 'Anatomy' }, { id: 'wc', name: 'World capitals' }
+];
+// deck, front, back, note, state, interval (days), due (days from today), ease, lapses, tags
+const SEED = [
+  ['jv', '懐かしい', 'nostalgic, fondly remembered', 'なつかしい · natsukashii', 'review', 12, 0, 2.3, 1, 'adjective'],
+  ['jv', '図書館', 'library', 'としょかん · toshokan', 'review', 31, 0, 2.5, 0, 'noun place'],
+  ['jv', '猫', 'cat', 'ねこ · neko', 'review', 64, 9, 2.65, 0, 'noun animal'],
+  ['jv', '約束', 'promise', 'やくそく · yakusoku', 'learning', 0, 0, 2.5, 0, 'noun'],
+  ['jv', '天気', 'weather', 'てんき · tenki', 'review', 18, 3, 2.5, 0, 'noun'],
+  ['jv', '急ぐ', 'to hurry', 'いそぐ · isogu', 'new', 0, 0, 2.5, 0, 'verb'],
+  ['jk', '森', 'forest', 'シン · もり', 'review', 9, 0, 2.5, 0, 'nature'],
+  ['jk', '休', 'rest', 'キュウ · やす（む）. A person beside a tree.', 'review', 22, 1, 2.5, 0, 'nature'],
+  ['jk', '明', 'bright', 'メイ · あか（るい）. The sun beside the moon.', 'review', 5, 2, 2.15, 2, 'nature'],
+  ['jk', '海', 'sea', 'カイ · うみ', 'new', 0, 0, 2.5, 0, 'nature'],
+  ['jk', '語', 'word, language', 'ゴ · かた（る）', 'new', 0, 0, 2.5, 0, 'speech'],
+  ['rs', 'What does the ? operator do with an Err?', 'Returns it early from the function', 'The error is converted with From::from on the way out.', 'review', 14, 0, 2.5, 0, 'errors'],
+  ['rs', 'Which trait lets a type be shared by reference between threads?', 'Sync', 'T is Sync exactly when &T is Send.', 'review', 6, 0, 1.95, 3, 'concurrency'],
+  ['rs', 'Rc<T> or Arc<T>: which one can cross threads?', 'Arc<T>', 'Its reference count is atomic. It is Send when T is Send and Sync.', 'review', 40, 5, 2.5, 0, 'concurrency'],
+  ['rs', 'At any moment a value can have many shared references or one [[mutable reference]], never both.', '', 'The borrow checker enforces this at compile time.', 'learning', 0, 0, 2.5, 0, 'borrowing'],
+  ['rs', 'What does Option::take leave behind?', 'None', 'It moves the value out and puts None in its place.', 'new', 0, 0, 2.5, 0, 'option'],
+  ['an', 'Which nerve controls the diaphragm?', 'The phrenic nerve', 'It arises from C3, C4 and C5.', 'review', 25, 0, 2.5, 0, 'nerves'],
+  ['an', 'How many carpal bones are in one wrist?', 'Eight', 'Two rows of four.', 'review', 48, 12, 2.6, 0, 'bones'],
+  ['an', 'What is the longest bone in the body?', 'The femur', '', 'review', 90, 7, 2.7, 0, 'bones'],
+  ['an', 'Insulin is made by the [[beta cells]] of the pancreas.', '', 'They sit in the islets of Langerhans.', 'review', 8, 1, 2.2, 1, 'endocrine'],
+  ['an', 'Which valve sits between the left atrium and left ventricle?', 'The mitral valve', 'Also called the bicuspid valve.', 'new', 0, 0, 2.5, 0, 'heart'],
+  ['wc', 'What is the capital of Kazakhstan?', 'Astana', '', 'review', 4, 0, 1.8, 4, 'asia'],
+  ['wc', 'What is the capital of Bhutan?', 'Thimphu', '', 'review', 11, 0, 2.35, 1, 'asia'],
+  ['wc', 'What is the capital of Slovenia?', 'Ljubljana', '', 'review', 27, 3, 2.5, 0, 'europe'],
+  ['wc', 'What is the capital of Burkina Faso?', 'Ouagadougou', '', 'review', 7, 1, 2.1, 2, 'africa'],
+  ['wc', 'What is the capital of New Zealand?', 'Wellington', '', 'review', 55, 10, 2.6, 0, 'oceania'],
+  ['wc', 'What is the capital of Canada?', 'Ottawa', '', 'review', 33, 4, 2.5, 0, 'americas']
+].map((a, i) => ({ id: i + 1, deck: a[0], front: a[1], back: a[2], note: a[3], state: a[4], ivl: a[5], due: a[6], ease: a[7], lapses: a[8], tags: a[9], step: 0, off: false }));
+const BLANK = { type: 'Basic', deck: 'jv', front: '', back: '', note: '', tags: '' };
+const isDue = (c) => !c.off && (c.state !== 'review' || c.due <= 0);
+const kindOf = (c) => (c.off ? 'suspended' : c.state);
+const span = (d) => (d >= 365 ? plural(Number((d / 365).toFixed(1)), 'year') : d >= 30 ? plural(Number((d / 30).toFixed(1)), 'month') : d + (d === 1 ? ' day' : ' days'));
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const face = (c) => {
+  const m = /^([\s\S]*?)\[\[([\s\S]+?)\]\]([\s\S]*)$/.exec(c.front);
+  const glyph = /[\u3040-\u9fff]/.test(c.front) && c.front.length < 8;
+  return { ...c, cloze: !!m, basic: !m, pre: m ? m[1] : '', gap: m ? m[2] : '', post: m ? m[3] : '', size: glyph ? '72px' : c.front.length > 90 ? '20px' : '28px', smallSize: glyph ? '48px' : '16px', touchSize: glyph ? '56px' : '20px', bigSize: glyph ? '120px' : '28px' };
+};
+const plain = (c) => c.front.replace('[[', '').replace(']]', '');
+// SM-2 style scheduling: 1 and 10 minute learning steps, then days.
+const schedule = (c, g) => {
+  if (c.state !== 'review') {
+    if (g === 0) return { state: 'learning', step: 0, mins: 1 };
+    if (g === 1) return { state: 'learning', step: c.step, mins: 6 };
+    if (g === 2 && c.step < 1) return { state: 'learning', step: 1, mins: 10 };
+    const ivl = g === 2 ? Math.max(1, c.ivl) : Math.max(4, c.ivl + 1);
+    return { state: 'review', step: 0, ivl, due: ivl };
+  }
+  if (g === 0) return { state: 'learning', step: 1, mins: 10, ivl: Math.max(1, Math.round(c.ivl * 0.2)), ease: Math.max(1.3, c.ease - 0.2), lapses: c.lapses + 1 };
+  const hard = Math.max(c.ivl + 1, Math.round(c.ivl * 1.2)), good = Math.max(hard + 1, Math.round(c.ivl * c.ease)), easy = Math.max(good + 1, Math.round(c.ivl * c.ease * 1.3));
+  const ivl = [0, hard, good, easy][g];
+  return { state: 'review', step: 0, ivl, due: ivl, ease: Math.max(1.3, c.ease + [0, -0.15, 0, 0.15][g]) };
+};
+const HIST = (() => { let s = 7; const out = []; for (let i = 0; i < 260; i++) { s = (s * 16807) % 2147483647; const r = s / 2147483647; out.push(r < 0.14 ? 0 : Math.round(6 + r * 34)); } return out; })();
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const view = props.view || 'decks';
+    this.studyRef = (el) => { this.el = el; };
+    this.state = { view, cards: SEED, decks: DECKS, deck: view === 'study' ? props.deck || 'ja' : null, queue: view === 'study' ? this.build(SEED, DECKS, props.deck || 'ja') : [], shown: !!props.answered, done: 0, past: [], today: 0, sel: 1, query: '', filter: 'all', sort: 'due', dir: 1, form: BLANK, editing: null, newDeck: '', newDeckOpen: false, toast: '', sheet: !!props.sheet };
+  }
+  componentDidUpdate(prev) {
+    if (prev.view !== this.props.view && this.props.view) { if (this.props.view === 'study') this.study(this.props.deck || 'ja'); else this.setState({ view: this.props.view }); }
+    if (prev.answered !== this.props.answered) this.setState({ shown: !!this.props.answered });
+  }
+  ids(decks, id) { return id === 'all' ? decks.map((d) => d.id) : decks.filter((d) => d.id === id || d.parent === id).map((d) => d.id); }
+  build(cards, decks, id) {
+    const ids = this.ids(decks, id), rank = { learning: 0, review: 1, new: 2 };
+    return cards.filter((c) => ids.includes(c.deck) && isDue(c)).sort((a, b) => rank[a.state] - rank[b.state]).map((c) => c.id);
+  }
+  focus() { if (this.el) this.el.focus({ preventScroll: true }); }
+  study(id) { this.setState((s) => ({ view: 'study', deck: id, queue: this.build(s.cards, s.decks, id), shown: false, done: 0, toast: '' }), () => this.focus()); }
+  go(view) { this.setState({ view, toast: '', sheet: false, editing: null, form: { ...BLANK, deck: this.state.form.deck } }); }
+  snap(s) { return [...s.past.slice(-49), { cards: s.cards, decks: s.decks, queue: s.queue, done: s.done, today: s.today, view: s.view, deck: s.deck, sel: s.sel, shown: s.shown }]; }
+  undo() { this.setState((s) => (s.past.length ? { ...s.past[s.past.length - 1], past: s.past.slice(0, -1), toast: '' } : null), () => { if (this.state.view === 'study') this.focus(); }); }
+  answer(g) {
+    this.setState((s) => {
+      const id = s.queue[0], card = s.cards.find((c) => c.id === id);
+      if (!card || !s.shown) return null;
+      const next = { ...card, ...schedule(card, g) }, queue = s.queue.slice(1), again = next.state === 'learning';
+      if (again) queue.splice(Math.min(3, queue.length), 0, id);
+      return { past: this.snap(s), cards: s.cards.map((c) => (c.id === id ? next : c)), queue, shown: false, done: s.done + (again ? 0 : 1), today: s.today + 1, toast: '' };
+    }, () => this.focus());
+  }
+  suspend(id) {
+    this.setState((s) => {
+      const c = s.cards.find((x) => x.id === id);
+      return { past: this.snap(s), sheet: false, cards: s.cards.map((x) => (x.id === id ? { ...x, off: !x.off } : x)), queue: s.queue.filter((q) => q !== id), shown: false, toast: c.off ? 'Card unsuspended' : 'Card suspended' };
+    });
+  }
+  edit(id) {
+    const c = this.state.cards.find((x) => x.id === id);
+    this.setState({ view: 'add', sheet: false, editing: id, toast: '', form: { type: face(c).cloze ? 'Cloze' : 'Basic', deck: c.deck, front: c.front, back: c.back, note: c.note, tags: c.tags } });
+  }
+  canSave(f) { return !!f.front.trim() && (f.type === 'Cloze' ? /\[\[.+?\]\]/.test(f.front) : !!f.back.trim()); }
+  save() {
+    this.setState((s) => {
+      const f = s.form;
+      if (!this.canSave(f)) return null;
+      const past = this.snap(s), body = { deck: f.deck, front: f.front.trim(), back: f.type === 'Cloze' ? '' : f.back.trim(), note: f.note.trim(), tags: f.tags.trim() };
+      if (s.editing) return { past, cards: s.cards.map((c) => (c.id === s.editing ? { ...c, ...body } : c)), view: 'browse', sel: s.editing, editing: null, form: { ...BLANK, deck: f.deck }, toast: 'Card saved' };
+      const base = { state: 'new', ivl: 0, due: 0, ease: 2.5, lapses: 0, step: 0, off: false }, top = Math.max(0, ...s.cards.map((c) => c.id));
+      const made = [{ ...base, ...body, id: top + 1 }];
+      if (f.type === 'Reversed') made.push({ ...base, ...body, front: body.back, back: body.front, id: top + 2 });
+      return { past, cards: [...s.cards, ...made], sel: top + 1, form: { ...f, front: '', back: '', note: '' }, toast: plural(made.length, 'card') + ' added to ' + s.decks.find((d) => d.id === f.deck).name };
+    });
+  }
+  renderVals() {
+    const s = this.state, name = (id) => (s.decks.find((d) => d.id === id) || {}).name || '';
+    const count = (id) => { const ids = this.ids(s.decks, id), o = { n: 0, l: 0, r: 0, size: 0 }; s.cards.forEach((c) => { if (!ids.includes(c.deck)) return; o.size++; if (isDue(c)) o[c.state === 'new' ? 'n' : c.state === 'learning' ? 'l' : 'r']++; }); o.total = o.n + o.l + o.r; return o; };
+    const pick = (on) => ({ on, bg: on ? '#2e2c2c' : 'transparent', fg: on ? '#fafafa' : '#aeaeae' });
+    const nav = {}; ['decks', 'browse', 'stats', 'add'].forEach((v) => { nav[v] = { bg: s.view === v ? 'rgba(255,255,255,.10)' : '', fg: s.view === v ? '#fafafa' : '#aeaeae' }; });
+    const is = {}; ['decks', 'study', 'browse', 'add', 'stats'].forEach((v) => { is[v] = s.view === v; });
+    const all = count('all');
+    const ordered = s.decks.filter((d) => !d.parent).flatMap((d) => [d, ...s.decks.filter((x) => x.parent === d.id)]);
+    const deckRows = ordered.map((d) => { const c = count(d.id), on = s.view === 'study' && s.deck === d.id, ink = (v) => (v ? '#fafafa' : '#808080'); return { ...d, ...c, pad: d.parent ? '20px' : '0px', touchPad: d.parent ? '32px' : '14px', totalText: c.total ? c.total + ' due' : 'Done', tc: c.total ? '#aeaeae' : '#808080', nc: ink(c.n), lc: ink(c.l), rc: ink(c.r), done: !c.total, action: c.total ? 'Study' : 'Done', aria: (c.total ? 'Study ' : 'Nothing due in ') + d.name, bg: on ? 'rgba(255,255,255,.10)' : '', fg: on ? '#fafafa' : '#aeaeae', study: () => this.study(d.id) }; });
+
+    const now = new Date(), dow = now.getDay(), weeks = 36, heat = [];
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow - (weeks - 1) * 7);
+    let month = -1;
+    for (let w = 0; w < weeks; w++) {
+      const first = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7), m = first.getMonth();
+      heat.push({ text: m !== month && w < weeks - 1 && (w > 0 || first.getDate() < 15) ? first.toLocaleDateString('en-GB', { month: 'short' }) : '', bg: 'transparent', ring: 'none', tip: '' });
+      month = m;
+      for (let d = 0; d < 7; d++) {
+        const ago = (weeks - 1 - w) * 7 + dow - d;
+        if (ago < 0) { heat.push({ text: '', bg: 'transparent', ring: 'none', tip: '' }); continue; }
+        const n = ago === 0 ? s.today : HIST[ago], day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ago);
+        heat.push({ text: '', ring: ago === 0 ? 'inset 0 0 0 1px var(--accent)' : 'none', tip: plural(n, 'review') + ', ' + day.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }), bg: n === 0 ? '#1a1717' : 'color-mix(in srgb, #aeaeae ' + [16, 34, 58, 92][Math.min(3, Math.floor(n / 11))] + '%, #0c0909)' });
+      }
+    }
+
+    const card = s.cards.find((c) => c.id === s.queue[0]), hasCard = !!card;
+    const cur = card ? face(card) : face({ front: '', back: '', note: '' });
+    if (card) Object.assign(cur, { kind: KIND[card.state], dot: INK[card.state], deckName: name(card.deck), gapShown: s.shown ? cur.gap : '…' });
+    const grades = card ? ['Again', 'Hard', 'Good', 'Easy'].map((label, g) => { const n = schedule(card, g); return { label, key: String(g + 1), when: n.state === 'learning' ? plural(n.mins, 'minute') : span(n.ivl), short: n.state === 'learning' ? n.mins + ' min' : span(n.ivl), sub: g === 2 ? '#3a3636' : '#aeaeae', cls: g === 2 ? 'btn good' : 'btn', fg: g === 0 ? '#f17471' : g === 2 ? '#0c0909' : '#fafafa', go: () => this.answer(g) }; }) : [];
+    const studyName = s.deck === 'all' ? 'All decks' : name(s.deck);
+    const pct = s.done + s.queue.length ? Math.round((s.done / (s.done + s.queue.length)) * 100) : 100;
+    const scope = s.deck ? this.ids(s.decks, s.deck) : [], later = s.cards.filter((c) => scope.includes(c.deck) && !c.off && c.state === 'review' && c.due > 0).map((c) => c.due), nextDue = later.length ? Math.min(...later) : 0;
+
+    const q = s.query.trim().toLowerCase();
+    const dueNum = (c) => (c.off ? 9999 : c.state === 'learning' ? -2 : c.state === 'new' ? -1 : c.due);
+    const by = { front: (c) => plain(c).toLowerCase(), deck: (c) => name(c.deck), state: (c) => KIND[kindOf(c)], due: dueNum, ivl: (c) => c.ivl }[s.sort];
+    const list = s.cards.filter((c) => (s.filter === 'all' || kindOf(c) === s.filter) && (!q || [c.front, c.back, c.note, c.tags, name(c.deck)].join(' ').toLowerCase().includes(q))).sort((a, b) => (by(a) < by(b) ? -1 : by(a) > by(b) ? 1 : a.id - b.id) * s.dir);
+    const rows = list.map((c) => { const on = c.id === s.sel, k = kindOf(c); return { front: plain(c), deckName: name(c.deck), kind: KIND[k], dot: INK[k], bg: on ? '#242222' : 'transparent', fg: on ? '#fafafa' : '#aeaeae', dueText: c.off ? '—' : c.state === 'new' ? 'New' : c.state === 'learning' || c.due <= 0 ? 'Today' : c.due === 1 ? 'Tomorrow' : 'In ' + c.due + ' days', ivlText: c.ivl ? span(c.ivl) : '—', pick: () => this.setState({ sel: c.id, sheet: true }) }; });
+    const chosen = list.find((c) => c.id === s.sel) || list[0];
+    const sel = chosen ? { ...face(chosen), tagText: chosen.tags || '—', easeText: Math.round(chosen.ease * 100) + '%', susText: chosen.off ? 'Unsuspend' : 'Suspend' } : null;
+
+    const f = s.form, set = (k) => (e) => { const v = e.target.value; this.setState((st) => ({ form: { ...st.form, [k]: v }, toast: '' })); };
+    const isCloze = f.type === 'Cloze', pv = face({ front: f.front, back: f.back, note: f.note });
+    if (!isCloze) { pv.cloze = false; pv.basic = true; } else if (!pv.cloze) { pv.back = 'Nothing hidden yet'; pv.bc = '#aeaeae'; }
+    pv.fc = f.front ? '#fafafa' : '#aeaeae'; pv.bc = pv.bc || (f.back ? '#fafafa' : '#aeaeae'); pv.front = f.front || (isCloze ? 'Text' : 'Front'); pv.back = pv.back || 'Back';
+    const twin = f.front.trim() && s.cards.find((c) => c.id !== s.editing && c.front.trim().toLowerCase() === f.front.trim().toLowerCase());
+
+    const live = s.cards.filter((c) => !c.off), rev = live.filter((c) => c.state === 'review');
+    const fc = Array.from({ length: 14 }, (_, i) => rev.filter((c) => (i ? c.due === i : c.due <= 0)).length), fmax = Math.max(1, ...fc);
+    const forecast = fc.map((n, i) => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i); return { n: n || '', h: (n / fmax) * 140 + 'px', day: i ? d.toLocaleDateString('en-GB', { weekday: 'short' }) : 'Today', tip: plural(n, 'review') + ', ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) }; });
+    const sc = ['new', 'learning', 'review', 'suspended'].map((k) => ({ name: KIND[k], c: INK[k], n: s.cards.filter((c) => kindOf(c) === k).length }));
+    const smax = Math.max(1, ...sc.map((x) => x.n));
+    const status = s.view === 'study' && hasCard ? ['new', 'learning', 'review'].map((k) => KIND[k] + ' ' + s.queue.filter((id) => (s.cards.find((c) => c.id === id) || {}).state === k).length).join(' · ')
+      : s.view === 'browse' ? plural(rows.length, 'card') + (rows.length < s.cards.length ? ' of ' + s.cards.length : '') : plural(s.cards.length, 'card') + ' · ' + plural(s.today, 'review') + ' today';
+
+    const tall = !!this.props.portrait, open = hasCard && s.shown;
+    return {
+      W: tall ? '834px' : '1194px', H: tall ? '1194px' : '834px', sidebar: s.view !== 'study', rails: !tall, studyDir: tall ? 'column' : 'row', formDir: tall ? 'column' : 'row', tileCols: tall ? 2 : 4,
+      leftGrades: open ? grades.slice(0, 2) : [], rightGrades: open ? grades.slice(2) : [], barHidden: tall && !s.shown, barShown: tall && s.shown,
+      tabs: s.view !== 'study' && s.view !== 'add', toastY: s.view === 'study' ? '112px' : s.view === 'add' ? '34px' : '100px', sheetSel: s.sheet && s.view === 'browse' ? sel : null, closeSheet: () => this.setState({ sheet: false }), newDeckClosed: !s.newDeckOpen,
+      accent: this.props.accent ?? '#e5484d', is, nav, all, deckRows, heat, status, toast: s.toast,
+      headline: all.total ? plural(all.total, 'card') + ' to study today' : 'Nothing left to study today', noneDue: !all.total,
+      goDecks: () => this.go('decks'), goBrowse: () => this.go('browse'), goStats: () => this.go('stats'), goAdd: () => this.go('add'), studyAll: () => this.study('all'),
+      newDeckOpen: s.newDeckOpen, newDeck: s.newDeck, openNewDeck: () => this.setState({ newDeckOpen: true }), closeNewDeck: () => this.setState({ newDeckOpen: false, newDeck: '' }), typeNewDeck: (e) => this.setState({ newDeck: e.target.value }),
+      createDeck: (e) => { e.preventDefault(); this.setState((st) => (st.newDeck.trim() ? { past: this.snap(st), decks: [...st.decks, { id: 'd' + Date.now(), name: st.newDeck.trim() }], newDeck: '', newDeckOpen: false, toast: 'Deck created' } : null)); },
+      studyRef: this.studyRef, studyName, hasCard, finished: !hasCard, cur, grades, hidden: hasCard && !s.shown, revealed: hasCard && s.shown, showBack: s.shown && (cur.basic || !!cur.note), pct, pctW: pct + '%',
+      stack1: s.queue.length > 1 ? 1 : 0, stack2: s.queue.length > 2 ? 1 : 0, noUndo: !s.past.length, undo: () => this.undo(),
+      reveal: () => this.setState({ shown: true }, () => this.focus()), editCurrent: () => this.edit(card.id), suspendCurrent: () => this.suspend(card.id),
+      keys: (e) => { if (e.metaKey || e.altKey) return; if (e.ctrlKey) { if (e.key === 'z') { e.preventDefault(); this.undo(); } return; } if (!hasCard) return; if (e.key === ' ' || e.key === 'Enter') { if (e.target.tagName === 'BUTTON') return; e.preventDefault(); if (s.shown) this.answer(2); else this.setState({ shown: true }); } else if (s.shown && '1234'.includes(e.key)) { e.preventDefault(); this.answer(Number(e.key) - 1); } },
+      doneTitle: studyName + ' is done for today', doneText: nextDue ? 'The next review is ' + (nextDue === 1 ? 'tomorrow' : 'in ' + nextDue + ' days') + '.' : 'There are no reviews scheduled.',
+      filters: ['all', 'new', 'learning', 'review', 'suspended'].map((k) => ({ ...pick(s.filter === k), chip: s.filter === k ? '#2e2c2c' : '#161414', name: k === 'all' ? 'All' : KIND[k], pick: () => this.setState({ filter: k }) })), query: s.query, search: (e) => this.setState({ query: e.target.value }),
+      cols: [['front', 'Front', '40%'], ['deck', 'Deck', '17%'], ['state', 'State', '14%'], ['due', 'Due', '14%'], ['ivl', 'Interval', '15%']].map(([k, n, w]) => ({ name: n, w, fg: s.sort === k ? '#fafafa' : '#808080', fw: s.sort === k ? 500 : 400, arrow: s.sort === k ? (s.dir > 0 ? '↑' : '↓') : '', aria: s.sort === k ? (s.dir > 0 ? 'ascending' : 'descending') : 'none', sort: () => this.setState({ sort: k, dir: s.sort === k ? -s.dir : 1 }) })),
+      footLine: s.view === 'browse' ? 'var(--accent)' : '#2f2c2c', rows, noRows: !rows.length, sel, editSel: () => this.edit(chosen.id), suspendSel: () => this.suspend(chosen.id),
+      deleteSel: () => this.setState((st) => ({ past: this.snap(st), cards: st.cards.filter((c) => c.id !== chosen.id), queue: st.queue.filter((x) => x !== chosen.id), sheet: false, toast: 'Card deleted' })),
+      form: f, setFront: set('front'), setBack: set('back'), setNote: set('note'), setTags: set('tags'), formTitle: s.editing ? 'Edit card' : 'Add card', saveText: s.editing ? 'Save' : 'Add', cantSave: !this.canSave(f), save: () => this.save(),
+      types: (s.editing ? ['Basic', 'Cloze'] : ['Basic', 'Reversed', 'Cloze']).map((t) => ({ ...pick(f.type === t), name: t, pick: () => this.setState({ form: { ...f, type: t } }) })),
+      typeHelp: { Basic: 'One card, front to back.', Reversed: 'Two cards, one in each direction.', Cloze: 'Wrap the words to hide in [[double brackets]].' }[f.type], frontLabel: isCloze ? 'Text' : 'Front', needsBack: !isCloze, dup: twin ? name(twin.deck) : '', pv,
+      deckPicks: ordered.filter((d) => !s.decks.some((x) => x.parent === d.id)).map((d) => { const on = f.deck === d.id; return { ...pick(on), bg: on ? '#2e2c2c' : '#161414', name: d.name, pick: () => this.setState({ form: { ...f, deck: d.id } }) }; }),
+      tiles: [{ label: 'To study', value: all.total, help: 'New, learning and review cards due now.' }, { label: 'Reviewed today', value: s.today, help: 'Answers given in this session.' }, { label: 'Mature cards', value: rev.filter((c) => c.ivl >= 21).length, help: 'Intervals of 21 days or more.' }, { label: 'Average ease', value: rev.length ? Math.round((rev.reduce((a, c) => a + c.ease, 0) / rev.length) * 100) + '%' : '—', help: 'How fast intervals grow. New cards start at 250%.' }],
+      forecast, states: sc.map((x) => ({ ...x, w: (x.n / smax) * 100 + '%' })), hard: [...rev].sort((a, b) => a.ease - b.ease).slice(0, 5).map((c) => ({ front: plain(c), lapses: c.lapses, lapseText: plural(c.lapses, 'lapse'), easeText: Math.round(c.ease * 100) + '%' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

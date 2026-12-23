@@ -1,0 +1,24 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+xcuserdata/
+*.xcuserstate
+apps/ios/build/
+/sample/
+
+# Never in the project: people's decks and collections, and what signs an app.
+*.apkg
+*.colpkg
+*.recto
+*.db
+*.db-wal
+*.db-shm
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+.env

@@ -1,0 +1,48 @@
+# What Recto is made with. `./gradlew checkNotices` fails when a library in the build is not listed here.
+# file | licence; under it: name | what else to say | the libraries it stands for, by the start of their names
+apache | Apache License 2.0
+  Kotlin | © JetBrains s.r.o. and Kotlin contributors | org.jetbrains.kotlin: org.jetbrains.kotlinx: org.jetbrains:annotations
+  Android Jetpack | © The Android Open Source Project | androidx.
+  Compose Multiplatform | © JetBrains s.r.o. and contributors | org.jetbrains.compose. org.jetbrains.androidx.
+  Skiko | © JetBrains s.r.o. and contributors | org.jetbrains.skiko:
+  JetBrains Runtime API | © JetBrains s.r.o. | org.jetbrains.runtime:
+  Okio | © Square, Inc. | com.squareup.okio:
+  OkHttp | © Square, Inc. | com.squareup.okhttp3:
+  zstd-kmp | © Square, Inc. | com.squareup.zstd:
+  Ktor | © JetBrains s.r.o. and contributors | io.ktor:
+  Guava ListenableFuture | © The Guava Authors | com.google.guava:listenablefuture
+  JSpecify | © The JSpecify Authors | org.jspecify:
+inter | SIL Open Font License 1.1
+  Xcalibur Inter | Made from Inter, © The Inter Project Authors
+protobuf | Protocol Buffers licence
+  Protocol Buffers | Inside Android Jetpack's DataStore
+skia | Skia licence
+  Skia | Draws Recto on the desktop and on iOS, with the libraries below
+icu | Unicode licence
+  ICU | © Unicode, Inc. and others
+harfbuzz | HarfBuzz licence
+  HarfBuzz | © the HarfBuzz authors
+freetype | FreeType licence
+  FreeType | © The FreeType Project (freetype.org)
+libpng | libpng licence
+  libpng | © the PNG Reference Library authors
+zlib | zlib licence
+  zlib | © Jean-loup Gailly and Mark Adler
+jpeg | libjpeg-turbo licences
+  libjpeg-turbo | This software is based in part on the work of the Independent JPEG Group
+webp | WebP licence
+  libwebp | © Google Inc.
+expat | Expat licence
+  Expat | © Thai Open Source Software Center Ltd, Clark Cooper and the Expat maintainers
+zstd | Zstandard licence
+  Zstandard | © Meta Platforms, Inc. and affiliates
+slf4j | MIT licence
+  SLF4J | © QOS.ch Sarl | org.slf4j:
+- | Mozilla Public License 2.0
+  Public Suffix List | Inside OkHttp, unchanged. It can be had from publicsuffix.org
+- | Public domain
+  SQLite | Keeps the cards
+- | GNU General Public License 2 with the Classpath Exception
+  OpenJDK | Comes with the desktop version. Its licences are in Recto's own folder, under runtime/legal
+lgpl | GNU Lesser General Public License 2.1
+  JLayer | © JavaZoom. Plays MP3 files in Recto for Linux, macOS and Windows. It is the file jlayer-1.0.1 among Recto's, and you may put another version in its place. Its source is at repo1.maven.org/maven2/javazoom/jlayer | javazoom:jlayer

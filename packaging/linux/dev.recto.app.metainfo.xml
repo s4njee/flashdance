@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dev.recto.app</id>
+  <metadata_license>FSFAP</metadata_license>
+  <!-- Until the owner has chosen one. -->
+  <project_license>LicenseRef-proprietary</project_license>
+  <name>Recto</name>
+  <summary>Study flashcards with spaced repetition</summary>
+  <developer id="dev.recto">
+    <name>Recto</name>
+  </developer>
+  <description>
+    <p>
+      Recto shows each card when you are about to forget it. See what is due, answer with four keys, and add or
+      fix cards as you go.
+    </p>
+    <ul>
+      <li>Cards with a front and a back, both ways round, or with gaps in a text</li>
+      <li>Imports Anki decks with their pictures, sounds and schedule, and tables</li>
+      <li>Syncs through a WebDAV folder of your own, such as Nextcloud; there is no account</li>
+      <li>A backup on every day you use it</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">dev.recto.app.desktop</launchable>
+  <categories>
+    <category>Education</category>
+  </categories>
+  <provides>
+    <binary>recto</binary>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

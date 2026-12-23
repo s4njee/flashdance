@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Recto</string>
+    <string name="reminder_channel">Daily reminder</string>
+    <color name="canvas">#040303</color>
+    <color name="icon">#0c0909</color>
+    <style name="Theme.Recto" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/canvas</item>
+    </style>
+</resources>

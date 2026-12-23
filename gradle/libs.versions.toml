@@ -1,0 +1,69 @@
+[versions]
+# Recto itself. The iOS app has it in its Xcode project.
+recto = "0.1.0"
+kotlin = "2.5.0"
+agp = "9.5.3"
+ksp = "2.3.16"
+compose = "1.13.0"
+hotReload = "1.3.0"
+ktlintPlugin = "15.0.1"
+activity = "1.13.1"
+coroutines = "1.11.0"
+datastore = "1.3.0"
+datetime = "0.9.0"
+jlayer = "1.0.1"
+kotest = "6.3.0"
+ktor = "3.6.3"
+lifecycle = "2.11.0"
+navigation3 = "1.2.0"
+okio = "3.18.2"
+room = "3.0.3"
+sqlite = "2.7.1"
+testRunner = "1.7.0"
+zstd = "0.4.0"
+serialization = "1.13.0"
+
+androidCompileSdk = "37"
+androidCompileSdkMinor = "2"
+androidTargetSdk = "37"
+androidMinSdk = "26"
+jvmTarget = "17"
+
+[libraries]
+activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
+compose-animation = { module = "org.jetbrains.compose.animation:animation", version.ref = "compose" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose" }
+compose-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose" }
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose" }
+compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose" }
+coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "coroutines" }
+coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+datastore-preferences = { module = "androidx.datastore:datastore-preferences-core", version.ref = "datastore" }
+datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime" }
+jlayer = { module = "javazoom:jlayer", version.ref = "jlayer" }
+kotest-property = { module = "io.kotest:kotest-property", version.ref = "kotest" }
+ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-client-darwin = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor" }
+ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
+lifecycle-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+navigation3 = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "navigation3" }
+okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
+room-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room" }
+room-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room" }
+serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
+test-runner = { module = "androidx.test:runner", version.ref = "testRunner" }
+zstd-okio = { module = "com.squareup.zstd:zstd-kmp-okio", version.ref = "zstd" }
+
+# Gradle plugins, all loaded once by build-logic (see its build file).
+plugin-agp = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+plugin-compose = { module = "org.jetbrains.compose:compose-gradle-plugin", version.ref = "compose" }
+plugin-compose-compiler = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
+plugin-hot-reload = { module = "org.jetbrains.compose.hot-reload:hot-reload-gradle-plugin", version.ref = "hotReload" }
+plugin-kotlin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+plugin-ksp = { module = "com.google.devtools.ksp:symbol-processing-gradle-plugin", version.ref = "ksp" }
+plugin-ktlint = { module = "org.jlleitschuh.gradle:ktlint-gradle", version.ref = "ktlintPlugin" }
+plugin-room = { module = "androidx.room3:room3-gradle-plugin", version.ref = "room" }
+plugin-serialization = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
