@@ -41,7 +41,8 @@ WebDAV: tried on the Linux desktop, an Android emulator and an iPhone simulator,
 stays open. M6 (import, export, backups) is written but for beta builds; that iPhone backups leave the cards
 out is a default the owner may still change (§4.7). Every view of the design works on the Linux desktop and an
 Android emulator. On iOS the app first ran on 2026-12-22, in a simulator (iOS 27.2) on the owner's Mac, and on
-no real device. §4.1 to §4.7 list what is open. There is no remote repository yet, so CI has never run.
+no real device. §4.1 to §4.7 list what is open. The repository has been public at
+<https://github.com/s4njee/flashdance> since 2026-12-23, without a licence so far.
 
 ---
 
