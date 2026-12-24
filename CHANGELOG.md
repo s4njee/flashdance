@@ -20,4 +20,5 @@ The first version.
 - Sync between devices through a WebDAV server of your own.
 - Daily backups.
 - A daily reminder on phones and tablets.
-- Android, iOS, Linux, macOS and Windows.
+- Android, iOS, Linux, macOS and Windows. For the desktop there are test packages: `.deb`, `.rpm`, an Arch package and a
+  tarball, disk images for Macs with an M or an Intel chip, and an installer and a zip for Windows. None is signed.

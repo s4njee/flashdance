@@ -12,7 +12,7 @@
   <a href="https://github.com/s4njee/flashdance/actions/workflows/ci.yml"><img src="https://github.com/s4njee/flashdance/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
   <img src="https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5.0">
   <img src="https://img.shields.io/badge/Compose_Multiplatform-1.13.0-4285F4?logo=jetpackcompose&logoColor=white" alt="Compose Multiplatform 1.13.0">
-  <img src="https://img.shields.io/badge/platforms-Android_%7C_iOS_%7C_Linux_%7C_macOS-555555" alt="Platforms: Android, iOS, Linux, macOS">
+  <img src="https://img.shields.io/badge/platforms-Android_%7C_iOS_%7C_Linux_%7C_macOS_%7C_Windows-555555" alt="Platforms: Android, iOS, Linux, macOS, Windows">
   <img src="https://img.shields.io/badge/status-early_development-C93C42" alt="Status: early development">
 </p>
 
@@ -24,7 +24,8 @@
 Flashdance shows you a card, you try to remember what is on its back, and you say how well it went. Cards you know come
 back after days, then weeks, then months. Cards you forget come back in minutes.
 
-**Flashdance is in early development.** There are no releases yet, so for now you build it yourself.
+**Flashdance is in early development.** There are no releases yet. For the desktop there are
+[test packages](#installing-it-on-a-desktop); for phones you build it yourself.
 
 Until December 2026 it was called Recto. If you used it under that name, see
 [how your cards come along](docs/user-guide.md#if-you-used-recto).
@@ -66,13 +67,35 @@ These are pictures of the running app, with made-up cards and reviews.
 | Platform | State |
 |---|---|
 | **Linux** (x64) | Used by hand as a package: studying, import, export and sync. |
-| **macOS** (M chip) | Used by hand on one Mac. Setting up sync, restoring a backup and VoiceOver haven't been tried by hand there yet. |
+| **macOS** (M chip, Intel) | Used by hand on one Mac with an M chip. Setting up sync, restoring a backup and VoiceOver haven't been tried by hand there yet. The Intel package is only tried by GitHub's machines. |
 | **Android** (8 or later) | Used by hand on emulators of a phone, a tablet and a foldable, not yet on a real device. |
 | **iOS** (16 or later) | Used by hand on a simulated iPhone. Not tried on a real iPhone, or on an iPad. |
-| **Windows** | Set up to build, but nobody has tried it. |
+| **Windows** (x64) | GitHub's machines install it, start it and remove it. No person has used it yet. |
 
-Known problem: on Linux, Java's launcher reports a crash each time Flashdance is closed. It happens after Flashdance has ended,
-and no lost data has been seen. [`plan.md`](plan.md) lists everything else that is open.
+[`plan.md`](plan.md) lists what is open.
+
+## Installing it on a desktop
+
+Every push to `main` that passes the tests makes packages for all desktops. Open the newest green run under
+[Actions, CI](https://github.com/s4njee/flashdance/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess) and take
+yours from "Artifacts" at the bottom. You need to be signed in to GitHub, and GitHub deletes them after 90 days.
+
+| System | File | How |
+|---|---|---|
+| Debian, Ubuntu | `…-linux-x64.deb` | `sudo apt install ./flashdance-*.deb` |
+| Fedora | `…-linux-x64.rpm` | `sudo dnf install ./flashdance-*.rpm` |
+| Arch | `…-x86_64.pkg.tar.zst` | `sudo pacman -U flashdance-*.pkg.tar.zst` |
+| Any Linux | `…-linux-x64.tar.gz` | unpack it and run `./install.sh`, for you alone and without `sudo` |
+| Mac, M chip | `…-macos-arm64.dmg` | open it and drag Flashdance to Applications |
+| Mac, Intel | `…-macos-x64.dmg` | the same |
+| Windows | `…-windows-x64.msi` | open it; it installs for you alone |
+| Windows, without installing | `…-windows-x64.zip` | unpack it and open `Flashdance.exe` |
+
+`SHA256SUMS` has the checksums: `sha256sum --check --ignore-missing SHA256SUMS`, or `shasum -a 256` on a Mac.
+
+**The packages aren't signed.** macOS refuses to open the app at first;
+[what that means](packaging/macos/README.md). Windows may show "Windows protected your PC"; "More info" then offers
+"Run anyway". Do that only if you trust where the file came from.
 
 ## Building it
 
@@ -89,6 +112,7 @@ cd flashdance
 |---|---|---|
 | Linux, with an installer | `./gradlew :apps:desktop:linuxTarball` | `apps/desktop/build/linux` |
 | macOS, on a Mac | `./gradlew :apps:desktop:macImage` | `apps/desktop/build/macos` |
+| Windows, on Windows | `./gradlew :apps:desktop:windowsInstaller :apps:desktop:windowsZip` | `apps/desktop/build/windows` |
 | Android, on a connected device | `./gradlew :apps:android:installDebug` | Flashdance on the device |
 | iOS, on a Mac with Xcode | open `apps/ios/Flashdance.xcodeproj` and run it | Flashdance in the simulator |
 
@@ -108,7 +132,7 @@ sample collections and the rules of the code.
 | `shared/ui` | The whole interface, in Compose Multiplatform |
 | `apps` | The Android, iOS and desktop apps around it |
 | `design` | The artboards the interface follows, and its colours |
-| `packaging` | Linux and macOS packages |
+| `packaging` | Packages for Linux, macOS and Windows, and what tries them |
 | `spikes` | Early experiments and what they measured. The app doesn't use them |
 
 ## Your data

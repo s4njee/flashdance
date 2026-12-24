@@ -790,9 +790,9 @@ tried on a real phone or on Windows; the Mac is in §4.9.
 | S14.1 Icon | Done: `design/icon/make.py` draws every size from the wordmark. **Open: store art** |
 | S14.2 Android release | Shrinking works: 10 MB instead of 23. The shrunk build imported the real deck and showed and played it; sync was not tried in it. **Open: signing, the bundle, the listing** |
 | S14.3 iOS release | The privacy manifest is there. **Open: all else** |
-| S14.4 Linux packages | A tarball with an installer, and an Arch `PKGBUILD`; both were built and installed in a throwaway place. **Open: .deb and .rpm, whose tools are not on this machine; a project licence and a homepage for the metadata** |
-| S14.5 Other desktops | An unsigned Mac app and disk image, `./gradlew :apps:desktop:macImage` (§4.9). **Open: a certificate, notarisation, a Mac with an Intel chip, Windows** |
-| S14.6 Pipeline | **Not begun** |
+| S14.4 Linux packages | A tarball with an installer, .deb, .rpm and an Arch package, all with the same files. CI installs, starts and removes each in a fresh Debian, Ubuntu, Fedora and Arch (§4.11). **Open: a project licence and a homepage for the metadata** |
+| S14.5 Other desktops | An unsigned Mac app and disk image, `./gradlew :apps:desktop:macImage` (§4.9). The same for Intel chips, and an installer and a zip for Windows, made and tried in CI (§4.11). **Open: a certificate, notarisation, and a person who uses it on Windows and on an Intel Mac** |
+| S14.6 Pipeline | CI makes all desktop packages on every push to `main`, with checksums (§4.11). **Open: tags, a GitHub release, signing, phones, stores** |
 | S14.7 Guide and privacy | `docs/user-guide.md`, and `docs/privacy.md` as a draft. **Open: a contact address, a page, pictures** |
 | S14.8 Changelog | `CHANGELOG.md` |
 
@@ -815,7 +815,9 @@ Found while doing this:
   up need not unpack it. The copy kept when a backup is restored stays plain.
 - **For the release:** the launcher that Arch's Java puts into the Linux package ends with "pure virtual method called"
   each time Flashdance is closed, after Flashdance itself has ended. Nothing is lost, but the system notes a crash. It is in
-  Java's `libapplauncher.so`, not in Flashdance. Try the package made with another build of Java.
+  Java's `libapplauncher.so`, not in Flashdance. **Settled on 2026-12-24:** packages made with Temurin's Java, which CI uses,
+  end with 0 and say nothing of it, and `packaging/check.py` fails if that changes. Arch's Java also gives packages
+  that need Arch's own libraries. So give out only what CI made.
 
 ### 4.9 Flashdance on the Mac
 
@@ -881,6 +883,27 @@ sees it; another name would gain nothing:
 | The history of this repository | | Published history is not rewritten |
 
 ---
+
+### 4.11 Packages from CI
+
+Since 2026-12-24 `.github/workflows/ci.yml` makes the desktop packages on every push to `main`, and by hand, of what
+has passed the tests: a tarball, .deb, .rpm and Arch package for Linux; disk images for Macs with an M and with an
+Intel chip; an installer and a zip for Windows. They are artifacts of the run for 90 days, the longest there is.
+Nothing is signed, tagged or released. When all are there, one job writes their checksums, so `SHA256SUMS` says that
+the run is whole.
+
+Each package is tried where it was made, before it is uploaded (`packaging/check.py`): installed or unpacked, started
+twice with a window and a data folder that is thrown away, closed as a person would, and removed. The collection must
+open, be found whole by another SQLite, and be the same the second time, with a backup beside it; the program must end
+with 0; and the version, the icon, all licences and JLayer's own jar must be inside. The Linux ones run in a fresh
+Debian, Ubuntu, Fedora and Arch, where only the package says what it needs. Nobody looks at the window there.
+
+- **Macs with an Intel chip:** AndroidX's SQLite has no library for them since 2.7. The one of 2.6.2 stands in: the same
+  SQLite and the same functions (`shared/data/build.gradle.kts`). Kotlin and GitHub are leaving these Macs too, so
+  this package may have to end one day.
+- **Windows:** the installer needs no administrator, and offers Flashdance for its own archives, not for `.apkg`, which
+  it would take from Anki.
+- The actions are named by commit, the token can only read, and there are no secrets.
 
 ## 5. Epics and stories
 

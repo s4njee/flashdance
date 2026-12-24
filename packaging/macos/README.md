@@ -2,7 +2,7 @@
 
 `./gradlew :apps:desktop:macImage`, on a Mac with Apple's command line tools, makes `Flashdance.app` and
 `apps/desktop/build/macos/flashdance-<version>-macos-arm64.dmg`. It brings its own Java and runs on Macs with an M
-chip and macOS 11 or later. A Mac with an Intel chip needs a build made on one.
+chip and macOS 11 or later. On a Mac with an Intel chip it makes `…-macos-x64.dmg`, for those. CI makes both.
 
 `documents.plist.xml` says which files Flashdance opens. `.flashdance` is Flashdance's own; for Anki's packages and for tables it
 offers itself without taking them from the app that has them.

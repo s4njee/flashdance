@@ -122,9 +122,10 @@ jobs:
           name: windows-reports
           path: "**/build/reports/"
 
-  # The packages: only of what has passed the desktop tests. The iOS job takes longest and says nothing of them. Each job tries its own before it uploads it.
+  # The packages: only of what has passed the shared tests and those on its own system, so that nobody waits for a
+  # runner of another. Each job tries its own before it uploads it.
   linux-packages:
-    needs: [linux, android-storage, macos, windows]
+    needs: [linux, android-storage]
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -174,7 +175,7 @@ jobs:
         with: { path: "packages/*.pkg.tar.zst", archive: false, if-no-files-found: error, retention-days: 90 }
 
   macos-packages:
-    needs: [linux, android-storage, macos, windows]
+    needs: [linux, macos]
     if: github.event_name != 'pull_request'
     strategy:
       fail-fast: false
@@ -202,7 +203,7 @@ jobs:
         with: { path: "apps/desktop/build/macos/*-macos-${{ matrix.chip }}.dmg", archive: false, if-no-files-found: error, retention-days: 90 }
 
   windows-packages:
-    needs: [linux, android-storage, macos, windows]
+    needs: [linux, windows]
     if: github.event_name != 'pull_request'
     runs-on: windows-latest
     timeout-minutes: 45
@@ -223,7 +224,7 @@ jobs:
         with: { path: "apps/desktop/build/windows/*.zip", archive: false, if-no-files-found: error, retention-days: 90 }
 
   checksums:
-    needs: [linux-packages, macos-packages, windows-packages]
+    needs: [android-storage, ios, linux-packages, macos-packages, windows-packages]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

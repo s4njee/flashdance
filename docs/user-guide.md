@@ -172,4 +172,10 @@ haven't finished; Quit (Command+Q) ends it. Control+Command+F is the full screen
 
 Unpack `flashdance-<version>-linux-x64.tar.gz` and run `./install.sh` in it. That installs Flashdance for you alone, in
 `~/.local`; `sudo ./install.sh /usr/local` installs it for everybody. `./install.sh --remove` takes it away and leaves
-your cards. On Arch there is a `PKGBUILD` in `packaging/linux`.
+your cards. For Debian, Ubuntu, Fedora and Arch there are packages. The
+[README](../README.md#installing-it-on-a-desktop) says where to get everything.
+
+## Installing on Windows
+
+Open the `.msi`. It installs Flashdance for you alone. Or unpack the `.zip` anywhere and open `Flashdance.exe`; your cards
+are not in that folder but in `%APPDATA%\Flashdance`, the same place for both. Removing Flashdance leaves your cards.
