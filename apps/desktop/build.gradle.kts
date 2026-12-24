@@ -12,6 +12,7 @@ plugins {
 }
 
 val isMac = System.getProperty("os.name").startsWith("Mac")
+val isWindows = System.getProperty("os.name").startsWith("Windows")
 
 kotlin {
     compilerOptions {
@@ -44,7 +45,8 @@ compose.desktop {
             jvmArgs("--add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED")
         }
         nativeDistributions {
-            targetFormats(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Dmg, TargetFormat.Msi)
+            // The others are made below: a tarball, from which packaging/linux makes three packages, and a disk image.
+            targetFormats(TargetFormat.Msi)
             packageName = "Flashdance"
             packageVersion = "1.0.0"
             linux {
@@ -66,12 +68,21 @@ compose.desktop {
                             .readText()
                 }
             }
-            windows { iconFile = file("icons/flashdance.ico") }
-            // A Mac is told in its own words, above: Flashdance must not take Anki's files from Anki there.
-            if (!isMac) {
+            windows {
+                iconFile = file("icons/flashdance.ico")
+                packageVersion = libs.versions.flashdance.get()
+                // A newer one takes the place of an older one because of this. It never changes.
+                upgradeUuid = "304569e9-d37a-4fd4-b24a-1d4aa7dcbbd7"
+                // For whoever installs it, which needs no administrator.
+                perUserInstall = true
+                menu = true
+                shortcut = true
+            }
+            // A Mac is told in its own words, above, and Linux in packaging/linux. Not .apkg: here Flashdance would
+            // take Anki's files from Anki.
+            if (isWindows) {
                 fileAssociation("application/vnd.flashdance.archive", "flashdance", "Flashdance archive")
                 fileAssociation("application/vnd.recto.archive", "recto", "Recto archive")
-                fileAssociation("application/vnd.anki.apkg", "apkg", "Anki deck")
             }
             // The device's settings are written with it. Without it they are lost, and only in the package.
             modules("jdk.unsupported")
@@ -153,7 +164,7 @@ if (isMac || System.getProperty("os.name") == "Linux") {
     // Whoever takes the app from its folder finds them there.
     tasks.matching { it.name == "createDistributable" }.configureEach { finalizedBy(shareClasses) }
     tasks
-        .matching { it.name in listOf("packageDeb", "packageRpm", "linuxTarball", "macImage") }
+        .matching { it.name in listOf("linuxTarball", "macImage") }
         .configureEach { dependsOn(shareClasses) }
 }
 
@@ -254,5 +265,26 @@ if (isMac) {
         app = layout.buildDirectory.dir("compose/binaries/main/app/Flashdance.app")
         version = flashdance
         image = layout.buildDirectory.file("macos/flashdance-$flashdance-macos-$kind.dmg")
+    }
+}
+
+if (isWindows) {
+    val flashdance = libs.versions.flashdance.get()
+    val folder = layout.buildDirectory.dir("windows")
+    val name = "flashdance-$flashdance-windows-x64"
+    tasks.register<Copy>("windowsInstaller") {
+        description = "Makes an installer for Windows in build/windows."
+        group = "compose desktop"
+        from(tasks.named("packageMsi")) { include("*.msi") }
+        rename { "$name.msi" }
+        into(folder)
+    }
+    tasks.register<Zip>("windowsZip") {
+        description = "Packs the app for Windows, to run without installing it, into build/windows."
+        group = "compose desktop"
+        dependsOn("createDistributable")
+        from(layout.buildDirectory.dir("compose/binaries/main/app"))
+        archiveFileName = "$name.zip"
+        destinationDirectory = folder
     }
 }

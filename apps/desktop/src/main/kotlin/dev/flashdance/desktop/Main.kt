@@ -145,6 +145,7 @@ private fun run(
                 window.background = Color(FlashdanceColors().bgCanvas.toArgb())
             }
             LaunchedEffect(state) { state.keepSizeWhileOpening() }
+            LaunchedEffect(window) { SelfCheck.asked()?.run(graph, window, ::exitApplication) }
             LaunchedEffect(state) { snapshotFlow { state.place(place) }.collect { place = it } }
             LaunchedEffect(window) {
                 files.owner = window

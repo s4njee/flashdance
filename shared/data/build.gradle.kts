@@ -48,6 +48,26 @@ dependencies {
     ).forEach { add(it, libs.room.compiler) }
 }
 
+/**
+ * AndroidX stopped building SQLite for Macs with an Intel chip after 2.6.2. That one has the same SQLite, 3.50.1,
+ * and the same native functions as 2.7.1, so there its library stands in, and nothing else of it. When SQLite
+ * moves on, the storage tests on such a Mac in CI say whether it still fits.
+ */
+val intelMac =
+    System.getProperty("os.name").startsWith("Mac") &&
+        System.getProperty("os.arch") in listOf("x86_64", "amd64")
+if (intelMac) {
+    val older = configurations.detachedConfiguration(dependencies.create(libs.sqlite.intelMac.get()))
+    older.isTransitive = false
+    val library =
+        tasks.register<Jar>("sqliteForIntelMac") {
+            archiveFileName = "sqlite-osx-x64.jar"
+            destinationDirectory = layout.buildDirectory.dir("intel-mac")
+            from(older.elements.map { jars -> jars.map { zipTree(it) } }) { include("natives/osx_x64/*") }
+        }
+    kotlin.sourceSets.getByName("jvmMain").dependencies { runtimeOnly(files(library)) }
+}
+
 room3 {
     schemaDirectory("$projectDir/schemas")
 }

@@ -1,0 +1,15 @@
+Package: flashdance
+Version: @VERSION@
+Architecture: amd64
+Maintainer: s4njee <s4njee@users.noreply.github.com>
+Installed-Size: @SIZE@
+Section: education
+Priority: optional
+Homepage: https://github.com/s4njee/flashdance
+Depends: libc6, libstdc++6, libasound2 | libasound2t64, libfontconfig1, libfreetype6, libgl1, libx11-6, libxext6, libxi6, libxrender1, libxtst6, zlib1g, hicolor-icon-theme
+Recommends: x11-xserver-utils
+Suggests: gnome-keyring | kwalletmanager
+Description: Study flashcards with spaced repetition
+ Flashdance shows each card when you are about to forget it. It imports Anki
+ decks with their pictures, sounds and schedule, and syncs through a WebDAV
+ folder of your own.

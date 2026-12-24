@@ -19,6 +19,8 @@ navigation3 = "1.2.0"
 okio = "3.18.2"
 room = "3.0.3"
 sqlite = "2.7.1"
+# The last one with a library for Macs with an Intel chip: see shared/data/build.gradle.kts.
+sqliteIntelMac = "2.6.2"
 testRunner = "1.7.0"
 zstd = "0.4.0"
 serialization = "1.13.0"
@@ -53,6 +55,7 @@ okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
 room-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room" }
 room-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room" }
 serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+sqlite-intelMac = { module = "androidx.sqlite:sqlite-bundled-jvm", version.ref = "sqliteIntelMac" }
 sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
 test-runner = { module = "androidx.test:runner", version.ref = "testRunner" }
 zstd-okio = { module = "com.squareup.zstd:zstd-kmp-okio", version.ref = "zstd" }

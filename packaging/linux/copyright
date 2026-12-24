@@ -1,0 +1,8 @@
+Flashdance <https://github.com/s4njee/flashdance>
+
+No licence has been chosen for Flashdance's own code yet. Until then all rights are reserved.
+
+Work by others in this package keeps its own licence. The list and the texts are in the app under Settings,
+Licences. JLayer, under the GNU Lesser General Public License 2.1, is a jar of its own in
+/usr/lib/flashdance-app/lib/app, which you may replace. The licences of Java are in
+/usr/lib/flashdance-app/lib/runtime/legal.
