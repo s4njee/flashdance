@@ -23,8 +23,16 @@ jobs:
         with: { persist-credentials: false }
       # The screenshots show Japanese, Hindi and Thai, drawn with the system's fonts.
       - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk fonts-noto-core
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with: { distribution: temurin, java-version: 21 }
+      # The Temurin that GitHub has on its machines. Nothing is fetched, so nothing depends on another site.
+      - &java
+        name: Java 21
+        shell: bash
+        run: |
+          home="${JAVA_HOME_21_X64:-${JAVA_HOME_21_arm64:-}}"
+          test -n "$home"
+          echo "JAVA_HOME=$home" >> "$GITHUB_ENV"
+          "$home/bin/java" -version
+          cat "$home/release"
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - name: Lint, shared and desktop tests, Android unit tests
         run: ./gradlew check
@@ -49,8 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with: { distribution: temurin, java-version: 21 }
+      - *java
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - name: Let the emulator use the hardware
         run: sudo chmod 666 /dev/kvm
@@ -68,8 +75,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with: { distribution: temurin, java-version: 21 }
+      - *java
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -102,8 +108,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with: { distribution: temurin, java-version: 21 }
+      - *java
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - name: Shared and desktop tests
         run: ./gradlew :shared:core:jvmTest :shared:data:jvmTest :shared:io:jvmTest :apps:desktop:test
@@ -128,8 +133,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with: { distribution: temurin, java-version: 21 }
+      - *java
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - name: Shared and desktop tests
         run: ./gradlew :shared:core:jvmTest :shared:data:jvmTest :apps:desktop:test
@@ -149,8 +153,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with: { distribution: temurin, java-version: 21 }
+      - *java
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - run: sudo apt-get update && sudo apt-get install -y rpm xvfb xauth libasound2t64 libxtst6 libxi6 libxrender1
       - name: Tarball
@@ -199,8 +202,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with: { distribution: temurin, java-version: 21 }
+      - *java
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - name: Installer and zip
         run: ./gradlew :apps:desktop:windowsInstaller :apps:desktop:windowsZip

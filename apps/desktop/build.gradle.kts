@@ -48,6 +48,7 @@ compose.desktop {
             // The others are made below: a tarball, from which packaging/linux makes three packages, and a disk image.
             targetFormats(TargetFormat.Msi)
             packageName = "Flashdance"
+            vendor = "Flashdance"
             packageVersion = "1.0.0"
             linux {
                 iconFile = file("icons/flashdance.png")
