@@ -280,13 +280,16 @@ class AppTest(
         ui.waitForIdle()
     }
 
-    fun shoot(name: String) {
+    fun shoot(
+        name: String,
+        tolerated: Double = Screenshots.PIXEL_SHARE,
+    ) {
         ui.waitForIdle()
         // The heatmap is read apart from the decks and may come later.
         if (ui.onAllNodes(hasText("Reviews per day") and isHeading()).fetchSemanticsNodes().isNotEmpty()) {
             see(hasContentDescription("Reviews per day over", substring = true))
         }
-        Screenshots.check("${device.file}/$name", ui.captureToImage().toAwtImage())
+        Screenshots.check("${device.file}/$name", ui.captureToImage().toAwtImage(), tolerated)
     }
 }
 

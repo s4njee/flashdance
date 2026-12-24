@@ -56,7 +56,7 @@ class OddTextsTest {
                 see("Show answer")
                 press("Show answer")
                 see("Good")
-                shoot("odd-${it.name}")
+                shoot("odd-${it.name}", tolerated = SYSTEM_FONTS)
                 press("Good")
             }
             if (device.isPhone) press("Close")
@@ -76,6 +76,14 @@ class OddTextsTest {
                 stored.map { it.note.front to it.note.back }.toSet(),
             )
         }
+
+    private companion object {
+        /**
+         * The app brings no fonts for most of these scripts, and the system's are drawn a little differently
+         * in each version.
+         */
+        const val SYSTEM_FONTS = 0.003
+    }
 
     @Test
     fun phone() = oddTexts(Device.PHONE)

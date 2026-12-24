@@ -162,8 +162,8 @@ class EditorTest {
                 }
                 while (undos.isNotEmpty()) {
                     val before = c.rows
-                    val undo = undos.removeLast()
-                    views.removeLast()
+                    val undo = undos.removeAt(undos.lastIndex)
+                    views.removeAt(views.lastIndex)
                     c.run(undo)
                     c.rows.assertStamped(before, undo)
                     c.rows.assertWhole(undo)

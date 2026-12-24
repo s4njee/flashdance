@@ -1,5 +1,8 @@
 package dev.flashdance.data
 
+import androidx.sqlite.SQLiteException
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import androidx.sqlite.execSQL
 import dev.flashdance.core.Clock
 import dev.flashdance.core.Command
 import dev.flashdance.core.Editor
@@ -42,6 +45,20 @@ class KillTest {
         }
     }
 
+    /** Windows holds the files of a killed process for a moment longer. */
+    private fun waitUntilFree(file: String) {
+        val until = System.nanoTime() + TimeUnit.SECONDS.toNanos(10)
+        while (true) {
+            try {
+                BundledSQLiteDriver().open(file).use { it.execSQL("BEGIN IMMEDIATE") }
+                return
+            } catch (e: SQLiteException) {
+                if (System.nanoTime() > until) throw e
+                Thread.sleep(50)
+            }
+        }
+    }
+
     @Test
     fun aKillAtAnyMomentLosesNothingThatWasReported() =
         storageTest {
@@ -62,6 +79,7 @@ class KillTest {
                         .lines()
                         .last { it.isNotEmpty() }
                         .toInt()
+                waitUntilFree(folder.collection.toString())
                 val collection = open()
                 assertEquals("ok", collection.integrity(), "round $round")
                 val rows = collection.database.everything()

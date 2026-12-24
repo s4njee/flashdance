@@ -17,11 +17,12 @@ object Screenshots {
 
     /** Text edges differ by a shade between machines; a moved or missing glyph differs by far more. */
     private const val CHANNEL_TOLERANCE = 24
-    private const val PIXEL_SHARE = 0.001
+    const val PIXEL_SHARE = 0.001
 
     fun check(
         name: String,
         drawn: BufferedImage,
+        tolerated: Double = PIXEL_SHARE,
     ) {
         val file = stored.resolve("$name.png")
         if (update) {
@@ -31,7 +32,7 @@ object Screenshots {
         }
         if (!file.exists()) fail("No stored screenshot $file. Run with FLASHDANCE_UPDATE_SCREENSHOTS=1.")
         val share = difference(ImageIO.read(file), drawn)
-        if (share > PIXEL_SHARE) {
+        if (share > tolerated) {
             val actual = failures.resolve("$name.png")
             actual.parentFile.mkdirs()
             ImageIO.write(drawn, "png", actual)

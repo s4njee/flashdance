@@ -59,7 +59,7 @@ internal class CheckedCopies(
         files.createDirectories(to.parent!!)
         val unfinished = workshop / "copying.tmp"
         val sent = HashingSource.sha256(files.source(from))
-        files.sink(unfinished).buffer().use { out -> sent.use { out.writeAll(it) } }
+        sent.use { files.sink(unfinished).buffer().use { out -> out.writeAll(it) } }
         files.openReadWrite(unfinished, mustExist = true).use { it.flush() }
         val arrived = HashingSink.sha256(blackholeSink())
         arrived.buffer().use { out -> files.source(unfinished).use { out.writeAll(it) } }

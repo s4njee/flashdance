@@ -118,7 +118,7 @@ class Simulation(
         suspend fun act() {
             val before = local.rows
             val undo = undos.lastOrNull()?.takeIf { random.nextInt(5) == 0 }
-            if (undo != null) undos.removeLast()
+            if (undo != null) undos.removeAt(undos.lastIndex)
             val command = undo ?: before.randomCommand(random)
             val done =
                 try {

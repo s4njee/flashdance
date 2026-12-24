@@ -67,7 +67,7 @@ class StorageTest {
                 repeat(60) {
                     clock.forward(random.nextInt(-20, 90).minutes)
                     val undo = undos.lastOrNull()?.takeIf { random.nextInt(4) == 0 }
-                    if (undo != null) undos.removeLast()
+                    if (undo != null) undos.removeAt(undos.lastIndex)
                     val command = undo ?: memory.rows.randomCommand(random)
                     val before = memory.rows
                     val done = both(command)
