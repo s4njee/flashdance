@@ -52,7 +52,9 @@ class DesktopFiles : FileWindows {
         file: Path,
         type: String,
     ): Saving {
-        val place = ask("Export", FileDialog.SAVE, file.name)?.toOkioPath() ?: return Saving.CANCELLED
+        val place =
+            ask("Export", FileDialog.SAVE, file.name)?.let { withEnding(it, file.name).toOkioPath() }
+                ?: return Saving.CANCELLED
         return withContext(Dispatchers.IO) {
             // What is there under this name is replaced only by the whole file.
             val unfinished = place.parent!! / "${place.name}.part"
@@ -66,4 +68,19 @@ class DesktopFiles : FileWindows {
             }
         }
     }
+}
+
+/**
+ * [chosen] with the ending of [offered] where the person left that out: without it no system knows what the
+ * file is. The dialog asked about replacing [chosen] only, so another file is never taken instead.
+ */
+internal fun withEnding(
+    chosen: File,
+    offered: String,
+): File {
+    val ending = File(offered).extension
+    if (ending.isEmpty() || chosen.extension.equals(ending, ignoreCase = true)) return chosen
+    return generateSequence(1) { it + 1 }
+        .map { n -> File(chosen.parentFile, chosen.name + (if (n == 1) "" else " $n") + ".$ending") }
+        .first { !it.exists() }
 }

@@ -69,6 +69,11 @@ are meant:
   - in the sheet for exporting, a row "Cards" with "All" and "10 found in Browse". It is there only while Browse
     looks for something and finds it, and Browse itself has no new control;
   - a file opened with Recto from elsewhere leads to the same sheet.
+- On a Mac, since 2026-12-23, as the system expects it and with commands that Recto has anyway:
+  - the menus File, Edit, View and Window at the top of the screen, beside the one with Recto's name, which has
+    About, Settings and Quit. "New Card", "Find", "Decks", "Browse", "Statistics" and the zoom do what their keys do;
+  - the window's title bar takes the colour of the canvas, with the system's own buttons and title (G17);
+  - closing the window leaves Recto in the Dock, and pressing it there brings the window back. Quitting ends it.
 - Pictures and sounds have no artboard. The owner approved these additions on 2026-12-23, together with JLayer
   (LGPL 2.1), which plays MP3 files on the desktop:
   - a card's picture stands above its words, takes at most 40 % of the card's height and is never cropped. What

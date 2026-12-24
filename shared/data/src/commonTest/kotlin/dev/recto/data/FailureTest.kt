@@ -9,6 +9,7 @@ import dev.recto.core.Grade
 import dev.recto.core.NoteContent
 import dev.recto.core.NoteKind
 import kotlinx.coroutines.flow.first
+import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -79,6 +80,59 @@ class FailureTest {
             restored.close()
         }
 
+    /** Android ends the app over a message of SQLite's that quotes these. */
+    @Test
+    fun brokenNamesOfTablesAreNotSaidAloud() =
+        storageTest {
+            sample()
+            close()
+            val whole = platform.files.read(folder.collection) { readByteString() }
+            listOf(
+                "UPDATE sqlite_master SET name = CAST(x'ff80c1' AS TEXT) WHERE name = 'cards'",
+                "UPDATE sqlite_master SET sql = CAST(x'ff80c1' AS TEXT) WHERE name = 'cards'",
+                "UPDATE sqlite_master SET sql = sql || CAST(x'f0' AS TEXT) WHERE name = 'notes'",
+            ).forEach { harm ->
+                platform.files.write(folder.collection) { write(whole) }
+                BundledSQLiteDriver().open(folder.collection.toString()).apply {
+                    execSQL("PRAGMA writable_schema = ON")
+                    execSQL(harm)
+                    execSQL("PRAGMA wal_checkpoint(TRUNCATE)")
+                    close()
+                }
+                val before = platform.files.read(folder.collection) { readByteString() }
+                assertEquals(Outcome.Failure(Problem.UNREADABLE), files.open(), harm)
+                assertEquals(before, platform.files.read(folder.collection) { readByteString() })
+            }
+        }
+
+    /** Whatever comes of it, Recto is there afterwards to say so. */
+    @Test
+    fun damageAmongTheTablesNamesEndsNothing() =
+        storageTest {
+            sample()
+            close()
+            val whole = platform.files.read(folder.collection) { readByteArray() }
+            val random = Random(5)
+            repeat(DAMAGED) {
+                val harmed = whole.copyOf()
+                repeat(random.nextInt(1, 12)) {
+                    harmed[random.nextInt(100, 5 * 4_096)] = random.nextInt(128, 256).toByte()
+                }
+                listOf("-wal", "-shm").forEach {
+                    platform.files.delete(folder.root / (folder.collection.name + it), mustExist = false)
+                }
+                platform.files.write(folder.collection) { write(harmed) }
+                when (val opened = files.open()) {
+                    is Outcome.Success -> {
+                        opened.value.browse(BrowseQuery())
+                        opened.value.close()
+                    }
+                    is Outcome.Failure -> assertTrue(opened.problem != Problem.NEWER || harmed[60] < 0)
+                    is Outcome.No -> error("No: $opened")
+                }
+            }
+        }
+
     @Test
     fun aFullDiskLosesOnlyTheChangeThatDidNotFit() =
         storageTest {
@@ -121,4 +175,8 @@ class FailureTest {
         Problem.entries.forEach {
             assertTrue(it.title.isNotBlank() && it.advice.endsWith("."), "$it")
         }
+
+    private companion object {
+        const val DAMAGED = 150
+    }
 }

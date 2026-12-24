@@ -155,13 +155,15 @@ internal class AnkiFile private constructor(
         listOf(
             "templates",
             "notetypes",
-        ).forEach { atMost(limits.description, "sum(length(config)) FROM $it") }
+        ).forEach {
+            atMost(limits.description, "sum(length(config)) FROM (SELECT config FROM $it LIMIT $PARTS)")
+        }
         val fields =
             rows("SELECT ntid, ord, substr(name, 1, $NAME) FROM fields LIMIT $PARTS") {
                 Triple(it.getLong(0), it.getLong(1), it.getText(2))
             }.groupBy { it.first }
         val templates =
-            rows("SELECT ntid, ord, config, substr(name, 1, $NAME) FROM templates") {
+            rows("SELECT ntid, ord, config, substr(name, 1, $NAME) FROM templates LIMIT $PARTS") {
                 val config = Protobuf(it.getBlob(2))
                 Triple(
                     it.getLong(0),
@@ -169,7 +171,7 @@ internal class AnkiFile private constructor(
                     AnkiTemplate(it.getText(3), config.text(1), config.text(2)),
                 )
             }.groupBy { it.first }
-        return rows("SELECT id, config FROM notetypes") { row ->
+        return rows("SELECT id, config FROM notetypes LIMIT $PARTS") { row ->
             val id = row.getLong(0)
             id to
                 AnkiType(
@@ -308,6 +310,7 @@ internal class AnkiFile private constructor(
         private val PLAIN_TABLE = Regex("^\\s*CREATE\\s+TABLE\\s", RegexOption.IGNORE_CASE)
         private val COMPUTED = Regex("\\bAS\\s*\\(", RegexOption.IGNORE_CASE)
         private val FSRS = Regex("\"[sd]\"\\s*:")
+        private val WHOLE = listOf("col", "notes", "cards", "revlog")
         private const val NAME = 1_000
         private const val IN_ONE_QUERY = 500
 
@@ -364,9 +367,15 @@ internal class AnkiFile private constructor(
                     plain
                 }
             if (!isPlain) throw BadPackage(BadPackage.Reason.UNREADABLE)
-            val verdict =
-                reading { prepare("PRAGMA quick_check(1)").use { if (it.step()) it.getText(0) else "" } }
-            if (verdict != "ok") throw BadPackage(BadPackage.Reason.UNREADABLE)
+            // One by one, and not the others: those have an index in an order that only Anki knows, over which
+            // SQLite would give up. Of those, nothing is read without a limit.
+            WHOLE.forEach { table ->
+                val verdict =
+                    reading {
+                        prepare("PRAGMA quick_check($table)").use { if (it.step()) it.getText(0) else "" }
+                    }
+                if (verdict != "ok") throw BadPackage(BadPackage.Reason.UNREADABLE)
+            }
         }
 
         private fun unpack(

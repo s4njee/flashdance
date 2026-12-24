@@ -2,8 +2,6 @@ package dev.recto.desktop
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyShortcut
 import androidx.compose.ui.window.FrameWindowScope
 import androidx.compose.ui.window.MenuBar
 import dev.recto.ui.app.RectoGraph
@@ -16,27 +14,16 @@ import javax.swing.plaf.FontUIResource
 import javax.swing.plaf.metal.MetalLookAndFeel
 import kotlin.math.roundToInt
 
-/** At the top of the screen on macOS, which expects more in it, and of the window elsewhere. */
+/** At the top of the window on Linux and Windows. A Mac has [MacMenu]. */
 @Composable
-internal fun FrameWindowScope.RectoMenu(
-    graph: RectoGraph,
-    onClose: () -> Unit,
-) = MenuBar {
-    Menu("File", mnemonic = 'F') {
-        Item("Import…", mnemonic = 'I', onClick = graph::import)
-        Item("Export…", mnemonic = 'E', onClick = graph::export)
-        Item("Backups…", mnemonic = 'B', onClick = graph::showBackups)
-    }
-    if (Desktop.isMac) {
-        Menu("Window") {
-            Item("Zoom In", shortcut = KeyShortcut(Key.Equals, meta = true)) { graph.zoomBy(1) }
-            Item("Zoom Out", shortcut = KeyShortcut(Key.Minus, meta = true)) { graph.zoomBy(-1) }
-            Item("Actual Size", shortcut = KeyShortcut(Key.Zero, meta = true)) { graph.resetZoom() }
-            Separator()
-            Item("Close", shortcut = KeyShortcut(Key.W, meta = true), onClick = onClose)
+internal fun FrameWindowScope.RectoMenu(graph: RectoGraph) =
+    MenuBar {
+        Menu("File", mnemonic = 'F') {
+            Item("Import…", mnemonic = 'I', onClick = graph::import)
+            Item("Export…", mnemonic = 'E', onClick = graph::export)
+            Item("Backups…", mnemonic = 'B', onClick = graph::showBackups)
         }
     }
-}
 
 private const val TEXT = 13
 private const val HIGH = 5

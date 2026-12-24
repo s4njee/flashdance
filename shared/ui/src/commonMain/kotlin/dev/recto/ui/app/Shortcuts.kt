@@ -40,7 +40,13 @@ internal class Shortcuts(
         }
         // A key held down repeats. An answer has to be given on purpose.
         val repeated = !held.add(event.key)
-        val command = if (platform.usesCommandKey) event.isMetaPressed else event.isCtrlPressed
+        // With both, it is one of the system's, such as a Mac's Ctrl+Cmd+F for the full screen.
+        val command =
+            if (platform.usesCommandKey) {
+                event.isMetaPressed && !event.isCtrlPressed
+            } else {
+                event.isCtrlPressed && !event.isMetaPressed
+            }
         return when {
             event.isAltPressed -> false
             command -> withCommand(event)

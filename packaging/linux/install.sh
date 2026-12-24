@@ -22,7 +22,8 @@ rm -f "$stage$prefix/bin/recto" "$share/applications/dev.recto.app.desktop" \
 
 if [ -z "$remove" ]; then
     mkdir -p "$app" "$stage$prefix/bin" "$share/applications" "$share/mime/packages" "$share/metainfo"
-    cp -R "$here/Recto/." "$app/"
+    # Keeps the files' times, which Java may ask for before it uses the classes laid out for a quick start, and not their owner.
+    tar -C "$here/Recto" -cf - . | tar -C "$app" -xof -
     ln -s ../lib/recto-app/bin/Recto "$stage$prefix/bin/recto"
     cp "$here/share/dev.recto.app.xml" "$share/mime/packages/"
     cp "$here/share/dev.recto.app.metainfo.xml" "$share/metainfo/"

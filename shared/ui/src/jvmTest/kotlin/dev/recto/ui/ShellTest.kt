@@ -9,6 +9,7 @@ import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.withKeysDown
 import dev.recto.data.AccentChoice
 import dev.recto.data.Problem
@@ -32,6 +33,17 @@ class ShellTest {
             key(Key.N, Key.CtrlLeft)
             see("Card type")
             key(Key.Escape)
+            see("15 cards to study today")
+        }
+
+    /** As with Ctrl+Cmd+F, which is the full screen on a Mac. */
+    @Test
+    fun leavesTheSystemsKeysAlone() =
+        appTest(Device.DESKTOP) {
+            ui.onAllNodes(isRoot())[0].performKeyInput {
+                withKeysDown(listOf(Key.CtrlLeft, Key.MetaLeft)) { pressKey(Key.Two) }
+            }
+            ui.waitForIdle()
             see("15 cards to study today")
         }
 

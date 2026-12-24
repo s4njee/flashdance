@@ -112,6 +112,7 @@ class CollectionFiles(
     private fun prepare() {
         val version = raw(folder.collection) { it.number("PRAGMA user_version") }
         if (version > RectoDatabase.VERSION) throw NewerCollection()
+        raw(folder.collection) { it.refuseBrokenNames() }
         if (version in 1 until RectoDatabase.VERSION) copy(Backup.Reason.BEFORE_UPDATE)
     }
 
@@ -429,6 +430,25 @@ class CollectionFiles(
 
 /** The file's schema is one this version does not know. */
 internal class NewerCollection : Exception("The collection is from a newer version")
+
+/**
+ * SQLite's messages quote the names in a file, and Android ends an app that is given one with broken
+ * characters, at least in debug builds. While the schema may be written, SQLite quotes nothing. Recto's own
+ * names are plain. What was read of the schema this way is forgotten again, since SQLite forgives more in it.
+ */
+private fun SQLiteConnection.refuseBrokenNames() {
+    execSQL("PRAGMA writable_schema = ON")
+    val isPlain =
+        prepare("SELECT type, name, tbl_name, sql FROM sqlite_master").use { row ->
+            generateSequence { row.step().takeIf { it } }.all {
+                (0 until row.getColumnCount()).all { at ->
+                    row.isNull(at) || row.getBlob(at).all { it >= 0 }
+                }
+            }
+        }
+    execSQL("PRAGMA writable_schema = RESET")
+    if (!isPlain) throw UnreadableRow("the names of the tables are damaged")
+}
 
 /** Whatever is still in the source's write-ahead log is in the copy; the copy has no log of its own. */
 private fun SQLiteConnection.copyInto(file: Path) =

@@ -8,6 +8,7 @@ import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.nio.file.attribute.PosixFilePermissions
 import java.util.concurrent.TimeUnit
+import kotlin.io.encoding.Base64
 
 /**
  * The password in the desktop's keyring, through the command each system has for it: libsecret's on Linux
@@ -27,7 +28,9 @@ class DesktopSecrets(
             val kept =
                 when {
                     isLinux -> run(listOf("secret-tool", "lookup") + ATTRIBUTES, "")
-                    isMac -> run(listOf("security", "find-generic-password", "-s", SERVICE, "-w"), "")
+                    isMac ->
+                        run(listOf("security", "find-generic-password", "-s", SERVICE, "-w"), "")
+                            ?.let(::decoded)
                     else -> null
                 }
             (kept?.trimEnd('\n') ?: readFile())?.takeIf { it.isNotEmpty() }
@@ -41,7 +44,11 @@ class DesktopSecrets(
                 isLinux -> tell(listOf("secret-tool", "store", "--label=Recto sync") + ATTRIBUTES, secret)
                 isMac -> tell(listOf("security", "-i"), macCommand(secret))
             }
-            if (get() != secret) writeFile(secret)
+            if (get() != secret) {
+                // Nothing half right may stay in the keyring, which is asked first.
+                forget()
+                writeFile(secret)
+            }
         }
 
     /** Whether it worked is seen by asking for the password afterwards. */
@@ -52,10 +59,16 @@ class DesktopSecrets(
         run(command, input).let {}
     }
 
-    private fun macCommand(secret: String): String {
-        val quoted = secret.replace("\\", "\\\\").replace("\"", "\\\"")
-        return "add-generic-password -U -a recto -s $SERVICE -w \"$quoted\"\n"
-    }
+    /** In Base64, since `security` gives back anything but plain letters as a row of digits. */
+    private fun macCommand(secret: String) =
+        "add-generic-password -U -a recto -s $SERVICE -w ${Base64.encode(secret.encodeToByteArray())}\n"
+
+    private fun decoded(kept: String): String? =
+        try {
+            Base64.decode(kept.trim()).decodeToString()
+        } catch (_: IllegalArgumentException) {
+            null
+        }
 
     override suspend fun remove() = withContext(Dispatchers.IO) { forget() }
 

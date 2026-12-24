@@ -11,6 +11,8 @@ plugins {
     id("org.jetbrains.compose.hot-reload")
 }
 
+val isMac = System.getProperty("os.name").startsWith("Mac")
+
 kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.fromTarget(libs.versions.jvmTarget.get())
@@ -54,10 +56,22 @@ compose.desktop {
             macOS {
                 iconFile = file("icons/recto.icns")
                 bundleID = "dev.recto.app"
+                appCategory = "public.app-category.education"
+                minimumSystemVersion = "11.0"
+                infoPlist {
+                    extraKeysRawXml =
+                        rootProject.layout.projectDirectory
+                            .file("packaging/macos/documents.plist.xml")
+                            .asFile
+                            .readText()
+                }
             }
             windows { iconFile = file("icons/recto.ico") }
-            fileAssociation("application/vnd.recto.archive", "recto", "Recto archive")
-            fileAssociation("application/vnd.anki.apkg", "apkg", "Anki deck")
+            // A Mac is told in its own words, above: Recto must not take Anki's files from Anki there.
+            if (!isMac) {
+                fileAssociation("application/vnd.recto.archive", "recto", "Recto archive")
+                fileAssociation("application/vnd.anki.apkg", "apkg", "Anki deck")
+            }
             // The device's settings are written with it. Without it they are lost, and only in the package.
             modules("jdk.unsupported")
         }
@@ -65,48 +79,79 @@ compose.desktop {
 }
 
 /**
- * With its own classes laid out in a file, Java starts about 0.4 s sooner (PERFORMANCE.md). jpackage leaves that
- * file out, and only the packaged Java can make it. macOS would need it before signing, and Windows has not been tried.
+ * Java starts sooner with the classes it needs laid out in files: its own, and Recto's (PERFORMANCE.md). jpackage
+ * makes neither, and only the packaged Java can. Started as it is here, Java does not notice when a jar is another
+ * one than the second file was made from. So that file is made with every package, and JLayer, which anybody may
+ * replace, is never in it. Windows has not been tried.
  */
 abstract class ShareClasses : DefaultTask() {
     @get:Internal
     abstract val app: DirectoryProperty
 
-    @get:OutputFile
-    val made = app.file("lib/runtime/lib/server/classes.jsa")
+    @get:Input
+    abstract val mac: Property<Boolean>
 
     @get:Inject
     abstract val runs: ExecOperations
 
     @TaskAction
     fun make() {
-        val folder = app.get().asFile
-        made.get().asFile.delete()
+        val top = app.get().asFile
+        val inside = if (mac.get()) top.resolve("Contents") else top.resolve("lib")
+        val java = if (mac.get()) inside.resolve("runtime/Contents/Home") else inside.resolve("runtime")
+        val program = if (mac.get()) inside.resolve("MacOS/Recto") else top.resolve("bin/Recto")
+        val own = java.resolve("lib/server/classes.jsa")
+        val rectos = inside.resolve("app/recto.jsa")
+        val settings = inside.resolve("app/Recto.cfg")
+        listOf(own, rectos).forEach { it.delete() }
+        settings.writeText(settings.readLines().filter { it !in SETTINGS }.joinToString("\n", postfix = "\n"))
+        start(program, "-Xshare:dump")
+        check(own.exists()) { "Java has not made its class file" }
+        start(program, "-XX:ArchiveClassesAtExit=$rectos -Drecto.rehearsal=1 -Djava.awt.headless=true")
+        check(rectos.exists()) { "Java has not made Recto's class file" }
+        check("javazoom" !in rectos.readText(Charsets.ISO_8859_1)) { "JLayer's classes are in Recto's file" }
+        // The last part of this file is what Java is started with.
+        settings.appendText(SETTINGS.joinToString("\n", postfix = "\n"))
+    }
+
+    private fun start(
+        program: File,
+        options: String,
+    ) {
         runs.exec {
-            commandLine(folder.resolve("bin/Recto").path)
-            environment("JAVA_TOOL_OPTIONS", "-Xshare:dump")
+            commandLine(program.path)
+            environment("JAVA_TOOL_OPTIONS", options)
             standardOutput = ByteArrayOutputStream()
             errorOutput = standardOutput
         }
-        check(
-            folder.resolve("lib/runtime/lib/server/classes.jsa").exists(),
-        ) { "Java has not made its class file" }
+    }
+
+    private companion object {
+        val SETTINGS =
+            listOf(
+                "java-options=-XX:SharedArchiveFile=\$APPDIR/recto.jsa",
+                "java-options=-Xlog:cds=off",
+                "java-options=-Xlog:cds+dynamic=off",
+            )
     }
 }
 
-if (System.getProperty("os.name") == "Linux") {
-    val shareClasses =
-        tasks.register<ShareClasses>("shareClasses") {
-            app = layout.buildDirectory.dir("compose/binaries/main/app/Recto")
-            // The one that is there may belong to another app: making the app again leaves none.
-            outputs.upToDateWhen { false }
-        }
-    // Whoever takes the app from its folder finds it there.
+val shareClasses =
+    tasks.register<ShareClasses>("shareClasses") {
+        val name = if (isMac) "Recto.app" else "Recto"
+        app = layout.buildDirectory.dir("compose/binaries/main/app/$name")
+        mac = name.endsWith(".app")
+        // The one that is there may belong to another app: making the app again leaves none.
+        outputs.upToDateWhen { false }
+        mustRunAfter("createDistributable")
+    }
+
+if (isMac || System.getProperty("os.name") == "Linux") {
+    // Whoever takes the app from its folder finds them there.
     tasks.matching { it.name == "createDistributable" }.configureEach { finalizedBy(shareClasses) }
     tasks
-        .matching { it.name in listOf("packageDeb", "packageRpm", "linuxTarball") }
+        .matching { it.name in listOf("packageDeb", "packageRpm", "linuxTarball", "macImage") }
         .configureEach { dependsOn(shareClasses) }
-    shareClasses.configure { mustRunAfter("createDistributable") }
 }
 
 /** The app, its launcher entry and icons, and a script that puts them in their places. */
@@ -120,6 +165,8 @@ tasks.register<Tar>("linuxTarball") {
     archiveFileName = "$top.tar.gz"
     destinationDirectory = layout.buildDirectory.dir("linux")
     compression = Compression.GZIP
+    // A Java that looks whether the jars are still the same goes by their times.
+    isPreserveFileTimestamps = true
     // Without this nothing in it could be run.
     useFileSystemPermissions()
     into(top)
@@ -134,5 +181,75 @@ tasks.register<Tar>("linuxTarball") {
                 filter { it.replace("@VERSION@", version).replace("@DATE@", day) }
             }
         }
+    }
+}
+
+/**
+ * The app in a disk image, with a link to the folder it belongs in. It is signed with no identity, which this
+ * Mac's processor asks for and which other Macs do not trust: see packaging/macos/README.md.
+ */
+abstract class MacImage : DefaultTask() {
+    @get:InputDirectory
+    abstract val app: DirectoryProperty
+
+    @get:Input
+    abstract val version: Property<String>
+
+    @get:OutputFile
+    abstract val image: RegularFileProperty
+
+    @get:Inject
+    abstract val runs: ExecOperations
+
+    @get:Inject
+    abstract val files: FileSystemOperations
+
+    @TaskAction
+    fun make() {
+        val top = temporaryDir.resolve("image")
+        files.delete { delete(top) }
+        top.mkdirs()
+        val copy = top.resolve("Recto.app")
+        // ditto keeps what a Mac knows of a file, links among them.
+        run("ditto", app.get().asFile.path, copy.path)
+        val plist = copy.resolve("Contents/Info.plist").path
+        // Java's own tool refuses versions below 1.
+        listOf("CFBundleShortVersionString", "CFBundleVersion").forEach {
+            run("/usr/libexec/PlistBuddy", "-c", "Set :$it ${version.get()}", plist)
+        }
+        run("codesign", "--force", "--deep", "--sign", "-", copy.path)
+        run("codesign", "--verify", "--deep", "--strict", copy.path)
+        run("ln", "-s", "/Applications", top.resolve("Applications").path)
+        val to = image.get().asFile
+        to.delete()
+        run(
+            "hdiutil",
+            "create",
+            "-quiet",
+            "-volname",
+            "Recto",
+            "-srcfolder",
+            top.path,
+            "-format",
+            "UDZO",
+            to.path,
+        )
+    }
+
+    private fun run(vararg command: String) {
+        runs.exec { commandLine(*command) }
+    }
+}
+
+if (isMac) {
+    val recto = libs.versions.recto.get()
+    val kind = if (System.getProperty("os.arch") == "aarch64") "arm64" else "x64"
+    tasks.register<MacImage>("macImage") {
+        description = "Packs the app for Macs like this one into build/macos."
+        group = "compose desktop"
+        dependsOn("createDistributable")
+        app = layout.buildDirectory.dir("compose/binaries/main/app/Recto.app")
+        version = recto
+        image = layout.buildDirectory.file("macos/recto-$recto-macos-$kind.dmg")
     }
 }

@@ -84,6 +84,8 @@ private fun screens(): List<Rectangle> =
 
 /** [last] is the place of a window that is not maximised, to go back to. */
 internal fun WindowState.place(last: WindowPlace?): WindowPlace? {
+    // A Mac's full screen is a place of its own, which it does not start in.
+    if (placement == WindowPlacement.Fullscreen) return last
     if (placement != WindowPlacement.Floating) return last?.copy(maximised = true)
     val at = position.takeIf { it.isSpecified } ?: return last
     return WindowPlace(

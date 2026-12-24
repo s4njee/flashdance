@@ -24,6 +24,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -208,6 +209,26 @@ private fun Views(
 
     fun undo() = study?.undo() ?: model.undo()
 
+    fun search() {
+        model.browse.wantsSearch = true
+        go(Place.Browse)
+    }
+
+    val answer by rememberUpdatedState { asked: Asked ->
+        // A sheet has to be answered first, as with the keys.
+        if (overlays.isEmpty) {
+            when (asked) {
+                Asked.DECKS -> go(Place.Decks)
+                Asked.BROWSE -> go(Place.Browse)
+                Asked.STATISTICS -> go(Place.Statistics)
+                Asked.SETTINGS -> go(Place.Settings)
+                Asked.ADD -> go(Place.Add)
+                Asked.FIND -> search()
+            }
+        }
+    }
+    LaunchedEffect(graph) { graph.asked.collect { answer(it) } }
+
     val shortcuts =
         Shortcuts(
             platform = graph.platform,
@@ -215,10 +236,7 @@ private fun Views(
             browse = browse,
             onGo = ::go,
             onOpen = ::open,
-            onSearch = {
-                model.browse.wantsSearch = true
-                go(Place.Browse)
-            },
+            onSearch = ::search,
             onUndo = ::undo,
             onZoom = { if (it == 0) graph.resetZoom() else graph.zoomBy(it) },
             onDebug = onDebug,

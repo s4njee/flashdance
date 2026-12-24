@@ -183,6 +183,11 @@ class Package {
                 execSQL("INSERT INTO templates VALUES (${type.id}, $n, 'Card', X'${config.toHexString()}')")
             }
         }
+        // Over these SQLite gives up, once their order is Anki's.
+        execSQL("CREATE UNIQUE INDEX idx_decks_name ON decks (name)")
+        execSQL("CREATE UNIQUE INDEX idx_notetypes_name ON notetypes (name)")
+        execSQL("CREATE UNIQUE INDEX idx_fields_name_ntid ON fields (name, ntid)")
+        execSQL("CREATE INDEX idx_templates_name_ntid ON templates (name, ntid)")
         // Anki's own way to compare names, which nobody else has. It can only be named behind SQLite's back.
         execSQL("PRAGMA writable_schema = ON")
         execSQL(

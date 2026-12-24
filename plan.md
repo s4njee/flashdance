@@ -192,7 +192,7 @@ changes what people see, show the owner before building it out.
 | G14 | Import, export, backups | Built in M6. A section in Settings, the desktop File menu, "Import…" while there are no decks, a preview before any import, and "Open with Recto" | E12 |
 | G15 | The on-screen keyboard covering the form | Built in M3. The form scrolls the focused field into view, Add stays at the top, and a bar over the keyboard has "[[ ]]" and "Next" | S7.8 |
 | G16 | Heatmap and chart values on touch (the design uses hover tooltips) | Built. Tap a cell or bar to show its value at the right of the heading. On the heatmap it stands at the right of the heading, where the artboards say "Sample history" | S5.5, S9.2 |
-| G17 | Desktop window title bar | The system's title bar everywhere so far; a transparent one on macOS needs a Mac to try | S4.9 |
+| G17 | Desktop window title bar | Settled on 2026-12-23: the system's title bar everywhere; on macOS it takes the colour of the canvas | S4.9 |
 | G18 | Errors: collection unreadable, disk full, newer schema | An inline message in the panel and a blocking screen at start | S3.9 |
 | G19 | Sync: setting it up, its state, its errors | A Sync section in Settings; a quiet status line at the sidebar's foot (in Settings on phone); a message only when something needs the person | S11.8, S11.9 |
 | G21 | Pictures and sounds on cards | Eight additions and JLayer, approved by the owner on 2026-12-23; they are listed in `design/README.md` | E15 |
@@ -449,7 +449,8 @@ the Android emulator (11 s) and on an iPhone simulator (about 40 s in a debug bu
 to a second Linux copy, where every file was the same to the byte, and to the emulator, which on mobile data took
 the cards and left the files until Wi-Fi was back. Linux's sound was compared with what ffmpeg makes of the same
 file. By tests only: 300,000 simulated runs, damaged files, sounds other than MP3. **Open: real phones, the
-iPhone's ringer switch, macOS and Windows.**
+iPhone's ringer switch, and Windows.** On macOS the sounds play since
+2026-12-23.
 
 Decided on 2026-12-23, before anything is released. **Changing these later means a migration on every device.**
 
@@ -497,7 +498,7 @@ Decided on 2026-12-23, before anything is released. **Changing these later means
 | S1.2 Typography, S1.8 Screenshots | Done (iOS seen in a simulator, not compared with the design picture by picture; CI's fonts unproven) |
 | S1.3 Text entry | Japanese typing works in an iPhone simulator, with its own keyboard (§4.8). **Open: Android and the Linux desktop, which need a person and an input method** |
 | S1.4 Database, S1.5 Long lists | Settled on the desktop and an emulator. **Open: a mid-range phone, iOS** |
-| S1.6 Desktop window | Linux done, with fractional scaling since 2026-12-23 (§4.8). **Open: macOS, Windows** |
+| S1.6 Desktop window | Linux done, with fractional scaling since 2026-12-23 (§4.8), and macOS (§4.9). **Open: Windows** |
 | S1.7 Anki packages | All three formats read on the JVM. **Open: iOS, a deck of the owner's** |
 | S1.9 Sync | Merge rules settled by a million simulated runs; WebDAV works. **Open: Google Drive, which needs S0.7** |
 
@@ -518,7 +519,7 @@ overloaded; alone it passed in 20 seconds.
 | S3.3 Browse | Done; at 100,000 cards near the budget on an emulator (`spikes/database/RESULTS.md`). **Open: a real phone** |
 | S3.5 Crash safety | JVM: killed processes, a kill inside a change, a full disk, a folder that cannot be written. Emulator: `kill -9` by hand, and the shared crash tests, which pass in the iPhone simulator too. **Power loss is tested nowhere** |
 | S3.7 Backups | Done. Since 2026-12-23 a copy is compressed to about a third; up to 16 are kept. Those made before can still be restored |
-| S3.8 Settings and paths | Done. The accent, the zoom and the window's place are device settings. The one-copy lock runs on Linux; **macOS and Windows unseen** |
+| S3.8 Settings and paths | Done. The accent, the zoom and the window's place are device settings. The one-copy lock runs on Linux. On macOS the settings and the paths were tried, and the system itself keeps to one copy. **Windows unseen** |
 | S3.9 Failure surfaces | Done with M2: the blocking screen with its backup, and messages for changes that failed |
 
 ### 4.3 Where M2 stands
@@ -537,7 +538,7 @@ since M3; importing them waits for E12.
 | S4.5 Navigation and back | Done with Android's predictive back, Escape and the iOS back swipe (simulator) |
 | S4.7 Messages | Done |
 | S4.8 Keys | Done |
-| S4.9 Desktop window | Place, size, minimum and zoom done. The menu bar exists on macOS only and is short; File and Edit come with what they hold. **Open: macOS, Windows** |
+| S4.9 Desktop window | Place, size, minimum and zoom done. macOS has its whole menu bar since 2026-12-23 (§4.9). **Open: Windows** |
 | S4.10 Motion, text size | Done to 200 %, on iOS up to its largest size (simulator). Fields that are open while the size is changed keep the old one until the view is opened again |
 | S5.1–S5.5 Decks | Done |
 | S5.6 First run | "New deck…" only (G5) |
@@ -712,16 +713,25 @@ Begun on 2026-12-22. The design has nothing for it (G14); the owner approved wha
 - *An Anki deck of the owner's:* the Tae Kim course was imported by hand on 2026-12-23, in the packaged Linux app
   and on the emulator: 2,163 of its 2,164 notes, with every word its cards show, compared with the file by a
   script. Its pictures, sounds and 2,076 Reading cards came with E15 on the same day (§3.8), on an iPhone simulator
-  too. **It has no reviews: a deck with a schedule is still needed.**
+  too. It has no reviews.
+- *Anki's schedules, with simulated reviews and not a person's own:* on 2026-12-23 Anki 26.11's own code studied
+  copies of that deck over 60 made-up days: 24,000 answers with SM-2, with FSRS and with a change from one to the
+  other, with lapses, suspended and buried cards, a filtered deck and cards put back or moved by hand. Each was
+  exported in the current and in the older format and imported on Linux and on the Android emulator. A script
+  compared due days, intervals, eases, lapses, suspended cards and the reviews: 1,008, 1,052 and 1,212 studied
+  cards were as in Anki, in all twelve imports. One card of each could not be compared, being the note that Recto
+  leaves out. **The first of these imports failed:** Recto refused every file in Anki's current format, because
+  SQLite cannot check an index in an order that only Anki knows. The made-up packages had no such index, and have
+  one now. A deck that a person has studied has still not been tried; the owner has none.
 - *Beta builds:* not begun. They need the owner's store accounts and a GitHub repository.
 
 | Story | State on 2026-12-22 |
 |---|---|
 | S12.1 Archive | Done. 100,000 cards with 826,000 reviews came into the emulator in about a minute, with 65 MB of memory at most. **Open: the same on a real phone** |
 | S12.2 CSV and TSV | Done. The sheet for exporting offers "found in Browse" while something is looked for there, as a table or an archive. Tried by hand in the packaged Linux app and on the Android emulator |
-| S12.3 Anki | Written for all three formats, with decks, scheduling, reviews and cloze, and tested on the JVM, the Android emulator and the iPhone simulator with made-up packages: old and new, damaged, hostile and very large. A real deck since 2026-12-23: before that day not one of its notes would have come. The import took under 5 s and 103 MB on the emulator. **Open: a real deck with a schedule, and a real phone** |
-| S12.4 Files | Done: the system's pickers on Android and iOS, its dialogs on the desktop. **Open: macOS and Windows** |
-| S12.5 Open with Recto | Done on Android, on iOS and for `recto file.apkg`, also while Recto is running. The Linux packages tell the desktop which files Recto opens. **Open: Windows, macOS** |
+| S12.3 Anki | Written for all three formats, with decks, scheduling, reviews and cloze, and tested on the JVM, the Android emulator and the iPhone simulator with made-up packages: old and new, damaged, hostile and very large. A real deck since 2026-12-23: before that day not one of its notes would have come. The import took under 5 s and 103 MB on the emulator. **Real exports with simulated reviews** since 2026-12-23 (below). **Open: a real phone, and a deck that a person has studied** |
+| S12.4 Files | Done: the system's pickers on Android and iOS, its dialogs on the desktop, macOS among them. **Open: Windows** |
+| S12.5 Open with Recto | Done on Android, on iOS and for `recto file.apkg`, also while Recto is running. The Linux packages tell the desktop which files Recto opens, and so does the Mac app, tried with an Anki deck, a table and an archive. **Open: Windows** |
 | S12.6 Backups | Done |
 | S12.7 Device backups | **Android: off, decided by the owner on 2026-12-23**, because Settings says that Recto sends cards only to the sync server. The manifest has `allowBackup="false"`, and `check` fails when the merged one does not (`checkDebugNoCloudBackup`). A lost phone is restored from sync or an archive. **iOS: left out as well, as a working default that the owner has not decided on.** The app marks its whole folder as excluded at every start, so the collection, its side files, Recto's own backups and the device's settings are in neither an iCloud nor a computer backup. To let them in, set `IN_PHONE_BACKUPS` in `IosPlatform.kt` to true and turn `PhoneBackupTest.theAppsOwnFolderIsLeftOut` around; the mark stays on the disk, so taking the code out is not enough. A lost iPhone is restored from sync or an archive |
 
@@ -763,24 +773,25 @@ Decided while building:
 ### 4.8 Where M7 and M8 stand
 
 Begun on 2026-12-23 with what needs no account, device or money. **Both exits are open.** Nothing here was
-tried on a real phone, on macOS or on Windows.
+tried on a real phone or on Windows; the Mac is in §4.9.
 
 | Story | State on 2026-12-23 |
 |---|---|
-| S13.1 Budgets | Measured with 100,000 cards: `PERFORMANCE.md`. The emulator starts in 0.6 to 1.0 s. **The Linux app takes 2.6 to 2.8 s, over its budget. Open: the reference devices, a baseline profile** |
+| S13.1 Budgets | Measured with 100,000 cards: `PERFORMANCE.md`. The emulator starts in 0.6 to 1.0 s. The Linux app takes 1.4 s since 2026-12-23, within its budget. **Open: the reference devices, a baseline profile** |
 | S13.2 Screen readers | Every control has a name and a role, held by `ReachTest`. **Open: a session with TalkBack and with VoiceOver** |
 | S13.3 Keyboard | Every control on the six main views is reached with Tab, held by `ReachTest` |
 | S13.4 Contrast | Every pair of colours is held to 4.5 : 1 by `ContrastTest`. Two did not pass and were changed: `design/README.md`. Faint text on a row under the pointer is at 4.0 to 4.4 and was left |
 | S13.5, S13.6 UI and screenshot tests | Run on the JVM. **Open: UI tests on Android and iOS, and CI** |
 | S13.7 Fuzz | 1.5 million damaged archives, tables and Anki packages: no crash, no hang, and the collection was as before or took what was whole. `DamageTest` runs a few in every `check`, and on the emulator, where 4,500 more were tried |
 | S13.8 Odd texts | `OddTextsTest`. Arabic and Hebrew were set as if written from the left, and are not any more |
-| S13.9 Device matrix | Emulators of a phone, a tablet and a foldable, folded in the middle of a card. **Open: everything real; an iPad; macOS, Windows** |
+| S13.9 Device matrix | Emulators of a phone, a tablet and a foldable, folded in the middle of a card. **Open: everything real; an iPad, whose hand test was left out at the owner's wish on 2026-12-23; Windows** |
 | S13.10 Dogfood log | **Not begun: the owner's** |
 | S14.1 Icon | Done: `design/icon/make.py` draws every size from the wordmark. **Open: store art** |
 | S14.2 Android release | Shrinking works: 10 MB instead of 23. The shrunk build imported the real deck and showed and played it; sync was not tried in it. **Open: signing, the bundle, the listing** |
 | S14.3 iOS release | The privacy manifest is there. **Open: all else** |
 | S14.4 Linux packages | A tarball with an installer, and an Arch `PKGBUILD`; both were built and installed in a throwaway place. **Open: .deb and .rpm, whose tools are not on this machine; a project licence and a homepage for the metadata** |
-| S14.5, S14.6 Other desktops, pipeline | **Not begun** |
+| S14.5 Other desktops | An unsigned Mac app and disk image, `./gradlew :apps:desktop:macImage` (§4.9). **Open: a certificate, notarisation, a Mac with an Intel chip, Windows** |
+| S14.6 Pipeline | **Not begun** |
 | S14.7 Guide and privacy | `docs/user-guide.md`, and `docs/privacy.md` as a draft. **Open: a contact address, a page, pictures** |
 | S14.8 Changelog | `CHANGELOG.md` |
 
@@ -794,13 +805,47 @@ Found while doing this:
   at the start only, so a change shows after a restart, and a second screen with another scale is not followed.
 - SQLite's messages quote the names in a file, and Android ended the app over one with broken characters: a
   damaged Anki package closed Recto on the emulator, whose builds check for that. An import now makes SQLite quote
-  nothing and refuses a file whose tables have other than plain names. **Known gap:** a damaged collection of
-  Recto's own could still do it in a debug build.
+  nothing and refuses a file whose tables have other than plain names. Since 2026-12-23 a collection of Recto's own is
+  looked at in the same way before it is opened; 150 damaged ones and three with broken names are tried in every check.
 - What unpacks a file of a newer Anki package was never closed, and kept memory outside Java's for each picture
   and sound. Found when a run of damaged files took 35 GB.
 - A backup is compressed only after SQLite has written and checked it, and counts only once it has been
   unpacked again and is the same. Beside it stands the list of the pictures and sounds it uses, so that tidying
   up need not unpack it. The copy kept when a backup is restored stays plain.
+- **For the release:** the launcher that Arch's Java puts into the Linux package ends with "pure virtual method called"
+  each time Recto is closed, after Recto itself has ended. Nothing is lost, but the system notes a crash. It is in
+  Java's `libapplauncher.so`, not in Recto. Try the package made with another build of Java.
+
+### 4.9 Recto on the Mac
+
+Begun on 2026-12-23, when the owner asked for it, on a Mac with an M chip and macOS 26.
+
+`./gradlew :apps:desktop:macImage` makes `Recto.app` and a disk image, signed without a certificate: what that means for
+opening it is in `packaging/macos/README.md`. Its menus and what the window does are in `design/README.md`.
+
+Tried by hand in the packaged app, with a data folder of its own, the Tae Kim deck and 4,242 cards:
+
+- the deck, a table and an archive opened as the Finder opens them, with Recto running and not; the import in 4 s;
+- studying with pictures, and sound that comes by itself, seen in the Mac's own list of who uses the speaker;
+- adding a card with Japanese text, Browse and its search, Statistics, exporting through the Mac's own dialog, a backup;
+- the menus, Command with 1, N, F, Z, C, V, A, W and the comma, the full screen, closing and coming back from the Dock
+  with an unfinished card, quitting with one and without.
+
+By tests only: a real server through sync's own tests, the real keychain. **Not tried yet: setting up sync in its form,
+restoring a backup, Command+W while About is in front, the trackpad, sleep and waking during a sync, VoiceOver, an
+older macOS, another Mac.** Typing Japanese needs an input source that this Mac does not have. There is no light look
+to follow the system with, since the design has none.
+
+Found while doing this, and mended:
+
+- Recto went on running without a window after quitting, held by the menus for while there is none.
+- Control+Command+F, the full screen, also asked for the search. Keys with both are now left to the system.
+- A name typed in the Mac's dialog without its ending gave a file that nothing opened.
+- The keychain's tool gives back a password with a letter such as ü as a row of digits, and sync would have been
+  refused by the server. It is kept in Base64 now.
+
+The window of the packaged app is there after 1.7 to 2.5 s with 100,000 cards, measured while the Mac was busy. **To be
+measured again on a quiet one.**
 
 ---
 

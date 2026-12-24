@@ -8,7 +8,7 @@ The sample is 100,000 cards in 40 decks with 826,218 reviews.
 
 | Budget | Android emulator, release build | Linux package |
 |---|---|---|
-| Cold start to Decks: 1.0 s Android, 1.5 s desktop | 0.59 to 0.96 s, median 0.81 (`am start -W`: the first frame, not yet the counts) | 2.6 to 2.8 s, once 5.8, until the window is there. **Over** |
+| Cold start to Decks: 1.0 s Android, 1.5 s desktop | 0.59 to 0.96 s, median 0.81 (`am start -W`: the first frame, not yet the counts) | 1.35 to 1.59 s, median 1.44, until the window is there. 2.1 to 2.9 s before Recto's classes were laid out |
 | Cold start on iOS: 0.8 s | - | - |
 | Memory on a phone: 250 MB | 57 MB after scrolling Browse and answering, 65 MB at most while importing it all | 280 to 300 MB |
 | Browse's first page: 150 ms | 145 to 210 ms | 59 to 111 ms |
@@ -26,7 +26,11 @@ Frame times are left out: the emulator draws with this machine's processor, whic
 
 - **The Linux package carries a file of Java's own classes** (`shareClasses` in `apps/desktop/build.gradle.kts`, 13 MB).
   Started in turns with and without it, seven times each: median 2.7 s against 3.1 s.
-- A file of Recto's classes as well (50 MB) was tried once and saved too little to be worth its size.
+- **Since 2026-12-23 there is one of Recto's classes as well** (`recto.jsa`, 41 MB unpacked; the Mac's disk image grew from
+  74 to 91 MB). It had been tried once before, on a busy machine, and was wrongly thought to save too little. In turns,
+  seven times each: median 1.44 s against 2.23 s, at a load average of 40. The build makes it by running the finished
+  app once without a window (`Rehearsal.kt`), so it needs no screen.
+- Java's simpler compiler (`TieredStopAtLevel=1`) and its simplest collector made no difference that stood out.
 - The same app started from memory instead of the disk took 1.6 to 2 s. So on a busy machine much of the start is
   reading files, and the budget has to be judged on a quiet one.
 

@@ -88,6 +88,7 @@ Android needs its SDK: `sdk.dir=…` in `local.properties`, or `ANDROID_HOME`.
 | Desktop, reloading on save | `./gradlew :apps:desktop:hotRun --auto` |
 | Desktop package | `./gradlew :apps:desktop:createDistributable`, then `apps/desktop/build/compose/binaries/main/app/Recto/bin/Recto` |
 | Linux packages | `./gradlew :apps:desktop:linuxTarball`, into `apps/desktop/build/linux`; `packaging/linux/PKGBUILD` is made over it |
+| Mac app and image (on a Mac) | `./gradlew :apps:desktop:macImage`, into `apps/desktop/build/macos`; what being unsigned means is in `packaging/macos/README.md` |
 | The icon, after a change to the wordmark | `python3 design/icon/make.py` |
 | Android | `./gradlew :apps:android:installDebug`, then open Recto |
 | iOS (on a Mac) | open `apps/ios/Recto.xcodeproj` and run; Xcode builds the Kotlin framework itself |
@@ -99,6 +100,9 @@ component. Debug builds have it; the desktop package only with `RECTO_DEBUG=1`.
 
 Try the desktop package too when a change touches files, settings or a dependency: its Java runtime is cut
 down, and what is missing there fails only there.
+
+The package's Java starts with the classes laid out by `shareClasses`, and does not notice when a jar in the package
+is another one. Never replace a jar there by hand: make the package again.
 
 ## What cannot be checked here
 

@@ -31,9 +31,12 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
@@ -83,6 +86,9 @@ class Syncs(
     /** Tells the system that there is something to send once the app is no longer open. */
     val onLeave: () -> Unit = {},
 )
+
+/** What a menu outside the interface can ask it for. */
+enum class Asked { DECKS, BROWSE, STATISTICS, SETTINGS, ADD, FIND }
 
 /** How far opening the collection has come. */
 sealed interface Opening {
@@ -148,6 +154,14 @@ class RectoGraph(
 
     internal fun studyAllSeen() {
         studyWanted.value = false
+    }
+
+    private val asks = MutableSharedFlow<Asked>(extraBufferCapacity = 1)
+    internal val asked: SharedFlow<Asked> = asks.asSharedFlow()
+
+    /** For the menus of a Mac. Nobody hears it before the collection is open. */
+    fun ask(what: Asked) {
+        asks.tryEmit(what)
     }
 
     private var started = false
@@ -303,9 +317,11 @@ class RectoGraph(
     /** Set while the window is about to close and the interface may still ask about it. */
     internal val closing: StateFlow<(() -> Unit)?> = closings.asStateFlow()
 
+    /** A form holds something that is not saved. */
+    val hasDraft: Boolean get() = (opening.value as? Opening.Ready)?.model?.hasDraft == true
+
     /** For the desktop's window: runs [quit], after asking when a form would lose what was typed in it. */
     fun close(quit: () -> Unit) {
-        val hasDraft = (opening.value as? Opening.Ready)?.model?.hasDraft == true
         if (hasDraft) closings.value = quit else quit()
     }
 

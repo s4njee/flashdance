@@ -41,6 +41,49 @@ class DesktopSecretsTest {
             assertNull(secrets.get())
         }
 
+    /** As `security` does: what it is told on its input, and in digits what is not plain. */
+    @Test
+    fun aMacsKeychainKeepsAnyPassword() =
+        runBlocking {
+            var kept: String? = null
+            val secrets =
+                DesktopSecrets(file, "mac os x") { command, input ->
+                    when (command[1]) {
+                        "-i" -> "".also { kept = input.trim().substringAfter("-w ") }
+                        "delete-generic-password" -> "".also { kept = null }
+                        else ->
+                            kept?.let { word ->
+                                val isPlain = word.all { it in ' '..'~' }
+                                (if (isPlain) word else word.encodeToByteArray().toHexString()) + "\n"
+                            }
+                    }
+                }
+            for (password in listOf("simple", "pass word", "\"quoted\" \\ 'too' ${'$'}x", "über 川")) {
+                secrets.put(password)
+                assertEquals(password, secrets.get())
+                assertFalse(file.exists())
+            }
+            secrets.remove()
+            assertNull(secrets.get())
+        }
+
+    /** What the keyring made something else of is not taken for the password. */
+    @Test
+    fun aKeyringThatChangesItIsNotUsed() =
+        runBlocking {
+            var kept: String? = null
+            val secrets =
+                DesktopSecrets(file, "linux") { command, input ->
+                    when (command[1]) {
+                        "store" -> "".also { kept = input.uppercase() }
+                        "clear" -> "".also { kept = null }
+                        else -> kept
+                    }
+                }
+            secrets.put("word")
+            assertEquals("word", secrets.get())
+        }
+
     @Test
     fun withoutAKeyringItIsInAFileForTheOwnerAlone() =
         runBlocking {

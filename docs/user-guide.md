@@ -118,7 +118,8 @@ On the desktop your cards are here:
 
 ## Keys
 
-On a Mac, use Command in place of Ctrl.
+On a Mac, use Command in place of Ctrl. Closing the window (Command+W) leaves Recto in the Dock, with a card you
+haven't finished; Quit (Command+Q) ends it. Control+Command+F is the full screen.
 
 | Where | Key | What it does |
 |---|---|---|
