@@ -1,5 +1,5 @@
 plugins {
-    id("recto.kmp-library")
+    id("flashdance.kmp-library")
 }
 
 kotlin {
@@ -25,9 +25,10 @@ kotlin {
     }
 }
 
-// `./gradlew :shared:io:jvmTest --tests "*RealPackageTest*" -Papkg=<file>`: see AGENTS.md. `*ManyDamagedTest*` takes -Pdamaged=<runs>.
+// `./gradlew :shared:io:jvmTest --tests "*RealPackageTest*" -Papkg=<file>`: see AGENTS.md.
+// `*ManyDamagedTest*` takes -Pdamaged=<runs>.
 tasks.withType<Test>().configureEach {
-    systemProperty("recto.apkg", providers.gradleProperty("apkg").getOrElse(""))
-    systemProperty("recto.damaged", providers.gradleProperty("damaged").getOrElse(""))
+    systemProperty("flashdance.apkg", providers.gradleProperty("apkg").getOrElse(""))
+    systemProperty("flashdance.damaged", providers.gradleProperty("damaged").getOrElse(""))
     testLogging.showStandardStreams = listOf("apkg", "damaged").any { providers.gradleProperty(it).isPresent }
 }

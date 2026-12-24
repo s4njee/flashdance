@@ -1,10 +1,10 @@
 <key>CFBundleDocumentTypes</key>
 <array>
   <dict>
-    <key>CFBundleTypeName</key><string>Recto archive</string>
+    <key>CFBundleTypeName</key><string>Flashdance archive</string>
     <key>CFBundleTypeRole</key><string>Editor</string>
     <key>LSHandlerRank</key><string>Owner</string>
-    <key>LSItemContentTypes</key><array><string>dev.recto.archive</string></array>
+    <key>LSItemContentTypes</key><array><string>dev.flashdance.archive</string><string>dev.recto.archive</string></array>
   </dict>
   <dict>
     <key>CFBundleTypeName</key><string>Cards</string>
@@ -21,15 +21,22 @@
 <key>UTExportedTypeDeclarations</key>
 <array>
   <dict>
+    <key>UTTypeIdentifier</key><string>dev.flashdance.archive</string>
+    <key>UTTypeDescription</key><string>Flashdance archive</string>
+    <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+    <key>UTTypeTagSpecification</key>
+    <dict><key>public.filename-extension</key><array><string>flashdance</string></array></dict>
+  </dict>
+</array>
+<key>UTImportedTypeDeclarations</key>
+<array>
+  <dict>
     <key>UTTypeIdentifier</key><string>dev.recto.archive</string>
     <key>UTTypeDescription</key><string>Recto archive</string>
     <key>UTTypeConformsTo</key><array><string>public.data</string></array>
     <key>UTTypeTagSpecification</key>
     <dict><key>public.filename-extension</key><array><string>recto</string></array></dict>
   </dict>
-</array>
-<key>UTImportedTypeDeclarations</key>
-<array>
   <dict>
     <key>UTTypeIdentifier</key><string>net.ankiweb.anki.apkg</string>
     <key>UTTypeDescription</key><string>Anki deck package</string>

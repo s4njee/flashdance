@@ -6,13 +6,13 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
-        android:name=".RectoApplication"
+        android:name=".FlashdanceApplication"
         android:allowBackup="false"
         android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Recto">
+        android:theme="@style/Theme.Flashdance">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -22,7 +22,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Files from other apps. Few of these know what an Anki deck or a Recto archive is. -->
+            <!-- Files from other apps. Few of these know what an Anki deck or a Flashdance archive is. -->
             <intent-filter android:label="@string/app_name">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

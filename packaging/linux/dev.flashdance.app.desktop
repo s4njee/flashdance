@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Flashdance
+GenericName=Flashcards
+Comment=Study flashcards with spaced repetition
+Exec=flashdance %f
+Icon=dev.flashdance.app
+Categories=Education;Languages;
+Keywords=study;learn;memorise;anki;srs;
+MimeType=application/vnd.flashdance.archive;application/vnd.recto.archive;application/vnd.anki.apkg;
+StartupNotify=true
+StartupWMClass=dev-flashdance-desktop-MainKt

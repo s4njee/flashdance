@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="packaging/linux/icons/128.png" width="96" height="96" alt="Recto's icon: two white cards on black">
+  <img src="packaging/linux/icons/128.png" width="96" height="96" alt="Flashdance's icon: two white cards on black">
 </p>
 
-<h1 align="center">Recto</h1>
+<h1 align="center">Flashdance</h1>
 
 <p align="center">
   Flashcards with spaced repetition, for phone and desktop, in one shared Kotlin codebase.
@@ -21,10 +21,13 @@
   <img src="docs/images/android-study.png" width="20.5%" alt="The same card on an Android phone">
 </p>
 
-Recto shows you a card, you try to remember what is on its back, and you say how well it went. Cards you know come
+Flashdance shows you a card, you try to remember what is on its back, and you say how well it went. Cards you know come
 back after days, then weeks, then months. Cards you forget come back in minutes.
 
-**Recto is in early development.** There are no releases yet, so for now you build it yourself.
+**Flashdance is in early development.** There are no releases yet, so for now you build it yourself.
+
+Until December 2026 it was called Recto. If you used it under that name, see
+[how your cards come along](docs/user-guide.md#if-you-used-recto).
 
 ## What it does
 
@@ -34,8 +37,8 @@ back after days, then weeks, then months. Cards you forget come back in minutes.
 - **Statistics:** what is due in the coming days, how many cards you know well, the ones you forget most, and a
   heatmap of your reviews.
 - **Import Anki decks** (`.apkg`) with their pictures, sounds and schedules, and tables (`.csv`, `.tsv`).
-- **Export** everything as one archive, or the cards as a table. Recto also makes daily backups.
-- **Sync** through a WebDAV folder of your own, such as Nextcloud. There is no Recto account.
+- **Export** everything as one archive, or the cards as a table. Flashdance also makes daily backups.
+- **Sync** through a WebDAV folder of your own, such as Nextcloud. There is no Flashdance account.
 
 Not everything in an Anki deck comes along: card layouts, colours and formulas don't.
 
@@ -44,13 +47,12 @@ Not everything in an Anki deck comes along: card layouts, colours and formulas d
 These are pictures of the running app, with made-up cards and reviews.
 
 <p align="center">
-  <img src="docs/images/linux-decks.png" width="49%" alt="Decks on Linux: 20 cards to study today, a table of decks and a heatmap of reviews">
+  <img src="docs/images/linux-decks.png" width="49%" alt="Decks on Linux: 38 cards to study today, a table of decks and a heatmap of reviews">
   <img src="docs/images/linux-browse.png" width="49%" alt="Browse on Linux: a table of cards beside the card that is chosen">
 </p>
 
 <p align="center">
   <img src="docs/images/linux-statistics.png" width="49%" alt="Statistics on Linux: reviews due in the next 14 days, cards by state, and the hardest cards">
-  <img src="docs/images/mac-decks.png" width="49%" alt="Decks in the Mac app">
 </p>
 
 <p align="center">
@@ -69,7 +71,7 @@ These are pictures of the running app, with made-up cards and reviews.
 | **iOS** (16 or later) | Used by hand on a simulated iPhone. Not tried on a real iPhone, or on an iPad. |
 | **Windows** | Set up to build, but nobody has tried it. |
 
-Known problem: on Linux, Java's launcher reports a crash each time Recto is closed. It happens after Recto has ended,
+Known problem: on Linux, Java's launcher reports a crash each time Flashdance is closed. It happens after Flashdance has ended,
 and no lost data has been seen. [`plan.md`](plan.md) lists everything else that is open.
 
 ## Building it
@@ -87,8 +89,8 @@ cd flashdance
 |---|---|---|
 | Linux, with an installer | `./gradlew :apps:desktop:linuxTarball` | `apps/desktop/build/linux` |
 | macOS, on a Mac | `./gradlew :apps:desktop:macImage` | `apps/desktop/build/macos` |
-| Android, on a connected device | `./gradlew :apps:android:installDebug` | Recto on the device |
-| iOS, on a Mac with Xcode | open `apps/ios/Recto.xcodeproj` and run it | Recto in the simulator |
+| Android, on a connected device | `./gradlew :apps:android:installDebug` | Flashdance on the device |
+| iOS, on a Mac with Xcode | open `apps/ios/Flashdance.xcodeproj` and run it | Flashdance in the simulator |
 
 The Mac app isn't signed with an Apple certificate. [What that means for opening it](packaging/macos/README.md).
 
@@ -111,8 +113,8 @@ sample collections and the rules of the code.
 
 ## Your data
 
-Your cards stay on your device. Recto collects nothing, and has no advertising, analytics or crash reports. If you set
-up sync, your cards go to the server you enter and nowhere else. The connection is encrypted; Recto does not encrypt
+Your cards stay on your device. Flashdance collects nothing, and has no advertising, analytics or crash reports. If you set
+up sync, your cards go to the server you enter and nowhere else. The connection is encrypted; Flashdance does not encrypt
 the files on the server, so whoever runs it can read them. More in [`docs/privacy.md`](docs/privacy.md), which is still
 a draft.
 
@@ -126,7 +128,7 @@ a draft.
 
 ## Licence
 
-No licence has been chosen for Recto's code yet. Until then all rights are reserved.
+No licence has been chosen for Flashdance's code yet. Until then all rights are reserved.
 
 Work by others keeps its own licence. The interface font is Xcalibur Inter, made from
 [Inter](https://github.com/rsms/inter), under the [SIL Open Font License](design/licences/Inter-LICENSE.txt). On the
@@ -134,4 +136,4 @@ desktop, JLayer (LGPL 2.1) plays MP3 files. The full list, with
 the texts, is in the app under Settings, Licences, and in
 [`notices`](shared/ui/src/commonMain/composeResources/files/notices).
 
-Anki is a separate project. Recto is not connected with it.
+Anki is a separate project. Flashdance is not connected with it.

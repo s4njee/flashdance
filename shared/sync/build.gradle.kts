@@ -1,5 +1,5 @@
 plugins {
-    id("recto.kmp-library")
+    id("flashdance.kmp-library")
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
@@ -32,8 +32,8 @@ kotlin {
 // `./gradlew :shared:sync:jvmTest --tests "*ManyRunsTest*" -Psimulations=1000000`, and WebDavServersTest
 // with -Pwebdav=<address>,<user>,<password>: see AGENTS.md.
 tasks.withType<Test>().configureEach {
-    systemProperty("recto.simulations", providers.gradleProperty("simulations").getOrElse("3000"))
-    systemProperty("recto.webdav", providers.gradleProperty("webdav").getOrElse(""))
-    systemProperty("recto.soak", providers.gradleProperty("soak").getOrElse(""))
+    systemProperty("flashdance.simulations", providers.gradleProperty("simulations").getOrElse("3000"))
+    systemProperty("flashdance.webdav", providers.gradleProperty("webdav").getOrElse(""))
+    systemProperty("flashdance.soak", providers.gradleProperty("soak").getOrElse(""))
     testLogging.showStandardStreams = providers.gradleProperty("soak").isPresent
 }

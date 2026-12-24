@@ -2,13 +2,13 @@ import com.android.build.api.artifact.SingleArtifact
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("recto.android-app")
-    id("recto.notices")
+    id("flashdance.android-app")
+    id("flashdance.notices")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
-    namespace = "dev.recto.android"
+    namespace = "dev.flashdance.android"
     compileSdk {
         version =
             release(
@@ -23,7 +23,7 @@ android {
             }
     }
     defaultConfig {
-        applicationId = "dev.recto.app"
+        applicationId = "dev.flashdance.app"
         minSdk =
             libs.versions.androidMinSdk
                 .get()
@@ -33,7 +33,7 @@ android {
                 .get()
                 .toInt()
         versionCode = 1
-        versionName = libs.versions.recto.get()
+        versionName = libs.versions.flashdance.get()
     }
     buildTypes {
         debug { applicationIdSuffix = ".debug" }
@@ -63,7 +63,9 @@ dependencies {
     implementation(libs.coroutines.core)
 }
 
-/** Android's cloud backup would send the cards to Google, and Settings says that Recto does not do that. */
+/**
+ * Android's cloud backup would send the cards to Google, and Settings says that Flashdance does not do that.
+ */
 abstract class CheckNoCloudBackup : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)

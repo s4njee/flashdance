@@ -4,8 +4,8 @@ import java.io.ByteArrayOutputStream
 import java.time.LocalDate
 
 plugins {
-    id("recto.jvm-app")
-    id("recto.notices")
+    id("flashdance.jvm-app")
+    id("flashdance.notices")
     id("org.jetbrains.compose")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.compose.hot-reload")
@@ -37,25 +37,25 @@ dependencies {
 
 compose.desktop {
     application {
-        mainClass = "dev.recto.desktop.MainKt"
-        jvmArgs("-Drecto.version=${libs.versions.recto.get()}")
+        mainClass = "dev.flashdance.desktop.MainKt"
+        jvmArgs("-Dflashdance.version=${libs.versions.flashdance.get()}")
         // For PlasmaWindows.kt. The package named here exists in Java for Linux only.
         if (System.getProperty("os.name") == "Linux") {
             jvmArgs("--add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED")
         }
         nativeDistributions {
             targetFormats(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Dmg, TargetFormat.Msi)
-            packageName = "Recto"
+            packageName = "Flashdance"
             packageVersion = "1.0.0"
             linux {
-                iconFile = file("icons/recto.png")
+                iconFile = file("icons/flashdance.png")
                 menuGroup = "Education"
                 appCategory = "education"
                 shortcut = true
             }
             macOS {
-                iconFile = file("icons/recto.icns")
-                bundleID = "dev.recto.app"
+                iconFile = file("icons/flashdance.icns")
+                bundleID = "dev.flashdance.app"
                 appCategory = "public.app-category.education"
                 minimumSystemVersion = "11.0"
                 infoPlist {
@@ -66,9 +66,10 @@ compose.desktop {
                             .readText()
                 }
             }
-            windows { iconFile = file("icons/recto.ico") }
-            // A Mac is told in its own words, above: Recto must not take Anki's files from Anki there.
+            windows { iconFile = file("icons/flashdance.ico") }
+            // A Mac is told in its own words, above: Flashdance must not take Anki's files from Anki there.
             if (!isMac) {
+                fileAssociation("application/vnd.flashdance.archive", "flashdance", "Flashdance archive")
                 fileAssociation("application/vnd.recto.archive", "recto", "Recto archive")
                 fileAssociation("application/vnd.anki.apkg", "apkg", "Anki deck")
             }
@@ -79,10 +80,10 @@ compose.desktop {
 }
 
 /**
- * Java starts sooner with the classes it needs laid out in files: its own, and Recto's (PERFORMANCE.md). jpackage
- * makes neither, and only the packaged Java can. Started as it is here, Java does not notice when a jar is another
- * one than the second file was made from. So that file is made with every package, and JLayer, which anybody may
- * replace, is never in it. Windows has not been tried.
+ * Java starts sooner with the classes it needs laid out in files: its own, and Flashdance's (PERFORMANCE.md).
+ * jpackage makes neither, and only the packaged Java can. Started as it is here, Java does not notice when a
+ * jar is another one than the second file was made from. So that file is made with every package, and JLayer,
+ * which anybody may replace, is never in it. Windows has not been tried.
  */
 abstract class ShareClasses : DefaultTask() {
     @get:Internal
@@ -99,17 +100,19 @@ abstract class ShareClasses : DefaultTask() {
         val top = app.get().asFile
         val inside = if (mac.get()) top.resolve("Contents") else top.resolve("lib")
         val java = if (mac.get()) inside.resolve("runtime/Contents/Home") else inside.resolve("runtime")
-        val program = if (mac.get()) inside.resolve("MacOS/Recto") else top.resolve("bin/Recto")
+        val program = if (mac.get()) inside.resolve("MacOS/Flashdance") else top.resolve("bin/Flashdance")
         val own = java.resolve("lib/server/classes.jsa")
-        val rectos = inside.resolve("app/recto.jsa")
-        val settings = inside.resolve("app/Recto.cfg")
-        listOf(own, rectos).forEach { it.delete() }
+        val ours = inside.resolve("app/flashdance.jsa")
+        val settings = inside.resolve("app/Flashdance.cfg")
+        listOf(own, ours).forEach { it.delete() }
         settings.writeText(settings.readLines().filter { it !in SETTINGS }.joinToString("\n", postfix = "\n"))
         start(program, "-Xshare:dump")
         check(own.exists()) { "Java has not made its class file" }
-        start(program, "-XX:ArchiveClassesAtExit=$rectos -Drecto.rehearsal=1 -Djava.awt.headless=true")
-        check(rectos.exists()) { "Java has not made Recto's class file" }
-        check("javazoom" !in rectos.readText(Charsets.ISO_8859_1)) { "JLayer's classes are in Recto's file" }
+        start(program, "-XX:ArchiveClassesAtExit=$ours -Dflashdance.rehearsal=1 -Djava.awt.headless=true")
+        check(ours.exists()) { "Java has not made Flashdance's class file" }
+        check(
+            "javazoom" !in ours.readText(Charsets.ISO_8859_1),
+        ) { "JLayer's classes are in Flashdance's file" }
         // The last part of this file is what Java is started with.
         settings.appendText(SETTINGS.joinToString("\n", postfix = "\n"))
     }
@@ -129,7 +132,7 @@ abstract class ShareClasses : DefaultTask() {
     private companion object {
         val SETTINGS =
             listOf(
-                "java-options=-XX:SharedArchiveFile=\$APPDIR/recto.jsa",
+                "java-options=-XX:SharedArchiveFile=\$APPDIR/flashdance.jsa",
                 "java-options=-Xlog:cds=off",
                 "java-options=-Xlog:cds+dynamic=off",
             )
@@ -138,7 +141,7 @@ abstract class ShareClasses : DefaultTask() {
 
 val shareClasses =
     tasks.register<ShareClasses>("shareClasses") {
-        val name = if (isMac) "Recto.app" else "Recto"
+        val name = if (isMac) "Flashdance.app" else "Flashdance"
         app = layout.buildDirectory.dir("compose/binaries/main/app/$name")
         mac = name.endsWith(".app")
         // The one that is there may belong to another app: making the app again leaves none.
@@ -158,8 +161,8 @@ if (isMac || System.getProperty("os.name") == "Linux") {
 tasks.register<Tar>("linuxTarball") {
     description = "Packs the app for any Linux into build/linux."
     group = "compose desktop"
-    val version = libs.versions.recto.get()
-    val top = "recto-$version-linux-x64"
+    val version = libs.versions.flashdance.get()
+    val top = "flashdance-$version-linux-x64"
     val today = providers.gradleProperty("releaseDate").orElse(provider { LocalDate.now().toString() })
     dependsOn("createDistributable")
     archiveFileName = "$top.tar.gz"
@@ -175,7 +178,7 @@ tasks.register<Tar>("linuxTarball") {
     from(packaging) { include("install.sh") }
     into("share") {
         from(packaging) {
-            include("dev.recto.app.*", "icons/*")
+            include("dev.flashdance.app.*", "icons/*")
             val day = today.get()
             filesMatching("*.metainfo.xml") {
                 filter { it.replace("@VERSION@", version).replace("@DATE@", day) }
@@ -209,7 +212,7 @@ abstract class MacImage : DefaultTask() {
         val top = temporaryDir.resolve("image")
         files.delete { delete(top) }
         top.mkdirs()
-        val copy = top.resolve("Recto.app")
+        val copy = top.resolve("Flashdance.app")
         // ditto keeps what a Mac knows of a file, links among them.
         run("ditto", app.get().asFile.path, copy.path)
         val plist = copy.resolve("Contents/Info.plist").path
@@ -227,7 +230,7 @@ abstract class MacImage : DefaultTask() {
             "create",
             "-quiet",
             "-volname",
-            "Recto",
+            "Flashdance",
             "-srcfolder",
             top.path,
             "-format",
@@ -242,14 +245,14 @@ abstract class MacImage : DefaultTask() {
 }
 
 if (isMac) {
-    val recto = libs.versions.recto.get()
+    val flashdance = libs.versions.flashdance.get()
     val kind = if (System.getProperty("os.arch") == "aarch64") "arm64" else "x64"
     tasks.register<MacImage>("macImage") {
         description = "Packs the app for Macs like this one into build/macos."
         group = "compose desktop"
         dependsOn("createDistributable")
-        app = layout.buildDirectory.dir("compose/binaries/main/app/Recto.app")
-        version = recto
-        image = layout.buildDirectory.file("macos/recto-$recto-macos-$kind.dmg")
+        app = layout.buildDirectory.dir("compose/binaries/main/app/Flashdance.app")
+        version = flashdance
+        image = layout.buildDirectory.file("macos/flashdance-$flashdance-macos-$kind.dmg")
     }
 }

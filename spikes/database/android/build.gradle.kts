@@ -1,9 +1,9 @@
 plugins {
-    id("recto.android-app")
+    id("flashdance.android-app")
 }
 
 android {
-    namespace = "dev.recto.spike.database"
+    namespace = "dev.flashdance.spike.database"
     compileSdk {
         version =
             release(
@@ -18,7 +18,7 @@ android {
             }
     }
     defaultConfig {
-        applicationId = "dev.recto.spike.database"
+        applicationId = "dev.flashdance.spike.database"
         minSdk =
             libs.versions.androidMinSdk
                 .get()

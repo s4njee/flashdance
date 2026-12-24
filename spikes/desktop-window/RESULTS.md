@@ -21,7 +21,7 @@ heavy load from other work (load average about 90 on 32 threads), so times are w
 - **Each launch leaves a core dump** ("pure virtual method called"). It is the packaging launcher of JDK
   21, which aborts as its helper process exits; the app is another process and is not affected. Package
   with a newer JDK in S14.4 and look again.
-- The window class is `dev-recto-desktop-MainKt`. Set it to `recto` before packaging, or the
+- The window class is `dev-flashdance-desktop-MainKt`. Set it to `flashdance` before packaging, or the
   launcher icon will not match the window (S14.4).
 - Start-up misses S13.1's 1.5 s under this load. Measure again on a quiet machine before spending
   effort; then trim the runtime's modules and try class-data sharing.

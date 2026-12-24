@@ -18,8 +18,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
-      # The screenshots show Japanese, drawn with the system's font.
-      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      # The screenshots show Japanese, Hindi and Thai, drawn with the system's fonts.
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk fonts-noto-core
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v6
@@ -54,6 +54,11 @@ jobs:
         run: sudo chmod 666 /dev/kvm
       - name: Storage tests on an emulator
         run: ./gradlew :shared:data:pixelAndroidDeviceTest :shared:io:pixelAndroidDeviceTest
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: android-storage-reports
+          path: "**/build/reports/"
 
   macos:
     runs-on: macos-latest
@@ -71,11 +76,16 @@ jobs:
         run: ./gradlew iosSimulatorArm64Test
       - name: iOS app, unsigned
         run: >
-          xcodebuild -project apps/ios/Recto.xcodeproj -scheme Recto -configuration Debug
+          xcodebuild -project apps/ios/Flashdance.xcodeproj -scheme Flashdance -configuration Debug
           -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
           ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
       - name: macOS package
         run: ./gradlew :shared:core:jvmTest :shared:data:jvmTest :apps:desktop:packageDmg
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: macos-reports
+          path: "**/build/reports/"
       - uses: actions/upload-artifact@v7
         with:
           name: macos-builds
@@ -91,6 +101,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Shared tests and Windows package
         run: ./gradlew :shared:core:jvmTest :shared:data:jvmTest :apps:desktop:packageMsi
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: windows-reports
+          path: "**/build/reports/"
       - uses: actions/upload-artifact@v7
         with:
           name: windows-builds

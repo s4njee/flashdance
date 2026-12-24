@@ -1,13 +1,13 @@
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 
 plugins {
-    id("recto.kmp-library")
+    id("flashdance.kmp-library")
 }
 
 kotlin {
     jvm {
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
-        binaries { executable { mainClass = "dev.recto.spike.anki.MainKt" } }
+        binaries { executable { mainClass = "dev.flashdance.spike.anki.MainKt" } }
     }
     sourceSets {
         commonMain.dependencies {

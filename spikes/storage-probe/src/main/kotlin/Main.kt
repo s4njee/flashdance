@@ -1,4 +1,4 @@
-package dev.recto.spike.storage
+package dev.flashdance.spike.storage
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp

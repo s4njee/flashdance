@@ -1,4 +1,4 @@
-package dev.recto.spike.lists
+package dev.flashdance.spike.lists
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -20,18 +20,18 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import dev.recto.core.CardStatus
-import dev.recto.core.Clock
-import dev.recto.core.StudySettings
-import dev.recto.core.Wording
-import dev.recto.data.BrowseQuery
-import dev.recto.data.BrowseResult
-import dev.recto.data.CardDetails
-import dev.recto.data.CollectionFiles
-import dev.recto.data.DataFolder
-import dev.recto.data.DataPlatform
-import dev.recto.data.desktop
-import dev.recto.data.getOrNull
+import dev.flashdance.core.CardStatus
+import dev.flashdance.core.Clock
+import dev.flashdance.core.StudySettings
+import dev.flashdance.core.Wording
+import dev.flashdance.data.BrowseQuery
+import dev.flashdance.data.BrowseResult
+import dev.flashdance.data.CardDetails
+import dev.flashdance.data.CollectionFiles
+import dev.flashdance.data.DataFolder
+import dev.flashdance.data.DataPlatform
+import dev.flashdance.data.desktop
+import dev.flashdance.data.getOrNull
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.runBlocking
 import okio.Path.Companion.toPath

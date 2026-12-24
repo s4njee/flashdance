@@ -1,10 +1,10 @@
-# Recto — plan
+# Flashdance — plan
 
 A spaced-repetition flashcard app for **iPhone, iPad, Android and the desktop (Linux, macOS,
 Windows)**, written once in **Kotlin Multiplatform** with a shared **Compose Multiplatform**
 interface, in a dark look that began as xxplorer's. One collection syncs between a person's devices through
-storage they already have. The repository is `flashdance`; the product the design
-names is **Recto** (decision D1).
+storage they already have. The product and the repository are called **Flashdance**; until 2026-12-23 the
+product was Recto, as the design still names it (decision D1, §4.10).
 
 > **For agents.** This file is the single source of truth for scope, architecture and order of
 > work. Start with §0, then work the milestone marked current in §4. Stories are in §5; each has an
@@ -22,10 +22,10 @@ names is **Recto** (decision D1).
 |---|---|
 | This plan | `plan.md` |
 | Design reference (source of truth for look and behaviour) | The canvas "Recto flashcards", 18 artboards in three sets: **desktop** 1440 × 900 (`Main` + 4 views), **iPhone** 390 × 844 (`Phone` + 6 views), **iPad** 1194 × 834 and 834 × 1194 (`Pad` + 5 views). `Main`, `Phone` and `Pad` are complete working prototypes; the others open one of them on a given view. A copy is checked in under `design/` (S0.2, `design/README.md`). |
-| Design tokens | `design/recto-tokens.json`: the colours and accents the artboards use, held to both the artboards and the Kotlin theme by `DesignTokensTest`. The artboards have moved on from xxplorer Dark, so `design/ds/xxplorer-dark/tokens.json` is history, not a source. |
+| Design tokens | `design/flashdance-tokens.json`: the colours and accents the artboards use, held to both the artboards and the Kotlin theme by `DesignTokensTest`. The artboards have moved on from xxplorer Dark, so `design/ds/xxplorer-dark/tokens.json` is history, not a source. |
 | How to build, run and check | `AGENTS.md` |
 | What the spikes measured | `spikes/<name>/RESULTS.md` |
-| Where the look comes from | xxplorer's Dark theme (another project of the owner's), since restyled warmer on the canvas. Recto takes its Xcalibur Inter font files; it shares no code with it. |
+| Where the look comes from | xxplorer's Dark theme (another project of the owner's), since restyled warmer on the canvas. Flashdance takes its Xcalibur Inter font files; it shares no code with it. |
 | Milestones and exit criteria | §4 |
 | Epics and stories | §5 |
 | Risks and spikes | §7 |
@@ -52,7 +52,7 @@ no real device. §4.1 to §4.7 list what is open. The repository has been public
 
 A flashcard app to use every day in place of Anki for plain-text cards, on whatever device is to
 hand: see what is due, study with a thumb or the keyboard, add and fix cards quickly, and trust
-that no review is ever lost. On each device it looks and behaves like that device's Recto design.
+that no review is ever lost. On each device it looks and behaves like that device's Flashdance design.
 
 "Shippable" means, concretely:
 
@@ -83,19 +83,19 @@ between a person's own devices; import and export; backups; phone, tablet and de
 
 ### 1.3 Non-goals for 1.0
 
-- A Recto-run server, accounts, or anything shared between people. Sync goes through storage the
-  person already has (D3); Recto never sees their cards.
+- A Flashdance-run server, accounts, or anything shared between people. Sync goes through storage the
+  person already has (D3); Flashdance never sees their cards.
 - Live, keystroke-by-keystroke sync. Devices exchange changes when the app opens, when it closes
   and after a pause in activity.
 - End-to-end encryption of synced files (D13). The sync format carries a version so it can follow.
 - Rich cards: HTML, LaTeX, custom templates. A card's words are plain text in any script. Pictures and
   sounds come with an import and are shown and played (E15, moved into 1.0 by the owner on 2026-12-23), but
-  adding, recording, replacing or cropping them in Recto is for later (§6).
+  adding, recording, replacing or cropping them in Flashdance is for later (§6).
 - AnkiWeb sync or full Anki fidelity. Import brings text, pictures, sounds and, where asked, scheduling.
 - FSRS or other schedulers. The scheduler sits behind an interface so one can be added.
 - A light theme. The design is dark only; tokens stay behind one theme object so one can follow.
 - Web and watch apps, home-screen widgets, a plugin API, shared decks.
-- A native-looking interface per platform. Recto draws its own controls from the design on every
+- A native-looking interface per platform. Flashdance draws its own controls from the design on every
   platform; it follows each platform's conventions for navigation, system bars, back and files.
 
 ---
@@ -104,7 +104,7 @@ between a person's own devices; import and export; backups; phone, tablet and de
 
 ### 2.1 One visual language
 
-Every artboard uses the same tokens (`design/recto-tokens.json`): a warm near-black window
+Every artboard uses the same tokens (`design/flashdance-tokens.json`): a warm near-black window
 `bgCanvas` #040303; panels `bgApp` #0c0909 with a 1 px `borderDefault` #2f2c2c and 10 px radius;
 raised surfaces and the study card `bgControl` #161414, hover #242222, selected #2e2c2c; text
 `textPrimary` #fafafa, `textMuted` #aeaeae, `textFaint` #808080; links, the cloze gap and the 2 px
@@ -190,7 +190,7 @@ changes what people see, show the owner before building it out.
 | G11 | Several gaps in one cloze | One card per `[[gap]]`; the other gaps show their text | S2.2 |
 | G12 | Editing a Reversed card | Built in M3. Editing changes the note, so both cards follow. An edit that would drop a studied card asks first | S7.6 |
 | G13 | Selecting several cards | Built in M3. Shift/Ctrl and Ctrl+A on desktop; long press on touch, then taps, with "Select all" | S8.7 |
-| G14 | Import, export, backups | Built in M6. A section in Settings, the desktop File menu, "Import…" while there are no decks, a preview before any import, and "Open with Recto" | E12 |
+| G14 | Import, export, backups | Built in M6. A section in Settings, the desktop File menu, "Import…" while there are no decks, a preview before any import, and "Open with Flashdance" | E12 |
 | G15 | The on-screen keyboard covering the form | Built in M3. The form scrolls the focused field into view, Add stays at the top, and a bar over the keyboard has "[[ ]]" and "Next" | S7.8 |
 | G16 | Heatmap and chart values on touch (the design uses hover tooltips) | Built. Tap a cell or bar to show its value at the right of the heading. On the heatmap it stands at the right of the heading, where the artboards say "Sample history" | S5.5, S9.2 |
 | G17 | Desktop window title bar | Settled on 2026-12-23: the system's title bar everywhere; on macOS it takes the colour of the canvas | S4.9 |
@@ -212,15 +212,15 @@ SDK 37.2, Room 3.0.3, SQLite 3.50.1 (bundled driver 2.7.1), Gradle 9.9.4.
 | Concern | Choice | Notes |
 |---|---|---|
 | Language and build | Kotlin Multiplatform, Gradle with a version catalog | Targets: `androidTarget`, `iosArm64`, `iosSimulatorArm64`, `jvm` (desktop). AGP 9 project shape: shared code in KMP library modules, the Android app in its own module. |
-| Interface | Compose Multiplatform, one shared UI for all targets | Built on `foundation` with Recto's own small kit (E4). Material 3 is not used for the look. |
-| Navigation | JetBrains' multiplatform **Navigation 3** | Changed in M2 from `navigation-compose`: the list of places is plain state that Recto owns (`Navigator`), saves and tests. Gives Android predictive back; the iOS back swipe works in a simulator. |
-| State | Plain classes with `StateFlow`, coroutines | One-way: state down, events up. Changed in M2: no `ViewModel` library. One `RectoGraph` for each process outlives activities and windows, which is what `ViewModel` is for. |
+| Interface | Compose Multiplatform, one shared UI for all targets | Built on `foundation` with Flashdance's own small kit (E4). Material 3 is not used for the look. |
+| Navigation | JetBrains' multiplatform **Navigation 3** | Changed in M2 from `navigation-compose`: the list of places is plain state that Flashdance owns (`Navigator`), saves and tests. Gives Android predictive back; the iOS back swipe works in a simulator. |
+| State | Plain classes with `StateFlow`, coroutines | One-way: state down, events up. Changed in M2: no `ViewModel` library. One `FlashdanceGraph` for each process outlives activities and windows, which is what `ViewModel` is for. |
 | Database | Room 3 on the bundled SQLite driver | The same SQLite build on every platform, with FTS5. Settled by S1.4 (D5). |
 | Settings | DataStore Preferences (KMP) | |
 | Time | kotlinx-datetime behind a `Clock` interface | |
 | Files and formats | okio, kotlinx-serialization | |
-| Sync | Recto's own change-merging engine in shared code, over a four-call storage interface; Ktor client for HTTP | First storage back ends: Google Drive's private app-data folder, and WebDAV (D3). No Recto server. §3.7. |
-| Wiring | Constructor injection; one `RectoGraph` built per platform | No DI framework. |
+| Sync | Flashdance's own change-merging engine in shared code, over a four-call storage interface; Ktor client for HTTP | First storage back ends: Google Drive's private app-data folder, and WebDAV (D3). No Flashdance server. §3.7. |
+| Wiring | Constructor injection; one `FlashdanceGraph` built per platform | No DI framework. |
 | Resources | Compose resources: fonts, strings with plurals, vector icons | English only in 1.0, ready to translate. |
 | Tests | kotlin.test, Kotest property tests, Compose UI test, screenshot tests | Shared tests run on JVM, Android and the iOS simulator. |
 | Style | ktlint, warnings as errors | detekt joins when a stable release supports this Kotlin; today only alphas of 2.0 do. |
@@ -327,8 +327,8 @@ Study settings belong to the collection: they live in `settings` and sync. Appea
 and where to sync belong to the device and live in DataStore.
 
 Where the collection lives: Android, the app's private database directory; iOS, Application
-Support; desktop, the platform's data directory (`$XDG_DATA_HOME/recto`,
-`~/Library/Application Support/Recto`, `%APPDATA%\Recto`). Backups sit beside it.
+Support; desktop, the platform's data directory (`$XDG_DATA_HOME/flashdance`,
+`~/Library/Application Support/Flashdance`, `%APPDATA%\Flashdance`). Backups sit beside it.
 
 ### 3.6 Scheduler
 
@@ -354,7 +354,7 @@ days it does nothing below 10 days); a 100-year cap; a leech mark at 8 lapses.
 
 ### 3.7 Sync
 
-One person, several devices, each fully usable offline. Recto has no server: devices exchange
+One person, several devices, each fully usable offline. Flashdance has no server: devices exchange
 files through a storage location the person chooses (D3).
 
 **Merging.**
@@ -442,7 +442,7 @@ As built, on the screens (the additions are in `design/README.md`):
 - JLayer believes what a file claims, and it throws on some damaged ones. `Mp3` skips title tags itself, leaves
   bad frames out and gives up after 200.
 - JLayer is under the LGPL 2.1. It stays a jar of its own in the packages (`lib/app/jlayer-*.jar`), and Licences
-  names it with the whole text. **For the release (E14): no step may merge or shrink that jar into Recto's own,
+  names it with the whole text. **For the release (E14): no step may merge or shrink that jar into Flashdance's own,
   and its source has to be offered along with the packages.**
 
 Checked by hand with the real deck, 4,239 cards and 4,141 files: imported and studied in the packaged Linux app, on
@@ -467,7 +467,7 @@ Decided on 2026-12-23, before anything is released. **Changing these later means
   sent one by one would be 4,152 requests, and are about 28 packs. Whoever has a file that notes use and no pack
   holds sends it, so a pack may be deleted without losing anything.
 - An archive with media is a zip: `collection.rcz`, as before, and `media/<id>`. One without stays an `.rcz`.
-- The format of changes goes from 1 to 2, because a Recto that does not know media would drop them when it
+- The format of changes goes from 1 to 2, because a Flashdance that does not know media would drop them when it
   changes a note. Such a one stops and asks for an update. Files of format 1 are read as before.
 
 ---
@@ -484,7 +484,7 @@ Decided on 2026-12-23, before anything is released. **Changing these later means
 | **M5** ← current (§4.6) | Sync | E11 | Phone, tablet and desktop share one collection through each storage back end, on every pair of platforms. The simulation suite (S11.3) has run a million random interleavings without two devices disagreeing or a review going missing. The owner has used synced devices daily for two weeks. |
 | **M6** (open items in §4.7) | In and out (beta) | E12, E15 | A collection exported on one device imports on another without loss, pictures and sounds included. The Tae Kim deck (AnkiWeb 911122782) imports with its text, pictures, sounds and Reading cards, can be studied on every platform, and reaches a second device over WebDAV. An Anki deck of the owner's imports with its schedule. Beta builds are on TestFlight and a Play closed test, and desktop builds download from CI. |
 | **M7** | Quality | E13 | Performance budgets met on the reference devices, also with a deck full of pictures and sounds. TalkBack, VoiceOver and keyboard passes done. No known data-loss or crash bug. |
-| **M8** | 1.0 | E14 | Recto is live on the App Store and Google Play, and signed desktop packages for Linux, macOS and Windows are attached to a tagged release with a changelog and user guide. |
+| **M8** | 1.0 | E14 | Flashdance is live on the App Store and Google Play, and signed desktop packages for Linux, macOS and Windows are attached to a tagged release with a changelog and user guide. |
 
 ### 4.1 Where M0 stands
 
@@ -516,7 +516,7 @@ overloaded; alone it passed in 20 seconds.
 |---|---|
 | S2.1–S2.9 | Done. Expected values come from running the prototypes' own script |
 | S3.1 Schema | Version 1, with a test that opens a file of every exported version. There is no migration yet to test |
-| S3.2 Repositories, S3.4 Log, S3.6 Stamps | Done: `RectoCollection` and `StudySession`. Random commands and undos leave the same rows in the database as in memory |
+| S3.2 Repositories, S3.4 Log, S3.6 Stamps | Done: `FlashdanceCollection` and `StudySession`. Random commands and undos leave the same rows in the database as in memory |
 | S3.3 Browse | Done; at 100,000 cards near the budget on an emulator (`spikes/database/RESULTS.md`). **Open: a real phone** |
 | S3.5 Crash safety | JVM: killed processes, a kill inside a change, a full disk, a folder that cannot be written. Emulator: `kill -9` by hand, and the shared crash tests, which pass in the iPhone simulator too. **Power loss is tested nowhere** |
 | S3.7 Backups | Done. Since 2026-12-23 a copy is compressed to about a third; up to 16 are kept. Those made before can still be restored |
@@ -555,9 +555,9 @@ Decided while building:
 - The phone's tab bar grows with the system's text size up to 130 %; above that the four grades stand in
   two rows.
 - Each start of the Linux package leaves a core dump from the JDK's launcher, whose helper process ends with
-  "pure virtual method called" while Recto itself runs on (`spikes/desktop-window/RESULTS.md`). Only this
+  "pure virtual method called" while Flashdance itself runs on (`spikes/desktop-window/RESULTS.md`). Only this
   machine's own JDK build was tried; look again with the JDK that releases are built with (S14.9).
-- On Plasma under Wayland, Java 21 ignores moves and resizes, and Recto kept the layout it opened with.
+- On Plasma under Wayland, Java 21 ignores moves and resizes, and Flashdance kept the layout it opened with.
   `PlasmaWindows.kt` sets Java right. Look again with each Java update.
 - The packaged desktop app needs the module `jdk.unsupported`. Without it settings are silently not
   saved, and only in the package: try the package, not only `run`.
@@ -625,11 +625,11 @@ Decided while building:
   be goes back to what holds. Each change can be undone, but not the accent or the reminder, which belong to
   the device and not to the collection.
 - Android gives alarms without a special permission a window of an hour, or of ten minutes if they may wait
-  while the device sleeps deeply. Recto sets one of each; the first to go off moves both to the next day.
+  while the device sleeps deeply. Flashdance sets one of each; the first to go off moves both to the next day.
   On the emulator the reminder came within ten seconds.
-- Android counts the cards when the reminder is due. iOS cannot, so Recto plans the next 14 days with what
+- Android counts the cards when the reminder is due. iOS cannot, so Flashdance plans the next 14 days with what
   each will hold if nothing is studied before, and again whenever the app comes or goes.
-- No reminder comes while Recto is on the screen, or on a day with nothing to study.
+- No reminder comes while Flashdance is on the screen, or on a day with nothing to study.
 - The desktop has no reminders in 1.0.
 - A card that reaches the leech limit is marked in Browse beside its lapses.
 - The list of licences is written by hand, with the official texts, in
@@ -682,7 +682,7 @@ Decided while building:
   number, and once said 0 where there were 5.
 - Leaving the app starts a pass, and what the system runs in the background waits for that one and then says
   whether anything is left (`Syncing.finish`). It first took a pass under way for success, and a review could
-  stay behind until Recto was next opened.
+  stay behind until Flashdance was next opened.
 - Disconnecting, signing in again and removing a device go on when the view that asked is gone
   (`Syncing.toTheEnd`). Disconnecting once ended with its view: the password and the server's entry stayed.
 - A device says when it was last seen with every sync, but at most once a minute: one small file written and the
@@ -693,7 +693,7 @@ Decided while building:
 - Debug builds for Android may use plain `http` to `localhost`, for a test server through `adb reverse`.
 - A sync asked for while the list of devices was being read was forgotten until the next change or the next start.
   Whoever holds the lock now sees to it afterwards (`Syncing.passIfWanted`).
-- A change made in the instant after Recto came to the front was sometimes not sent until the next one: listening
+- A change made in the instant after Flashdance came to the front was sometimes not sent until the next one: listening
   began after the pass. In a loop this happened about once in 100 times, and not in 800 since.
 - On the desktop, letters typed into Browse's search were also taken for shortcuts: "e" opened the editor and "s"
   suspended the card at hand. Found by hand on 2026-12-23. The tests put text in without pressing keys, so one now
@@ -720,8 +720,8 @@ Begun on 2026-12-22. The design has nothing for it (G14); the owner approved wha
   other, with lapses, suspended and buried cards, a filtered deck and cards put back or moved by hand. Each was
   exported in the current and in the older format and imported on Linux and on the Android emulator. A script
   compared due days, intervals, eases, lapses, suspended cards and the reviews: 1,008, 1,052 and 1,212 studied
-  cards were as in Anki, in all twelve imports. One card of each could not be compared, being the note that Recto
-  leaves out. **The first of these imports failed:** Recto refused every file in Anki's current format, because
+  cards were as in Anki, in all twelve imports. One card of each could not be compared, being the note that Flashdance
+  leaves out. **The first of these imports failed:** Flashdance refused every file in Anki's current format, because
   SQLite cannot check an index in an order that only Anki knows. The made-up packages had no such index, and have
   one now. A deck that a person has studied has still not been tried; the owner has none.
 - *Beta builds:* not begun. They need the owner's store accounts and a GitHub repository.
@@ -732,17 +732,17 @@ Begun on 2026-12-22. The design has nothing for it (G14); the owner approved wha
 | S12.2 CSV and TSV | Done. The sheet for exporting offers "found in Browse" while something is looked for there, as a table or an archive. Tried by hand in the packaged Linux app and on the Android emulator |
 | S12.3 Anki | Written for all three formats, with decks, scheduling, reviews and cloze, and tested on the JVM, the Android emulator and the iPhone simulator with made-up packages: old and new, damaged, hostile and very large. A real deck since 2026-12-23: before that day not one of its notes would have come. The import took under 5 s and 103 MB on the emulator. **Real exports with simulated reviews** since 2026-12-23 (below). **Open: a real phone, and a deck that a person has studied** |
 | S12.4 Files | Done: the system's pickers on Android and iOS, its dialogs on the desktop, macOS among them. **Open: Windows** |
-| S12.5 Open with Recto | Done on Android, on iOS and for `recto file.apkg`, also while Recto is running. The Linux packages tell the desktop which files Recto opens, and so does the Mac app, tried with an Anki deck, a table and an archive. **Open: Windows** |
+| S12.5 Open with Flashdance | Done on Android, on iOS and for `flashdance file.apkg`, also while Flashdance is running. The Linux packages tell the desktop which files Flashdance opens, and so does the Mac app, tried with an Anki deck, a table and an archive. **Open: Windows** |
 | S12.6 Backups | Done |
-| S12.7 Device backups | **Android: off, decided by the owner on 2026-12-23**, because Settings says that Recto sends cards only to the sync server. The manifest has `allowBackup="false"`, and `check` fails when the merged one does not (`checkDebugNoCloudBackup`). A lost phone is restored from sync or an archive. **iOS: left out as well, as a working default that the owner has not decided on.** The app marks its whole folder as excluded at every start, so the collection, its side files, Recto's own backups and the device's settings are in neither an iCloud nor a computer backup. To let them in, set `IN_PHONE_BACKUPS` in `IosPlatform.kt` to true and turn `PhoneBackupTest.theAppsOwnFolderIsLeftOut` around; the mark stays on the disk, so taking the code out is not enough. A lost iPhone is restored from sync or an archive |
+| S12.7 Device backups | **Android: off, decided by the owner on 2026-12-23**, because Settings says that Flashdance sends cards only to the sync server. The manifest has `allowBackup="false"`, and `check` fails when the merged one does not (`checkDebugNoCloudBackup`). A lost phone is restored from sync or an archive. **iOS: left out as well, as a working default that the owner has not decided on.** The app marks its whole folder as excluded at every start, so the collection, its side files, Flashdance's own backups and the device's settings are in neither an iCloud nor a computer backup. To let them in, set `IN_PHONE_BACKUPS` in `IosPlatform.kt` to true and turn `PhoneBackupTest.theAppsOwnFolderIsLeftOut` around; the mark stays on the disk, so taking the code out is not enough. A lost iPhone is restored from sync or an archive |
 
 Decided while building:
 
-- What a file is, is told from its content and not its name. It is copied into a folder of Recto's own first,
+- What a file is, is told from its content and not its name. It is copied into a folder of Flashdance's own first,
   with a limit on its size, and that folder is emptied at each start.
 - An Anki package is not trusted: how much is unpacked is limited, no name inside it is ever used as a path, its
   database is checked before it is read, and a query that does not advance ends the import.
-- Cards of a type that show the same words on both sides can be given other fields. Recto suggests them when most
+- Cards of a type that show the same words on both sides can be given other fields. Flashdance suggests them when most
   such cards bear it out: the field with kanji asks and the one with its kana answers.
 - S1.7's mapping, as built: front and back are the first fields that the card's templates show **and that hold
   words in some note** of the type, or else the first two: many decks begin with a sound. What else a card shows
@@ -802,11 +802,11 @@ Found while doing this:
   them, and the system then inserts them into the field that was left. `OnlyOnce` in `Field.kt` drops that. Try
   without it when Compose is updated.
 - Plasma tells X11 programs the screen's scale and leaves the rest to them, which Java on Linux does not see:
-  at 150 % Recto was drawn at two thirds of its size. `Desktop.enlargement` reads what Plasma tells. It is read
+  at 150 % Flashdance was drawn at two thirds of its size. `Desktop.enlargement` reads what Plasma tells. It is read
   at the start only, so a change shows after a restart, and a second screen with another scale is not followed.
 - SQLite's messages quote the names in a file, and Android ended the app over one with broken characters: a
-  damaged Anki package closed Recto on the emulator, whose builds check for that. An import now makes SQLite quote
-  nothing and refuses a file whose tables have other than plain names. Since 2026-12-23 a collection of Recto's own is
+  damaged Anki package closed Flashdance on the emulator, whose builds check for that. An import now makes SQLite quote
+  nothing and refuses a file whose tables have other than plain names. Since 2026-12-23 a collection of Flashdance's own is
   looked at in the same way before it is opened; 150 damaged ones and three with broken names are tried in every check.
 - What unpacks a file of a newer Anki package was never closed, and kept memory outside Java's for each picture
   and sound. Found when a run of damaged files took 35 GB.
@@ -814,19 +814,19 @@ Found while doing this:
   unpacked again and is the same. Beside it stands the list of the pictures and sounds it uses, so that tidying
   up need not unpack it. The copy kept when a backup is restored stays plain.
 - **For the release:** the launcher that Arch's Java puts into the Linux package ends with "pure virtual method called"
-  each time Recto is closed, after Recto itself has ended. Nothing is lost, but the system notes a crash. It is in
-  Java's `libapplauncher.so`, not in Recto. Try the package made with another build of Java.
+  each time Flashdance is closed, after Flashdance itself has ended. Nothing is lost, but the system notes a crash. It is in
+  Java's `libapplauncher.so`, not in Flashdance. Try the package made with another build of Java.
 
-### 4.9 Recto on the Mac
+### 4.9 Flashdance on the Mac
 
 Begun on 2026-12-23, when the owner asked for it, on a Mac with an M chip and macOS 26.
 
-`./gradlew :apps:desktop:macImage` makes `Recto.app` and a disk image, signed without a certificate: what that means for
+`./gradlew :apps:desktop:macImage` makes `Flashdance.app` and a disk image, signed without a certificate: what that means for
 opening it is in `packaging/macos/README.md`. Its menus and what the window does are in `design/README.md`.
 
 Tried by hand in the packaged app, with a data folder of its own, the Tae Kim deck and 4,242 cards:
 
-- the deck, a table and an archive opened as the Finder opens them, with Recto running and not; the import in 4 s;
+- the deck, a table and an archive opened as the Finder opens them, with Flashdance running and not; the import in 4 s;
 - studying with pictures, and sound that comes by itself, seen in the Mac's own list of who uses the speaker;
 - adding a card with Japanese text, Browse and its search, Statistics, exporting through the Mac's own dialog, a backup;
 - the menus, Command with 1, N, F, Z, C, V, A, W and the comma, the full screen, closing and coming back from the Dock
@@ -839,7 +839,7 @@ to follow the system with, since the design has none.
 
 Found while doing this, and mended:
 
-- Recto went on running without a window after quitting, held by the menus for while there is none.
+- Flashdance went on running without a window after quitting, held by the menus for while there is none.
 - Control+Command+F, the full screen, also asked for the search. Keys with both are now left to the system.
 - A name typed in the Mac's dialog without its ending gave a file that nothing opened.
 - The keychain's tool gives back a password with a letter such as ü as a row of digits, and sync would have been
@@ -847,6 +847,38 @@ Found while doing this, and mended:
 
 The window of the packaged app is there after 1.7 to 2.5 s with 100,000 cards, measured while the Mac was busy. **To be
 measured again on a quiet one.**
+
+### 4.10 From Recto to Flashdance
+
+On 2026-12-23 the owner renamed the app. Names, packages, modules' packages, ids, installers and files follow. The ids
+are now `dev.flashdance.app` and `dev.flashdance.app.debug`, still placeholders (D2).
+
+**A desktop's data** is copied at the first start by `CollectionFiles.takeOver`: media, backups, settings, the
+sync password, and last the collection, which gets its name only when it is whole. So a start that was interrupted is
+simply repeated. Recto's folder is only read, and stays. Recto's lock is held meanwhile; if Recto is open, the person is
+asked to close it. A copy is a device of its own for sync. An older schema is updated after it was copied, a newer or damaged
+one is refused as always. If Flashdance has a collection, Recto's is not looked at. **On phones** another id is another
+app, which cannot see Recto's files; `docs/user-guide.md` says how to move them with an archive or by sync.
+
+Tried by hand on 2026-12-23 with test cards: on Linux with Recto open, then closed, a second start, and Recto's own files
+compared before and after; on the Mac with 4,242 cards and 4,142 pictures and sounds, killed half way and started again, and
+the password in the real keychain, looked at in the files only; on the Android emulator an archive that Recto
+had exported. The last build of Recto and this one also took turns on one Nextcloud server and saw each
+other's cards. **Not tried: Windows, the Linux keyring, the Mac app's window under its new name, moving a phone by
+sync, a real phone.**
+
+What still says Recto, on purpose. Each is a mark in files that people and other devices already have, and nobody
+sees it; another name would gain nothing:
+
+| Where | What | Why |
+|---|---|---|
+| `Names.ROOT` | the folder `recto/` on the server | A device with another folder would no longer find the others |
+| `ChangeFile`'s first line | `{"recto":2}` in synced files and archives | Recto refuses a file without it, and archives that exist have it |
+| `Backup.NAME` | `recto-<day>-…` is read, `flashdance-<day>-…` is written | Backups that came along are listed and can be restored |
+| `FormerCollection`, `DataFolder.formerDesktop`, `OnlyCopy.holdFormer`, `DesktopSecrets.former` | Recto's folder, `recto.db`, `recto.lock`, the keyring entry `dev.recto.sync` | To find what comes along. They can go once nobody has Recto any more |
+| Packages for Linux, macOS, Windows and iOS | `.recto`, `application/vnd.recto.archive`, `dev.recto.archive` | Archives from Recto open with Flashdance |
+| `design/artboards`, the canvas's name | "Recto flashcards" | The owner's design files |
+| The history of this repository | | Published history is not rewritten |
 
 ---
 
@@ -980,7 +1012,7 @@ decision taken.
 ### E4 — Design system and adaptive shell (M2) — `shared/ui`
 
 - **S4.1 Tokens and type** (M). The colours are in place from M0, with the test that fails when they
-  drift from the artboards. Add type, spacing and control sizes the same way; the two densities of §2.1; font loading; a `RectoTheme` that carries palette,
+  drift from the artboards. Add type, spacing and control sizes the same way; the two densities of §2.1; font loading; a `FlashdanceTheme` that carries palette,
   type, density and accent.
 - **S4.2 The kit** (L). Button (default, primary, quiet, destructive text; every height the
   designs use; disabled), text field and text area, segmented control, chip, list row, table
@@ -1175,8 +1207,8 @@ decision taken.
 - **S12.4 Files on each platform** (M). The system's pickers and share sheets: Storage Access
   Framework on Android, the document picker and Files on iOS, file dialogs and the File menu on
   desktop.
-- **S12.5 Open with Recto** (M). `.apkg`, `.csv` and Recto archives opened from another app, the
-  Files app or the desktop's file manager (and `recto file.apkg`) start an import.
+- **S12.5 Open with Flashdance** (M). `.apkg`, `.csv` and Flashdance archives opened from another app, the
+  Files app or the desktop's file manager (and `flashdance file.apkg`) start an import.
 - **S12.6 Backup and restore in Settings** (S). Back up now, the list of backups, Restore, Export
   a backup.
 - **S12.7 Device backups** (S). Android's cloud backup stays off, by the owner's decision of 2026-12-23: it would
@@ -1250,7 +1282,7 @@ it is built before S11.13's soak and E13, so that neither has to be done twice. 
 - **S14.6 Release pipeline** (L). On a tag: one version number for every platform, all tests,
   then every artefact built on its own runner and attached to a GitHub release; store uploads as
   a manual, documented step.
-- **S14.7 User guide, privacy policy, page** (M). What Recto is, a screenshot per view and
+- **S14.7 User guide, privacy policy, page** (M). What Flashdance is, a screenshot per view and
   device, install, shortcuts, how scheduling works in plain words, moving a collection between
   devices, backups, setting up sync; a privacy policy the stores and Google's sign-in screen can link to,
   saying what sync sends and where.
@@ -1304,9 +1336,9 @@ Each open decision has a default the plan is written against. Ones the owner has
 
 | | Decision | Default | Alternative |
 |---|---|---|---|
-| D1 | Product name | **Recto**, as the designs' wordmark; the repository stays `flashdance`. Check the name is free on both stores in S0.7. | Flashdance, with a new wordmark |
-| D2 | Application and bundle id | Reverse-DNS of a domain the owner controls; **`dev.recto.app`** as the placeholder | — |
-| D3 | Where sync keeps its files | **Settled by the owner, 2026-12-21: the person's own storage.** No Recto server and no Recto account. First back ends, still a default: Google Drive's private app-data folder, and WebDAV | Rejected: a Recto-run service with accounts. Still possible: other back ends, such as iCloud for Apple devices |
+| D1 | Product name | **Settled by the owner, 2026-12-23: Flashdance** everywhere, in place of the designs' Recto. **Open: whether the name is free on both stores, and as a trade mark** (S0.7) | — |
+| D2 | Application and bundle id | Reverse-DNS of a domain the owner controls; **`dev.flashdance.app`** as the placeholder | — |
+| D3 | Where sync keeps its files | **Settled by the owner, 2026-12-21: the person's own storage.** No Flashdance server and no Flashdance account. First back ends, still a default: Google Drive's private app-data folder, and WebDAV | Rejected: a Flashdance-run service with accounts. Still possible: other back ends, such as iCloud for Apple devices |
 | D4 | Scheduler for 1.0 | **SM-2 style, exactly as the prototypes**, because the designs show ease | FSRS from the start, and redraw where ease appears |
 | D5 | Database library | **Settled by S1.4: Room 3 on the bundled SQLite driver** | SQLDelight |
 | D6 | Japanese font | **System fallback on Android and iOS; Noto Sans JP bundled on desktop**, where a Japanese font may be missing | Bundle it everywhere for an identical look (several MB per app) |

@@ -1,5 +1,5 @@
 plugins {
-    id("recto.jvm-app")
+    id("flashdance.jvm-app")
     application
 }
 
@@ -12,7 +12,7 @@ sourceSets {
 }
 
 application {
-    mainClass = "dev.recto.spike.database.MainKt"
+    mainClass = "dev.flashdance.spike.database.MainKt"
 }
 
 dependencies {

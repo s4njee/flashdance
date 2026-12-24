@@ -1,4 +1,4 @@
-package dev.recto.spike.sync
+package dev.flashdance.spike.sync
 
 /** A hybrid logical clock reading. Devices may disagree about the time; stamps still order one way. */
 data class Stamp(

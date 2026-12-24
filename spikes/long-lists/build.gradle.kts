@@ -1,5 +1,5 @@
 plugins {
-    id("recto.jvm-app")
+    id("flashdance.jvm-app")
     id("org.jetbrains.compose")
     id("org.jetbrains.kotlin.plugin.compose")
     application
@@ -10,7 +10,7 @@ kotlin {
 }
 
 application {
-    mainClass = "dev.recto.spike.lists.MainKt"
+    mainClass = "dev.flashdance.spike.lists.MainKt"
 }
 
 dependencies {

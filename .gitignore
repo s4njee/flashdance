@@ -13,7 +13,9 @@ apps/ios/build/
 # Never in the project: people's decks and collections, and what signs an app.
 *.apkg
 *.colpkg
+*.flashdance
 *.recto
+!shared/io/src/jvmTest/resources/from-recto.recto
 *.db
 *.db-wal
 *.db-shm

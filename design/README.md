@@ -1,8 +1,11 @@
 # Design reference
 
+The app was called Recto until 2026-12-23. The canvas and the artboards here still say Recto, in the wordmark and in
+their titles, and stay as the owner made them; the app says Flashdance in those places.
+
 A copy of the canvas "Recto flashcards", taken
 2026-12-21 (canvas version `1797904625-6354`). The canvas is edited on claude.ai; when it changes,
-copy it again and update the version here and in `recto-tokens.json`.
+copy it again and update the version here and in `flashdance-tokens.json`.
 
 | Artboard | Size | Opens |
 |---|---|---|
@@ -19,10 +22,10 @@ the canvas's own runtime, so they do not run from this folder. For still images 
 
 ## Tokens
 
-- `recto-tokens.json` is what the app is built from. It was extracted from the artboards.
+- `flashdance-tokens.json` is what the app is built from. It was extracted from the artboards.
 - `ds/xxplorer-dark/tokens.json` is the design system the canvas started from. The artboards have
   since moved on (warmer near-black, red accent, a white "Good" button, grey charts), so its
-  colours are **not** Recto's. It is kept for its type, spacing and radius notes.
+  colours are **not** Flashdance's. It is kept for its type, spacing and radius notes.
 
 The desktop artboards draw the interface at 85 % (13 px text is 11.05 px) and the study card at
 100 %. Phone and tablet are at 100 %.
@@ -48,6 +51,9 @@ are meant:
 - Statistics: "Answers given today.", where the prototypes say "in this session", since it counts the day.
   More room between lapses and ease on the tablet.
 - Statistics: a deck picker beside the title when there are two decks or more. The owner asked for it.
+- The wordmark says "Flashdance".
+- On a desktop, "Recto is still open" when the first start finds cards from before the new name and that app is running.
+  It uses the screen for a collection that cannot be opened, with "Try again".
 - Sync has no artboard. The owner approved these additions on 2026-12-22, made from the parts that Settings
   already uses:
   - a Sync section in Settings, with a sheet to set it up; once on, where it syncs, how it stands, "Sync now",
@@ -59,7 +65,7 @@ are meant:
 - Import, export and backups have no artboard. The owner approved these additions on 2026-12-22, made from the
   same parts:
   - a Data section in Settings: "Import…", "Export…" and "Backups…";
-  - a File menu with the same three on the desktop, in Recto's colours on Linux and Windows. macOS has its own
+  - a File menu with the same three on the desktop, in Flashdance's colours on Linux and Windows. macOS has its own
     menu bar;
   - "Import…" under "New deck…" while there are no decks;
   - one sheet before any import, which says what the file holds, what will not come along, and that a backup is
@@ -68,12 +74,12 @@ are meant:
     archive holds the text of deleted cards, and the one for restoring that syncing ends with it;
   - in the sheet for exporting, a row "Cards" with "All" and "10 found in Browse". It is there only while Browse
     looks for something and finds it, and Browse itself has no new control;
-  - a file opened with Recto from elsewhere leads to the same sheet.
-- On a Mac, since 2026-12-23, as the system expects it and with commands that Recto has anyway:
-  - the menus File, Edit, View and Window at the top of the screen, beside the one with Recto's name, which has
+  - a file opened with Flashdance from elsewhere leads to the same sheet.
+- On a Mac, since 2026-12-23, as the system expects it and with commands that Flashdance has anyway:
+  - the menus File, Edit, View and Window at the top of the screen, beside the one with Flashdance's name, which has
     About, Settings and Quit. "New Card", "Find", "Decks", "Browse", "Statistics" and the zoom do what their keys do;
   - the window's title bar takes the colour of the canvas, with the system's own buttons and title (G17);
-  - closing the window leaves Recto in the Dock, and pressing it there brings the window back. Quitting ends it.
+  - closing the window leaves Flashdance in the Dock, and pressing it there brings the window back. Quitting ends it.
 - Pictures and sounds have no artboard. The owner approved these additions on 2026-12-23, together with JLayer
   (LGPL 2.1), which plays MP3 files on the desktop:
   - a card's picture stands above its words, takes at most 40 % of the card's height and is never cropped. What

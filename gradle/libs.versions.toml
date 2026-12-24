@@ -1,6 +1,6 @@
 [versions]
-# Recto itself. The iOS app has it in its Xcode project.
-recto = "0.1.0"
+# Flashdance itself. The iOS app has it in its Xcode project.
+flashdance = "0.1.0"
 kotlin = "2.5.0"
 agp = "9.5.3"
 ksp = "2.3.16"

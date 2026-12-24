@@ -1,26 +1,26 @@
-package dev.recto.spike.database
+package dev.flashdance.spike.database
 
-import dev.recto.core.CardStatus
-import dev.recto.core.Clock
-import dev.recto.core.Command
-import dev.recto.core.Grade
-import dev.recto.core.NoteContent
-import dev.recto.core.NoteKind
-import dev.recto.core.StudyScope
-import dev.recto.data.Backup
-import dev.recto.data.BrowseQuery
-import dev.recto.data.BrowseSort
-import dev.recto.data.CollectionFiles
-import dev.recto.data.Outcome
-import dev.recto.data.RectoCollection
-import dev.recto.data.StudySession
+import dev.flashdance.core.CardStatus
+import dev.flashdance.core.Clock
+import dev.flashdance.core.Command
+import dev.flashdance.core.Grade
+import dev.flashdance.core.NoteContent
+import dev.flashdance.core.NoteKind
+import dev.flashdance.core.StudyScope
+import dev.flashdance.data.Backup
+import dev.flashdance.data.BrowseQuery
+import dev.flashdance.data.BrowseSort
+import dev.flashdance.data.CollectionFiles
+import dev.flashdance.data.FlashdanceCollection
+import dev.flashdance.data.Outcome
+import dev.flashdance.data.StudySession
 import kotlinx.coroutines.flow.first
 import kotlin.random.Random
 import kotlin.time.measureTimedValue
 
 private fun <T> Outcome<T>.value(): T = (this as? Outcome.Success ?: error("$this")).value
 
-suspend fun CollectionFiles.collection(): RectoCollection = open().value()
+suspend fun CollectionFiles.collection(): FlashdanceCollection = open().value()
 
 /** Compiled into both the desktop and the Android harness, so the numbers are of the same code. */
 suspend fun bench(

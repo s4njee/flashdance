@@ -60,7 +60,7 @@ def png(source: str, size: int, to: Path) -> bytes:
 
 # iOS rounds the corners itself, and wants no transparency.
 square = svg(1024, f'<rect width="1024" height="1024" fill="{CANVAS}"/>', 0.54)
-ios = ROOT / "apps/ios/Recto/Assets.xcassets/AppIcon.appiconset/icon.png"
+ios = ROOT / "apps/ios/Flashdance/Assets.xcassets/AppIcon.appiconset/icon.png"
 png(square, 1024, ios)
 subprocess.run(["magick", ios, "-alpha", "off", "-strip", f"PNG24:{ios}"], check=True)
 
@@ -111,7 +111,7 @@ res = ROOT / "apps/android/src/main/res"
 desktop = svg(512, rounded(512, 16, 104), 0.5)
 linux = ROOT / "packaging/linux/icons"
 linux.mkdir(parents=True, exist_ok=True)
-(linux / "dev.recto.app.svg").write_text(desktop)
+(linux / "dev.flashdance.app.svg").write_text(desktop)
 sizes = (16, 24, 32, 48, 64, 128, 256, 512)
 images = {n: png(desktop, n, linux / f"{n}.png") for n in sizes}
 for n in (16, 32, 48, 128):
@@ -119,9 +119,9 @@ for n in (16, 32, 48, 128):
     (ROOT / f"apps/desktop/src/main/resources/icon/{n}.png").write_bytes(images[n])
 icons = ROOT / "apps/desktop/icons"
 icons.mkdir(exist_ok=True)
-(icons / "recto.png").write_bytes(images[512])
+(icons / "flashdance.png").write_bytes(images[512])
 windows = [linux / f"{n}.png" for n in (16, 24, 32, 48, 64, 128, 256)]
-subprocess.run(["magick", *windows, icons / "recto.ico"], check=True)
+subprocess.run(["magick", *windows, icons / "flashdance.ico"], check=True)
 
 # macOS leaves room around the picture for its shadow.
 with tempfile.TemporaryDirectory() as folder:
@@ -131,4 +131,4 @@ with tempfile.TemporaryDirectory() as folder:
         kind + struct.pack(">I", len(data) + 8) + data
         for kind, data in ((k, png(mac, n, Path(folder) / f"{n}.png")) for k, n in kinds.items())
     )
-(icons / "recto.icns").write_bytes(b"icns" + struct.pack(">I", len(parts) + 8) + parts)
+(icons / "flashdance.icns").write_bytes(b"icns" + struct.pack(">I", len(parts) + 8) + parts)

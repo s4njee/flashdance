@@ -1,7 +1,7 @@
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 
 plugins {
-    id("recto.kmp-library")
+    id("flashdance.kmp-library")
     id("com.google.devtools.ksp")
     id("androidx.room3")
 }
@@ -10,8 +10,8 @@ kotlin {
     jvm {
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         binaries {
-            // `./gradlew :shared:data:runJvm --args="sample/recto.db"`: see AGENTS.md.
-            executable { mainClass = "dev.recto.data.SampleToolKt" }
+            // `./gradlew :shared:data:runJvm --args="sample/flashdance.db"`: see AGENTS.md.
+            executable { mainClass = "dev.flashdance.data.SampleToolKt" }
         }
     }
     sourceSets {

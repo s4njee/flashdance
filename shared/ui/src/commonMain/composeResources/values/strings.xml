@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The words on the screens. What is phrased out of numbers and dates is in core's Wording. -->
 <resources>
-    <string name="app_name">Recto</string>
+    <string name="app_name">Flashdance</string>
     <string name="main">Main</string>
 
     <string name="decks">Decks</string>
@@ -195,7 +195,7 @@
     <string name="reminder_time">Time</string>
     <string name="reminder_hour">Hour</string>
     <string name="reminder_minute">Minute</string>
-    <string name="reminder_refused">Notifications are turned off for Recto on this device.</string>
+    <string name="reminder_refused">Notifications are turned off for Flashdance on this device.</string>
     <string name="reminder_settings">Open system settings</string>
     <string name="on">On</string>
     <string name="off">Off</string>
@@ -222,7 +222,7 @@
     <string name="sync_take_help">Removes the cards on this device.</string>
     <string name="sync_replace">Replace the synced cards</string>
     <string name="sync_replace_help">Uses the cards on this device. Your other devices have to connect again.</string>
-    <string name="sync_backup_first">Recto makes a backup of this device's cards first.</string>
+    <string name="sync_backup_first">Flashdance makes a backup of this device's cards first.</string>
     <string name="sync_place">Synced through</string>
     <string name="sync_now">Sync now</string>
     <string name="sync_state">State</string>
@@ -250,24 +250,24 @@
     <string name="data">Data</string>
     <string name="import_name">Import</string>
     <string name="import_action">Import…</string>
-    <string name="import_help">A Recto archive, an Anki deck (.apkg) or a table (CSV, TSV).</string>
+    <string name="import_help">A Flashdance archive, an Anki deck (.apkg) or a table (CSV, TSV).</string>
     <string name="export_name">Export</string>
     <string name="export_action">Export…</string>
     <string name="export_help">Your whole collection, or your cards as a table.</string>
     <string name="backups">Backups</string>
     <string name="backups_action">Backups…</string>
-    <string name="backups_help">Recto makes one on every day you use it.</string>
+    <string name="backups_help">Flashdance makes one on every day you use it.</string>
 
     <string name="import_title">Import %1$s</string>
     <string name="import_reading">Reading the file…</string>
     <string name="import_doing">Importing…</string>
-    <string name="import_backup_first">Recto makes a backup first.</string>
+    <string name="import_backup_first">Flashdance makes a backup first.</string>
     <string name="import_done_archive">Imported. A backup from before is in Settings.</string>
     <string name="import_refused">Can't import %1$s</string>
     <string name="import_other">Another file…</string>
-    <string name="import_unreadable">The file is damaged, or it is not a Recto archive, an Anki deck or a table.</string>
-    <string name="import_newer">A newer Recto made this file. Update Recto on this device.</string>
-    <string name="import_too_large">There is more in this file than Recto can import.</string>
+    <string name="import_unreadable">The file is damaged, or it is not a Flashdance archive, an Anki deck or a table.</string>
+    <string name="import_newer">A newer Flashdance made this file. Update Flashdance on this device.</string>
+    <string name="import_too_large">There is more in this file than Flashdance can import.</string>
     <string name="import_nothing_changed">Nothing was changed.</string>
     <string name="preview_reviews">Reviews</string>
     <string name="preview_added">Cards to add</string>
@@ -285,7 +285,7 @@
     <string name="anki_sides_none">Leave these cards out</string>
     <string name="anki_only_media">You have these cards already. Their pictures and sounds are new.</string>
     <string name="anki_all_there">You have imported everything in this file before.</string>
-    <string name="anki_nothing">There are no cards in this file that Recto can use.</string>
+    <string name="anki_nothing">There are no cards in this file that Flashdance can use.</string>
 
     <string name="table_new_deck">New deck: %1$s</string>
     <string name="table_type">Card type</string>
@@ -304,25 +304,25 @@
     <string name="export_archive">Archive</string>
     <string name="export_table">Table (CSV)</string>
     <string name="export_doing">Exporting…</string>
-    <string name="export_archive_text">A Recto archive holds everything: decks, cards, schedules and reviews. Another Recto can import it.</string>
+    <string name="export_archive_text">A Flashdance archive holds everything: decks, cards, schedules and reviews. Another Flashdance can import it.</string>
     <string name="export_deleted">It also holds the text of cards you have deleted. Keep that in mind before you give it to someone.</string>
     <string name="export_table_text">The text of all your cards, with their tags and decks, for a spreadsheet. Not their schedules or reviews.</string>
-    <string name="export_found_archive_text">This Recto archive holds only the cards found and others made from the same notes, with their decks, schedules and reviews. Another Recto can import it.</string>
+    <string name="export_found_archive_text">This Flashdance archive holds only the cards found and others made from the same notes, with their decks, schedules and reviews. Another Flashdance can import it.</string>
     <string name="export_found_table_text">The text of the cards found, with their tags and decks, for a spreadsheet. Not their schedules or reviews.</string>
-    <string name="export_file">Recto %1$s.%2$s</string>
-    <string name="export_found_file">Recto found cards %1$s.%2$s</string>
+    <string name="export_file">Flashdance %1$s.%2$s</string>
+    <string name="export_found_file">Flashdance found cards %1$s.%2$s</string>
     <string name="export_no_windows">This device has no app to choose files with.</string>
     <string name="exported">Exported</string>
     <string name="not_exported">Nothing was exported.</string>
 
     <string name="backups_none">There are none yet.</string>
-    <string name="backups_kept">Recto keeps seven days, four weeks before them, and the last five made for another reason.</string>
+    <string name="backups_kept">Flashdance keeps seven days, four weeks before them, and the last five made for another reason.</string>
     <string name="back_up_now">Back up now</string>
     <string name="backed_up">Backup made</string>
     <string name="backup_daily">Daily</string>
     <string name="backup_import">Before an import</string>
     <string name="backup_sync">Before syncing</string>
-    <string name="backup_update">Before an update of Recto</string>
+    <string name="backup_update">Before an update of Flashdance</string>
     <string name="backup_asked">Made by you</string>
     <string name="backup_replaced">Before restoring</string>
     <string name="backup_options">Options</string>
@@ -337,6 +337,6 @@
 
     <string name="about">About</string>
     <string name="about_version">Version</string>
-    <string name="about_privacy">Your cards stay on your devices. Recto has no account, and sends nothing to anyone but the server you choose for sync.</string>
+    <string name="about_privacy">Your cards stay on your devices. Flashdance has no account, and sends nothing to anyone but the server you choose for sync.</string>
     <string name="licences">Licences</string>
 </resources>

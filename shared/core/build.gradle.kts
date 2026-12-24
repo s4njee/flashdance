@@ -1,5 +1,5 @@
 plugins {
-    id("recto.kmp-library")
+    id("flashdance.kmp-library")
 }
 
 kotlin {

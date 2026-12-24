@@ -1,4 +1,4 @@
-package dev.recto.spike.sync
+package dev.flashdance.spike.sync
 
 import java.util.concurrent.Callable
 import java.util.concurrent.Executors

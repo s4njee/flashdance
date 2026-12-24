@@ -30,7 +30,7 @@ free disk.
 
 ## Mapping for S12.3
 
-| Anki | Recto |
+| Anki | Flashdance |
 |---|---|
 | Deck `A::B::C` | Deck "A", sub-deck "B — C" |
 | Note type with one template | Basic: first field front, second back, the rest joined into the note |

@@ -1,4 +1,4 @@
-rootProject.name = "recto"
+rootProject.name = "flashdance"
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 

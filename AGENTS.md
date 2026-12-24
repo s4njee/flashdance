@@ -1,7 +1,7 @@
-# Working on Recto
+# Working on Flashdance
 
-Recto is a spaced-repetition flashcard app for Android, iOS and the desktop, in Kotlin
-Multiplatform. The repository is called `flashdance`; the product is Recto.
+Flashdance is a spaced-repetition flashcard app for Android, iOS and the desktop, in Kotlin
+Multiplatform. It was called Recto until 2026-12-23. What still has that name has it on purpose: `plan.md` §4.10.
 
 ## Read first
 
@@ -16,8 +16,8 @@ Multiplatform. The repository is called `flashdance`; the product is Recto.
 - `shared/core` depends on the Kotlin standard library, coroutines and kotlinx-datetime only.
 - Only `shared/ui` and `apps/*` use Compose. Platform APIs appear only in `apps/*` and in small
   platform source sets.
-- No colour or size literal in a view: colours come from `RectoColors`, which a test holds to
-  `design/recto-tokens.json`. Material components are not used.
+- No colour or size literal in a view: colours come from `FlashdanceColors`, which a test holds to
+  `design/flashdance-tokens.json`. Material components are not used.
 - Time enters through a `Clock`; no "now" calls in `core`.
 - Each plugin is declared once, in `build-logic`. A plugin with a version in a module breaks the
   Android plugin's class loading.
@@ -27,10 +27,10 @@ Multiplatform. The repository is called `flashdance`; the product is Recto.
   A new `Command` gets an inverse and a place in `RandomCommands.kt`.
 - Columns marked "Derived" in `Entities.kt` are written only through `Rows`. The codes in `Codes.kt` never
   change meaning.
-- State that must outlive a view lives in `RectoGraph` and below it, not in a composable. There is no
+- State that must outlive a view lives in `FlashdanceGraph` and below it, not in a composable. There is no
   `ViewModel` library. Words shown to people come from `strings.xml`; phrases with numbers or dates from
   core's `Wording`.
-- A change to the settings of the collection goes through `RectoModel.changeSettings`; what belongs to the
+- A change to the settings of the collection goes through `FlashdanceModel.changeSettings`; what belongs to the
   device (accent, reminder, window) is in `DeviceSettings` and is not undone.
 - `spikes/` is throwaway. Product code never depends on it.
 - Changing a synced rule or table, or `SyncEngine`, means re-running the simulation with many runs:
@@ -53,7 +53,7 @@ emulator or device:
 ./gradlew :shared:data:connectedAndroidDeviceTest :shared:io:connectedAndroidDeviceTest
 ```
 
-- Changing a table: raise `RectoDatabase.VERSION`, add a migration, and commit the new file in
+- Changing a table: raise `FlashdanceDatabase.VERSION`, add a migration, and commit the new file in
   `shared/data/schemas`. `MigrationTest` then covers it.
 - To see what an import makes of a real Anki deck: `./gradlew :shared:io:jvmTest --tests "*RealPackageTest*"
   -Papkg=<file>`. Such decks are other people's: keep them out of the repository and the tests.
@@ -71,7 +71,7 @@ emulator or device:
 - A new library must be named in `shared/ui/src/commonMain/composeResources/files/notices/index.txt`, with its
   licence's official text; `checkNotices` fails until it is.
 - Screenshots are stored in `shared/ui/src/jvmTest/screenshots`. When a change to them is meant, run
-  `RECTO_UPDATE_SCREENSHOTS=1 ./gradlew :shared:ui:jvmTest`, look at every changed image, and commit
+  `FLASHDANCE_UPDATE_SCREENSHOTS=1 ./gradlew :shared:ui:jvmTest`, look at every changed image, and commit
   them with the change. They need Noto Sans CJK installed.
 - A test of the whole app starts with `appTest(Device.PHONE) { … }` (`AppTest.kt`): a real database with
   the sample cards, a clock that the test moves, `recreate()` for a new activity, `restart()` for a new
@@ -86,17 +86,17 @@ Android needs its SDK: `sdk.dir=…` in `local.properties`, or `ANDROID_HOME`.
 |---|---|
 | Desktop | `./gradlew :apps:desktop:run` |
 | Desktop, reloading on save | `./gradlew :apps:desktop:hotRun --auto` |
-| Desktop package | `./gradlew :apps:desktop:createDistributable`, then `apps/desktop/build/compose/binaries/main/app/Recto/bin/Recto` |
+| Desktop package | `./gradlew :apps:desktop:createDistributable`, then `apps/desktop/build/compose/binaries/main/app/Flashdance/bin/Flashdance` |
 | Linux packages | `./gradlew :apps:desktop:linuxTarball`, into `apps/desktop/build/linux`; `packaging/linux/PKGBUILD` is made over it |
 | Mac app and image (on a Mac) | `./gradlew :apps:desktop:macImage`, into `apps/desktop/build/macos`; what being unsigned means is in `packaging/macos/README.md` |
 | The icon, after a change to the wordmark | `python3 design/icon/make.py` |
-| Android | `./gradlew :apps:android:installDebug`, then open Recto |
-| iOS (on a Mac) | open `apps/ios/Recto.xcodeproj` and run; Xcode builds the Kotlin framework itself |
-| A sample collection | `./gradlew :shared:data:runJvm --args="$PWD/sample/recto.db"`, or add `--cards 100000` |
+| Android | `./gradlew :apps:android:installDebug`, then open Flashdance |
+| iOS (on a Mac) | open `apps/ios/Flashdance.xcodeproj` and run; Xcode builds the Kotlin framework itself |
+| A sample collection | `./gradlew :shared:data:runJvm --args="$PWD/sample/flashdance.db"`, or add `--cards 100000` |
 
 Debug menu: Ctrl+Shift+D on the desktop; on touch, a long press on the headline of Decks or on the
 wordmark. It switches layout, pointer or touch sizes, and accent, adds the sample cards, and shows every
-component. Debug builds have it; the desktop package only with `RECTO_DEBUG=1`.
+component. Debug builds have it; the desktop package only with `FLASHDANCE_DEBUG=1`.
 
 Try the desktop package too when a change touches files, settings or a dependency: its Java runtime is cut
 down, and what is missing there fails only there.

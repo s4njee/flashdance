@@ -1,4 +1,4 @@
-package dev.recto.spike.anki
+package dev.flashdance.spike.anki
 
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.SQLiteStatement

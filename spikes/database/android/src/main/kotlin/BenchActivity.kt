@@ -1,16 +1,19 @@
-package dev.recto.spike.database
+package dev.flashdance.spike.database
 
 import android.app.Activity
 import android.os.Bundle
 import android.util.Log
-import dev.recto.data.CollectionFiles
-import dev.recto.data.DataFolder
-import dev.recto.data.DataPlatform
-import dev.recto.data.android
+import dev.flashdance.data.CollectionFiles
+import dev.flashdance.data.DataFolder
+import dev.flashdance.data.DataPlatform
+import dev.flashdance.data.android
 import kotlinx.coroutines.runBlocking
 import kotlin.concurrent.thread
 
-/** `am start -n dev.recto.spike.database/.BenchActivity --es do bench|answer|check`; results go to logcat. */
+/**
+ * `am start -n dev.flashdance.spike.database/.BenchActivity --es do bench|answer|check`; results go to
+ * logcat.
+ */
 class BenchActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,6 +32,6 @@ class BenchActivity : Activity() {
     }
 
     private fun log(line: String) {
-        Log.i("RectoBench", line)
+        Log.i("FlashdanceBench", line)
     }
 }

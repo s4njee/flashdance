@@ -1,6 +1,6 @@
 plugins {
-    id("recto.kmp-library")
-    id("recto.notices")
+    id("flashdance.kmp-library")
+    id("flashdance.notices")
     id("org.jetbrains.compose")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
@@ -12,7 +12,7 @@ kotlin {
     }
     listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
         target.binaries.framework {
-            baseName = "RectoUi"
+            baseName = "FlashdanceUi"
             isStatic = true
         }
     }
@@ -47,7 +47,7 @@ kotlin {
 }
 
 compose.resources {
-    packageOfResClass = "dev.recto.ui.res"
+    packageOfResClass = "dev.flashdance.ui.res"
 }
 
 tasks.named<Test>("jvmTest") {
@@ -55,6 +55,6 @@ tasks.named<Test>("jvmTest") {
     maxParallelForks = 4
     // Without these Gradle calls the test up to date when a stored screenshot changes.
     inputs.files(fileTree("src/jvmTest/screenshots")).withPathSensitivity(PathSensitivity.RELATIVE)
-    val update = providers.environmentVariable("RECTO_UPDATE_SCREENSHOTS").orElse("0")
+    val update = providers.environmentVariable("FLASHDANCE_UPDATE_SCREENSHOTS").orElse("0")
     inputs.property("updateScreenshots", update)
 }

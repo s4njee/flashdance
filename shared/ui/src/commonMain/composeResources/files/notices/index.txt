@@ -1,4 +1,4 @@
-# What Recto is made with. `./gradlew checkNotices` fails when a library in the build is not listed here.
+# What Flashdance is made with. `./gradlew checkNotices` fails when a library in the build is not listed here.
 # file | licence; under it: name | what else to say | the libraries it stands for, by the start of their names
 apache | Apache License 2.0
   Kotlin | © JetBrains s.r.o. and Kotlin contributors | org.jetbrains.kotlin: org.jetbrains.kotlinx: org.jetbrains:annotations
@@ -17,7 +17,7 @@ inter | SIL Open Font License 1.1
 protobuf | Protocol Buffers licence
   Protocol Buffers | Inside Android Jetpack's DataStore
 skia | Skia licence
-  Skia | Draws Recto on the desktop and on iOS, with the libraries below
+  Skia | Draws Flashdance on the desktop and on iOS, with the libraries below
 icu | Unicode licence
   ICU | © Unicode, Inc. and others
 harfbuzz | HarfBuzz licence
@@ -43,6 +43,6 @@ slf4j | MIT licence
 - | Public domain
   SQLite | Keeps the cards
 - | GNU General Public License 2 with the Classpath Exception
-  OpenJDK | Comes with the desktop version. Its licences are in Recto's own folder, under runtime/legal
+  OpenJDK | Comes with the desktop version. Its licences are in Flashdance's own folder, under runtime/legal
 lgpl | GNU Lesser General Public License 2.1
-  JLayer | © JavaZoom. Plays MP3 files in Recto for Linux, macOS and Windows. It is the file jlayer-1.0.1 among Recto's, and you may put another version in its place. Its source is at repo1.maven.org/maven2/javazoom/jlayer | javazoom:jlayer
+  JLayer | © JavaZoom. Plays MP3 files in Flashdance for Linux, macOS and Windows. It is the file jlayer-1.0.1 among Flashdance's, and you may put another version in its place. Its source is at repo1.maven.org/maven2/javazoom/jlayer | javazoom:jlayer

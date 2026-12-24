@@ -43,7 +43,7 @@ nine runs (first run in brackets). The machine was heavily loaded by other work 
 
 ## Again with M1's real queries
 
-2026-12-21, through `RectoCollection`, on schema version 1: 100,000 cards, 40 decks, a 206 MB file. Median
+2026-12-21, through `FlashdanceCollection`, on schema version 1: 100,000 cards, 40 decks, a 206 MB file. Median
 milliseconds, on the same busy machine (load average 70–85 on 32 threads), so upper bounds again.
 
 | | Desktop | Emulator |
@@ -72,5 +72,5 @@ one. If a phone is too slow, show the first page of a limited query while the wh
 - **Killed on the emulator** 8 times while answering through the real API: every reported answer was in
   the file, and each time a backup, which reads and checks the whole file, succeeded.
 
-`./gradlew :shared:data:runJvm --args="$PWD/sample/recto.db --cards 100000"` makes the file.
+`./gradlew :shared:data:runJvm --args="$PWD/sample/flashdance.db --cards 100000"` makes the file.
 `spikes/database/jvm` runs `bench <folder>`; `spikes/database/android` takes `--es do bench|answer|check`.
