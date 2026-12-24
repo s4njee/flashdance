@@ -43,8 +43,9 @@ class SettingsTest {
             press("Settings")
             type("Learning steps", "5, 30 120")
             press("Back")
-            settings { copy(learningSteps = listOf(5, 30, 120)) }
+            // First what goes away again: waiting for anything else lets the test's time run on.
             see("Learning steps changed")
+            settings { copy(learningSteps = listOf(5, 30, 120)) }
         }
 
     @Test
@@ -67,8 +68,8 @@ class SettingsTest {
             press("Settings")
             press("Start of the day: 04:00")
             press("00:00")
-            settings { copy(dayStartHour = 0) }
             see("Start of the day changed")
+            settings { copy(dayStartHour = 0) }
         }
 
     @Test
