@@ -9,6 +9,7 @@ It uses a data folder that it makes and throws away. On Linux it needs a display
 import argparse
 import os
 import pathlib
+import shutil
 import sqlite3
 import struct
 import subprocess
@@ -127,14 +128,16 @@ def main():
     given = options.parse_args()
     program = given.program.absolute()
     contents(given.app.resolve(), program, given.version, given.icon)
-    with tempfile.TemporaryDirectory(prefix="fd-", ignore_cleanup_errors=True) as folder:
-        home = pathlib.Path(folder).resolve()
+    home = pathlib.Path(tempfile.mkdtemp(prefix="fd-")).resolve()
+    try:
         first = start(program, home, given.version, 1)
         data = collection(home)
         need(start(program, home, given.version, 2) == first, "a second start opens the same collection")
         collection(home)
         backups = list((data / "backups").glob("*.db.zst"))
         need(backups and all(path.stat().st_size > 0 for path in backups), "it has made a backup")
+    finally:
+        shutil.rmtree(home, ignore_errors=True)
     print("The package is good.")
 
 

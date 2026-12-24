@@ -48,6 +48,12 @@ dependencies {
     ).forEach { add(it, libs.room.compiler) }
 }
 
+/** Gradle's own way to unpack something in a task whose configuration it keeps. */
+interface Unpacks {
+    @get:Inject
+    val archives: ArchiveOperations
+}
+
 /**
  * AndroidX stopped building SQLite for Macs with an Intel chip after 2.6.2. That one has the same SQLite, 3.50.1,
  * and the same native functions as 2.7.1, so there its library stands in, and nothing else of it. When SQLite
@@ -59,11 +65,16 @@ val intelMac =
 if (intelMac) {
     val older = configurations.detachedConfiguration(dependencies.create(libs.sqlite.intelMac.get()))
     older.isTransitive = false
+    val archives = objects.newInstance<Unpacks>().archives
     val library =
         tasks.register<Jar>("sqliteForIntelMac") {
             archiveFileName = "sqlite-osx-x64.jar"
             destinationDirectory = layout.buildDirectory.dir("intel-mac")
-            from(older.elements.map { jars -> jars.map { zipTree(it) } }) { include("natives/osx_x64/*") }
+            from(
+                older.elements.map { jars ->
+                    jars.map { archives.zipTree(it) }
+                },
+            ) { include("natives/osx_x64/*") }
         }
     kotlin.sourceSets.getByName("jvmMain").dependencies { runtimeOnly(files(library)) }
 }

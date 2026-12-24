@@ -88,9 +88,17 @@ jobs:
           name: ios-reports
           path: "**/build/reports/"
 
+  # Tests and package in one: a Mac can take an hour to get, and one with an Intel chip needs both too, as its
+  # SQLite comes from another version (shared/data/build.gradle.kts).
   macos:
-    runs-on: macos-latest
-    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: macos-latest, chip: arm64 }
+          - { runner: macos-26-intel, chip: x64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -98,12 +106,21 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - name: Shared and desktop tests
-        run: ./gradlew :shared:core:jvmTest :shared:data:jvmTest :apps:desktop:test
+        run: ./gradlew :shared:core:jvmTest :shared:data:jvmTest :shared:io:jvmTest :apps:desktop:test
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: macos-reports
+          name: macos-${{ matrix.chip }}-reports
           path: "**/build/reports/"
+      - name: Disk image
+        if: github.event_name != 'pull_request'
+        run: ./gradlew :apps:desktop:macImage
+      - name: Try it
+        if: github.event_name != 'pull_request'
+        run: packaging/macos/try.sh apps/desktop/build/macos/*-macos-${{ matrix.chip }}.dmg
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name != 'pull_request'
+        with: { path: "apps/desktop/build/macos/*-macos-${{ matrix.chip }}.dmg", archive: false, if-no-files-found: error, retention-days: 90 }
 
   windows:
     runs-on: windows-latest
@@ -174,34 +191,6 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { path: "packages/*.pkg.tar.zst", archive: false, if-no-files-found: error, retention-days: 90 }
 
-  macos-packages:
-    needs: [linux, macos]
-    if: github.event_name != 'pull_request'
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { runner: macos-latest, chip: arm64 }
-          - { runner: macos-26-intel, chip: x64 }
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { persist-credentials: false }
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with: { distribution: temurin, java-version: 21 }
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-      # Its SQLite comes from another version there: see shared/data/build.gradle.kts.
-      - name: Storage tests on an Intel chip
-        if: matrix.chip == 'x64'
-        run: ./gradlew :shared:core:jvmTest :shared:data:jvmTest :shared:io:jvmTest
-      - name: Disk image
-        run: ./gradlew :apps:desktop:macImage
-      - name: Try it
-        run: packaging/macos/try.sh apps/desktop/build/macos/*-macos-${{ matrix.chip }}.dmg
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: { path: "apps/desktop/build/macos/*-macos-${{ matrix.chip }}.dmg", archive: false, if-no-files-found: error, retention-days: 90 }
-
   windows-packages:
     needs: [linux, windows]
     if: github.event_name != 'pull_request'
@@ -224,7 +213,8 @@ jobs:
         with: { path: "apps/desktop/build/windows/*.zip", archive: false, if-no-files-found: error, retention-days: 90 }
 
   checksums:
-    needs: [android-storage, ios, linux-packages, macos-packages, windows-packages]
+    needs: [android-storage, ios, linux-packages, macos, windows-packages]
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
