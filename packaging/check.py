@@ -41,7 +41,8 @@ def pictures(ico):
 def contents(app, program, version, icon):
     settings = next(app.rglob("Flashdance.cfg"), None)
     need(settings, "there are settings for the launcher")
-    lines = settings.read_text().splitlines()
+    # Windows has its own strokes between folders.
+    lines = [line.replace("\\", "/") for line in settings.read_text().splitlines()]
     need(f"java-options=-Dflashdance.version={version}" in lines, f"the version is {version}")
     jars = settings.parent
     jlayer = [jar.name for jar in jars.glob("jlayer-*.jar")]

@@ -24,3 +24,4 @@ apps/ios/build/
 *.p12
 *.mobileprovision
 .env
+__pycache__/
