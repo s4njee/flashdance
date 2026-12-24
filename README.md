@@ -43,13 +43,15 @@ Not everything in an Anki deck comes along: card layouts, colours and formulas d
 
 These are pictures of the running app, with made-up cards and reviews.
 
-| Decks | Browse |
-|---|---|
-| ![Decks on Linux: 20 cards to study today, a table of decks and a heatmap of reviews](docs/images/linux-decks.png) | ![Browse on Linux: a table of cards beside the card that is chosen](docs/images/linux-browse.png) |
+<p align="center">
+  <img src="docs/images/linux-decks.png" width="49%" alt="Decks on Linux: 20 cards to study today, a table of decks and a heatmap of reviews">
+  <img src="docs/images/linux-browse.png" width="49%" alt="Browse on Linux: a table of cards beside the card that is chosen">
+</p>
 
-| Statistics | On a Mac |
-|---|---|
-| ![Statistics on Linux: reviews due in the next 14 days, cards by state, and the hardest cards](docs/images/linux-statistics.png) | ![Decks in the Mac app](docs/images/mac-decks.png) |
+<p align="center">
+  <img src="docs/images/linux-statistics.png" width="49%" alt="Statistics on Linux: reviews due in the next 14 days, cards by state, and the hardest cards">
+  <img src="docs/images/mac-decks.png" width="49%" alt="Decks in the Mac app">
+</p>
 
 <p align="center">
   <img src="docs/images/android-decks.png" width="30%" alt="Decks on an Android phone">
