@@ -782,7 +782,7 @@ tried on a real phone or on Windows; the Mac is in §4.9.
 | S13.2 Screen readers | Every control has a name and a role, held by `ReachTest`. **Open: a session with TalkBack and with VoiceOver** |
 | S13.3 Keyboard | Every control on the six main views is reached with Tab, held by `ReachTest` |
 | S13.4 Contrast | Every pair of colours is held to 4.5 : 1 by `ContrastTest`. Two did not pass and were changed: `design/README.md`. Faint text on a row under the pointer is at 4.0 to 4.4 and was left |
-| S13.5, S13.6 UI and screenshot tests | Run on the JVM. **Open: UI tests on Android and iOS, and CI** |
+| S13.5, S13.6 UI and screenshot tests | Run on the JVM, and since 2026-12-23 in CI, which passes on Linux, macOS, Windows and an Android 14 emulator. **Open: UI tests on Android and iOS** |
 | S13.7 Fuzz | 1.5 million damaged archives, tables and Anki packages: no crash, no hang, and the collection was as before or took what was whole. `DamageTest` runs a few in every `check`, and on the emulator, where 4,500 more were tried |
 | S13.8 Odd texts | `OddTextsTest`. Arabic and Hebrew were set as if written from the left, and are not any more |
 | S13.9 Device matrix | Emulators of a phone, a tablet and a foldable, folded in the middle of a card. **Open: everything real; an iPad, whose hand test was left out at the owner's wish on 2026-12-23; Windows** |
