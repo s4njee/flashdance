@@ -2,9 +2,8 @@ package dev.flashdance.desktop
 
 import java.awt.GraphicsEnvironment
 import java.awt.Image
+import java.io.File
 import java.io.IOException
-import java.net.InetAddress
-import java.net.UnknownHostException
 import java.util.concurrent.TimeUnit
 import javax.imageio.ImageIO
 
@@ -24,13 +23,22 @@ internal object Desktop {
             "Linux"
         }
 
-    /** What the computer is called, for the person to change. */
-    fun computerName(): String =
-        try {
-            InetAddress.getLocalHost().hostName.substringBefore('.')
-        } catch (_: UnknownHostException) {
-            name
-        }
+    /**
+     * What the computer is called, for the person to change. The system knows it: Java would look it up in the
+     * network too, and where nobody answers there, the window waited half a minute for that.
+     */
+    fun computerName(): String {
+        val called =
+            when {
+                isMac -> ask("hostname")
+                isWindows -> System.getenv("COMPUTERNAME")
+                else -> LINUX_NAME.takeIf { it.canRead() }?.readText()
+            }
+        return called
+            ?.trim()
+            ?.substringBefore('.')
+            ?.ifEmpty { null } ?: name
+    }
 
     /** Not a package someone installed, or one that was asked to offer the debug menu. */
     val isDebug: Boolean =
@@ -76,6 +84,7 @@ internal object Desktop {
     fun icons(): List<Image> =
         ICON_SIZES.mapNotNull { size -> javaClass.getResource("/icon/$size.png")?.let(ImageIO::read) }
 
+    private val LINUX_NAME = File("/proc/sys/kernel/hostname")
     private val ICON_SIZES = listOf(16, 32, 48, 128)
     private val KDE_CONFIG = listOf("kreadconfig6", "kreadconfig5")
     private const val USUAL_DENSITY = 96f

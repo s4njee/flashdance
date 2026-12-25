@@ -846,6 +846,12 @@ Found while doing this, and mended:
 - A name typed in the Mac's dialog without its ending gave a file that nothing opened.
 - The keychain's tool gives back a password with a letter such as ü as a row of digits, and sync would have been
   refused by the server. It is kept in Base64 now.
+- On 2026-12-24 the window took 38 s to come on the same Mac, in another network: at the start Java looked this
+  computer's name up in the network, for sync's form, and waited for an answer. The name now comes from the system alone,
+  on every desktop, and the window is there at once again.
+
+The day's backup is made only once the window has been in front, so `packaging/macos/try.sh` says there is none when it runs
+while the Mac's screen is locked.
 
 The window of the packaged app is there after 1.7 to 2.5 s with 100,000 cards, measured while the Mac was busy. **To be
 measured again on a quiet one.**
