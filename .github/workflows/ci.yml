@@ -85,10 +85,16 @@ jobs:
           ./flashdance-sync plan
           test ! -e /var/lib/flashdance-sync
           sudo ./flashdance-sync install --yes
-          password="$(sudo ./flashdance-sync add tester | sed -n 's/^Password: *//p')"
+          sudo ./flashdance-sync add tester > "$RUNNER_TEMP/login"
+          password="$(sed -n 's/^Password: *//p' "$RUNNER_TEMP/login")"
+          test -n "$password"
           echo "::add-mask::$password"
           echo "WORD=$password" >> "$GITHUB_ENV"
           timeout 60 sh -c 'until sudo ./flashdance-sync status; do sleep 1; done'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -u "tester:$password" -X OPTIONS http://127.0.0.1:8420/)" = 200
+          sudo ./flashdance-sync add another > /dev/null
+          sudo ./flashdance-sync remove another
+          ! sudo grep '^another:' /var/lib/flashdance-sync/logins/passwords
       - name: Only this machine reaches it
         run: |
           address="$(hostname -I | cut -d' ' -f1)"

@@ -215,8 +215,10 @@ Sizes as in `plan.md`: S up to half a day, M one to two days, L three to five.
   while there is room; Apache itself had 9. It never came to the limit. A full folder answers 507 and too large a file
   413, for both of which the app says that there is no room; a wrong password 401. *Found:* the small `alpine` image of
   httpd 2.4.72 crashes when a file is deleted, so the larger one is used.
-  **Open:** the installer on a real Linux. It ran in containers with stand-ins for systemd and Docker; the CI job
-  `sync-server` does it for real, and has not run yet.
+  The first run of the CI job `sync-server`, on a real Linux, set the server up but made no login and hid why:
+  `htpasswd` needs a place for a temporary file. Mended, and what goes wrong there is shown now. All steps of the job
+  then passed in an Ubuntu 24.04 with its own systemd and Docker, in a container on the Mac.
+  **Open:** the same in CI, on a real Linux.
 - **S16.2 The private network** (S). A neutral name for the box, names and https on, Funnel off, access rules,
   connection on demand on the iPhone.
   *Done when* the iPhone opens a test page on the box over `https` without a warning, on Wi-Fi and on mobile data,

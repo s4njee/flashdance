@@ -166,11 +166,14 @@ named() {
     esac
 }
 
-# With the image's own program, so that nothing else has to be installed. The word comes from its input.
+# With the image's own program, so that nothing else has to be installed. The word comes from its input. It writes
+# to a temporary file first. What it says is only of interest when it fails.
 htpasswd() {
-    "$(runner)" run --rm -i --network none --user "$OWNER" --cap-drop ALL --read-only \
-        --security-opt label=disable \
-        --mount "type=bind,src=$LOGINS,dst=/logins" "$IMAGE" htpasswd "$@"
+    if ! told=$("$(runner)" run --rm -i --network none --user "$OWNER" --cap-drop ALL --read-only \
+        --tmpfs /tmp:size=1m,mode=1777 --security-opt label=disable \
+        --mount "type=bind,src=$LOGINS,dst=/logins" "$IMAGE" htpasswd "$@" 2>&1); then
+        fail "The logins could not be changed: $told"
+    fi
 }
 
 # Twenty signs from 32 that are not mistaken for each other: 100 bits.
@@ -184,7 +187,8 @@ add() {
     ! grep -q "^$1:" "$LOGINS/passwords" || fail "There is a login for $1 already. Remove it first."
     password=$(word)
     # A light bcrypt: the server checks it at every request, and what is random and this long is not guessed.
-    printf '%s\n' "$password" | htpasswd -i -B -C 5 /logins/passwords "$1" 2>/dev/null
+    printf '%s\n' "$password" | htpasswd -i -B -C 5 /logins/passwords "$1"
+    grep -q "^$1:" "$LOGINS/passwords" || fail "The login for $1 was not made."
     say "User name:  $1"
     say "Password:   $password"
     say 'It is shown only now. Enter both in Flashdance: Settings, Set up sync.'
@@ -194,7 +198,7 @@ remove() {
     named "${1:-}"
     root remove "$1"
     grep -q "^$1:" "$LOGINS/passwords" || fail "There is no login for $1."
-    htpasswd -D /logins/passwords "$1" 2>/dev/null
+    htpasswd -D /logins/passwords "$1" </dev/null
     say "$1 can't sync any more. Its cards stay on it. Remove it from the devices in Flashdance's settings too."
 }
 
