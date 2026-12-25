@@ -5,8 +5,8 @@ pkgver=0.1.0
 pkgrel=1
 pkgdesc='Study flashcards with spaced repetition'
 arch=('x86_64')
-# Until the owner has chosen one.
-license=('LicenseRef-proprietary')
+# Flashdance's own. Java, JLayer and the others inside keep theirs: see Licences in the app.
+license=('MIT')
 depends=('alsa-lib' 'fontconfig' 'freetype2' 'hicolor-icon-theme' 'libglvnd' 'libx11' 'libxext' 'libxi'
     'libxrender' 'libxtst')
 optdepends=('org.freedesktop.secrets: keeps the password for syncing in the keyring')
@@ -18,4 +18,5 @@ sha256sums=('SKIP')
 
 package() {
     DESTDIR="$pkgdir" "flashdance-$pkgver-linux-x64/install.sh" /usr
+    install -Dm644 "flashdance-$pkgver-linux-x64/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

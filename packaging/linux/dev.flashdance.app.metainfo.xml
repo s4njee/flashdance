@@ -2,8 +2,7 @@
 <component type="desktop-application">
   <id>dev.flashdance.app</id>
   <metadata_license>FSFAP</metadata_license>
-  <!-- Until the owner has chosen one. -->
-  <project_license>LicenseRef-proprietary</project_license>
+  <project_license>MIT</project_license>
   <name>Flashdance</name>
   <summary>Study flashcards with spaced repetition</summary>
   <developer id="dev.flashdance">

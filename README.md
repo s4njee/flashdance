@@ -14,6 +14,7 @@
   <img src="https://img.shields.io/badge/Compose_Multiplatform-1.13.0-4285F4?logo=jetpackcompose&logoColor=white" alt="Compose Multiplatform 1.13.0">
   <img src="https://img.shields.io/badge/platforms-Android_%7C_iOS_%7C_Linux_%7C_macOS_%7C_Windows-555555" alt="Platforms: Android, iOS, Linux, macOS, Windows">
   <a href="https://github.com/s4njee/flashdance/releases/latest"><img src="https://img.shields.io/github/v/release/s4njee/flashdance?label=release&color=C93C42" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-555555" alt="Licence: MIT"></a>
   <img src="https://img.shields.io/badge/status-early_development-C93C42" alt="Status: early development">
 </p>
 
@@ -156,12 +157,12 @@ a draft.
 
 ## Licence
 
-No licence has been chosen for Flashdance's code yet. Until then all rights are reserved.
+Flashdance is under the [MIT License](LICENSE), © 2026 Sanjee Yogeswaran.
 
 Work by others keeps its own licence. The interface font is Xcalibur Inter, made from
 [Inter](https://github.com/rsms/inter), under the [SIL Open Font License](design/licences/Inter-LICENSE.txt). On the
-desktop, JLayer (LGPL 2.1) plays MP3 files. The full list, with
-the texts, is in the app under Settings, Licences, and in
+desktop, JLayer (LGPL 2.1) plays MP3 files, and the packages bring their own Java (GPL 2 with the Classpath Exception).
+The full list, with the texts, is in the app under Settings, Licences, and in
 [`notices`](shared/ui/src/commonMain/composeResources/files/notices).
 
 Anki is a separate project. Flashdance is not connected with it.

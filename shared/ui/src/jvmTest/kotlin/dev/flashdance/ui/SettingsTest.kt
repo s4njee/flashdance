@@ -2,8 +2,10 @@ package dev.flashdance.ui
 
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import dev.flashdance.core.Reminder
@@ -11,7 +13,10 @@ import dev.flashdance.core.StudyScope
 import dev.flashdance.core.StudySettings
 import dev.flashdance.data.AccentChoice
 import dev.flashdance.ui.settings.paragraphs
+import dev.flashdance.ui.settings.readNotices
+import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.LocalTime
+import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -169,11 +174,22 @@ class SettingsTest {
         appTest(Device.PHONE) {
             press("Settings")
             press("Licences")
-            see("Apache License 2.0")
-            see("Okio")
+            see("MIT License")
+            see("Flashdance")
+            val list = ui.onNode(hasScrollToNodeAction())
+            list.performScrollToNode(hasText("Apache License 2.0"))
+            list.performScrollToNode(hasText("Okio"))
             repeat(2) { ui.onAllNodes(isRoot())[0].performTouchInput { swipeUp() } }
             press("Back")
             see("Version")
+        }
+
+    @Test
+    fun itsOwnLicenceIsThatOfTheSource() =
+        runBlocking {
+            val own = readNotices().first()
+            assertEquals("MIT License", own.licence)
+            assertEquals(paragraphs(File("../../LICENSE").readText()), own.paragraphs)
         }
 
     @Test

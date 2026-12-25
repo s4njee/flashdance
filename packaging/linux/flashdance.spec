@@ -8,8 +8,8 @@ Name: flashdance
 Version: %{flashdance_version}
 Release: 1
 Summary: Study flashcards with spaced repetition
-# Until the owner has chosen one.
-License: LicenseRef-proprietary
+# Flashdance's own. Java, JLayer and the others inside keep theirs: see the copyright file.
+License: MIT
 URL: https://github.com/s4njee/flashdance
 # It brings its own Java, whose libraries are nobody else's business. By file name, as distributions name packages differently.
 AutoReqProv: no

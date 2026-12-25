@@ -4,6 +4,10 @@ What people who use Flashdance notice. Versions follow [Semantic Versioning](htt
 format and the format of synced files have version numbers of their own: an older Flashdance says so when it meets a newer
 one.
 
+## Not released yet
+
+- Flashdance is under the MIT License, 0.1.0 too, whose files were made before that was chosen and still say otherwise.
+
 ## 0.1.0, 2026-12-25
 
 The first version, [released for desktops](https://github.com/s4njee/flashdance/releases/tag/v0.1.0).

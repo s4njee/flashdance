@@ -49,6 +49,7 @@ compose.desktop {
             targetFormats(TargetFormat.Msi)
             packageName = "Flashdance"
             vendor = "Flashdance"
+            copyright = "Copyright 2026 Sanjee Yogeswaran, MIT License"
             packageVersion = "1.0.0"
             linux {
                 iconFile = file("icons/flashdance.png")
@@ -188,6 +189,7 @@ tasks.register<Tar>("linuxTarball") {
     from(layout.buildDirectory.dir("compose/binaries/main/app"))
     val packaging = rootProject.layout.projectDirectory.dir("packaging/linux")
     from(packaging) { include("install.sh") }
+    from(rootProject.layout.projectDirectory.file("LICENSE"))
     into("share") {
         from(packaging) {
             include("dev.flashdance.app.*", "icons/*")

@@ -70,6 +70,7 @@ emulator or device:
 - Fix formatting with `./gradlew ktlintFormat`.
 - A new library must be named in `shared/ui/src/commonMain/composeResources/files/notices/index.txt`, with its
   licence's official text; `checkNotices` fails until it is.
+- Flashdance is under the MIT License. Take no code from a project whose licence asks for more, such as Anki's AGPL.
 - Screenshots are stored in `shared/ui/src/jvmTest/screenshots`. When a change to them is meant, run
   `FLASHDANCE_UPDATE_SCREENSHOTS=1 ./gradlew :shared:ui:jvmTest`, look at every changed image, and commit
   them with the change. They need Noto Sans CJK installed.

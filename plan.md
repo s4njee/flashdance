@@ -42,7 +42,8 @@ stays open. M6 (import, export, backups) is written but for beta builds; that iP
 out is a default the owner may still change (§4.7). Every view of the design works on the Linux desktop and an
 Android emulator. On iOS the app first ran on 2026-12-22, in a simulator (iOS 27.2) on the owner's Mac, and on
 no real device. §4.1 to §4.7 list what is open. The repository has been public at
-<https://github.com/s4njee/flashdance> since 2026-12-23, without a licence so far.
+<https://github.com/s4njee/flashdance> since 2026-12-23, and under the MIT License since
+2026-12-25, as the owner chose.
 
 ---
 
@@ -634,7 +635,8 @@ Decided while building:
 - A card that reaches the leech limit is marked in Browse beside its lapses.
 - The list of licences is written by hand, with the official texts, in
   `composeResources/files/notices`. `checkNotices`, a part of `check`, fails when a library that ships is
-  not in it. Skia's own parts and OpenJDK are not libraries of the build and are not checked.
+  not in it. Skia's own parts and OpenJDK are not libraries of the build and are not checked. Flashdance's own licence
+  comes first there since 2026-12-25; a test holds it to `LICENSE`.
 
 ### 4.6 Where M5 stands
 
@@ -790,7 +792,7 @@ tried on a real phone or on Windows; the Mac is in §4.9.
 | S14.1 Icon | Done: `design/icon/make.py` draws every size from the wordmark. **Open: store art** |
 | S14.2 Android release | Shrinking works: 10 MB instead of 23. The shrunk build imported the real deck and showed and played it; sync was not tried in it. **Open: signing, the bundle, the listing** |
 | S14.3 iOS release | The privacy manifest is there. **Open: all else** |
-| S14.4 Linux packages | A tarball with an installer, .deb, .rpm and an Arch package, all with the same files. CI installs, starts and removes each in a fresh Debian, Ubuntu, Fedora and Arch (§4.11). **Open: a project licence and a homepage for the metadata** |
+| S14.4 Linux packages | A tarball with an installer, .deb, .rpm and an Arch package, all with the same files. CI installs, starts and removes each in a fresh Debian, Ubuntu, Fedora and Arch (§4.11). **Open: a homepage for the metadata** |
 | S14.5 Other desktops | An unsigned Mac app and disk image, `./gradlew :apps:desktop:macImage` (§4.9). The same for Intel chips, and an installer and a zip for Windows, made and tried in CI (§4.11). **Open: a certificate, notarisation, and a person who uses it on Windows and on an Intel Mac** |
 | S14.6 Pipeline | CI makes all desktop packages on every push to `main`, with checksums (§4.11). 0.1.0 was released by hand on 2026-12-25. **Open: a release made from a tag by CI, signing, phones, stores** |
 | S14.7 Guide and privacy | `docs/user-guide.md`, and `docs/privacy.md` as a draft. **Open: a contact address, a page, pictures** |
@@ -919,7 +921,8 @@ Debian, Ubuntu, Fedora and Arch, where only the package says what it needs. Nobo
 Looked at before: nothing private is in the packages; the .rpm has the .deb's files; JLayer is as its makers published it,
 and the notes say where its source and Java's are. Adoptium had taken its API offline on 2026-12-24 over "a security incident",
 and has said no more. So Java was made again from its release files of November: every class and native file in the
-packages is the same but for labels and signatures. To release the next one: a new version in
+packages is the same but for labels and signatures. The files of 0.1.0 were made
+before the owner chose the MIT License, and still say that none was chosen. To release the next one: a new version in
 `gradle/libs.versions.toml`, a green run, its files with their checksums on a tag at that run's commit.
 
 ## 5. Epics and stories

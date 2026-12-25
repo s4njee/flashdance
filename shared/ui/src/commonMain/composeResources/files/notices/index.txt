@@ -1,5 +1,7 @@
-# What Flashdance is made with. `./gradlew checkNotices` fails when a library in the build is not listed here.
+# Flashdance's own licence, and what it is made with. `./gradlew checkNotices` fails when a library in the build is not listed here.
 # file | licence; under it: name | what else to say | the libraries it stands for, by the start of their names
+flashdance | MIT License
+  Flashdance | © 2026 Sanjee Yogeswaran. What follows was made by others and keeps its own licence
 apache | Apache License 2.0
   Kotlin | © JetBrains s.r.o. and Kotlin contributors | org.jetbrains.kotlin: org.jetbrains.kotlinx: org.jetbrains:annotations
   Android Jetpack | © The Android Open Source Project | androidx.
