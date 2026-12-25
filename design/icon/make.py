@@ -5,9 +5,8 @@
 
 Needs Pillow and NumPy. What it writes is checked in, so a build needs neither.
 
-The picture shows a rounded tile on a dark ground. Linux, Windows and macOS get the tile, cut out. iOS and Android cut
-out a shape of their own, so they get the cards on the tile's colours without its rim: else there would be a tile in a
-tile.
+The picture shows a rounded tile on white. Linux, Windows and macOS get the tile, cut out. iOS and Android cut out a
+shape of their own, so they get the cards on the tile's blue, which goes on into the corners.
 """
 
 import base64
@@ -29,50 +28,57 @@ TILE = 820
 FLAT = 440
 BEND = 2.3
 # The cards reach this far from the middle.
-CARDS = 725
-# The card in front, and the lines on it that are still seen when the icon is small.
-FRONT = [(385, 704), (1557, 540), (1666, 1348), (494, 1511)]
-LINES = [((401, 829), (1573, 664)), ((431, 1064), (1605, 899)), ((462, 1298), (1636, 1133))]
+CARDS = 779
+# The card in front, how round its corners are, and the lines on it that are still seen when it is small.
+FRONT = [(347, 787), (1559, 515), (1729, 1275), (518, 1548)]
+ROUND = 48
+LINES = [((376, 913), (1587, 642)), ((424, 1128), (1636, 858)), ((472, 1342), (1682, 1072))]
 
 LANCZOS = Image.Resampling.LANCZOS
 
 
-def tile_mask(half: float) -> Image.Image:
-    """The tile's shape, white on black, `half` as wide to each side of the middle."""
+def nearness(half: float) -> np.ndarray:
+    """How near each place is to the rim of a tile `half` as wide to each side of the middle: 1 on it, 0 well inside."""
     away = np.abs(np.arange(SIDE) - MIDDLE) * TILE / half
-    bent = np.maximum(away - FLAT, 0) / (TILE - FLAT)
-    line = bent**BEND
-    inside = 1 - (line[:, None] + line[None, :]) ** (1 / BEND)
+    line = (np.maximum(away - FLAT, 0) / (TILE - FLAT)) ** BEND
+    return (line[:, None] + line[None, :]) ** (1 / BEND)
+
+
+def tile_mask(half: float) -> Image.Image:
+    """The shape of such a tile, white on black."""
+    inside = 1 - nearness(half)
     return Image.fromarray((np.clip(inside * (TILE - FLAT) * half / TILE + 0.5, 0, 1) * 255).astype(np.uint8))
 
 
 def cards_mask() -> Image.Image:
-    """The stack of cards: what is bright within the rim, with the writing on it."""
-    bright = SOURCE.convert("L").point(lambda value: 255 if value > 118 else 0)
-    bright = ImageChops.multiply(bright, tile_mask(760).point(lambda value: 255 if value == 255 else 0))
+    """The cards: all that is not blue within the tile, with the writing on it."""
+    red, _, blue = SOURCE.split()
+    share = np.asarray(red, dtype=float) / np.maximum(np.asarray(blue, dtype=float), 1)
+    other = Image.fromarray(np.where(share > 0.55, 255, 0).astype(np.uint8))
+    other = ImageChops.multiply(other, tile_mask(TILE - 30).point(lambda value: 255 if value == 255 else 0))
     # A median takes specks away. What the ground cannot reach is writing, and belongs to the cards.
-    ground = bright.filter(ImageFilter.MedianFilter(5))
+    ground = other.filter(ImageFilter.MedianFilter(5))
     ImageDraw.floodfill(ground, (0, 0), 128)
     cards = ground.point(lambda value: 0 if value == 128 else 255)
     # A little smaller, so that no blue from the ground is left at the edges.
-    return cards.filter(ImageFilter.MinFilter(5))
+    return cards.filter(ImageFilter.MinFilter(3))
 
 
 def ground(side: int, cards: Image.Image) -> Image.Image:
-    """The tile's blue without cards, shadows and rim, `side` of the picture's pixels wide.
+    """The tile's blue without cards and shadows, `side` of the picture's pixels wide.
 
     A smooth surface is laid through what is seen of it, and goes on where the picture has something else.
     """
     step = 8
     near = cards.resize((SIDE // step, SIDE // step)).filter(ImageFilter.MaxFilter(25))
-    seen = np.asarray(tile_mask(740).resize(near.size)) == 255
+    seen = np.asarray(tile_mask(TILE - 16).resize(near.size)) == 255
     seen &= np.asarray(near) == 0
     small = np.asarray(SOURCE.resize(near.size, Image.Resampling.BOX), dtype=float)
 
     def terms(x: np.ndarray, y: np.ndarray) -> np.ndarray:
-        # Even from left to right, and level far from the middle.
+        # Level far from the middle.
         x, y = np.tanh(x), np.tanh(y)
-        return np.stack([np.ones_like(x), y, x * x, y * y, y * x * x, y**3], axis=-1)
+        return np.stack([np.ones_like(x), x, y, x * x, x * y, y * y], axis=-1)
 
     at = (np.arange(SIDE // step) * step + step / 2 - MIDDLE) / TILE
     x, y = np.meshgrid(at, at)
@@ -109,9 +115,9 @@ cards = cards_mask()
 # iOS rounds the corners itself, and wants no transparency.
 wide = 2 * TILE
 square = ground(wide, cards).resize((wide, wide), Image.Resampling.BICUBIC)
-inner = tile_mask(735).filter(ImageFilter.GaussianBlur(16))
-# The blur may not reach a card.
-square.paste(middle(SOURCE, wide), mask=middle(ImageChops.lighter(inner, cards), wide))
+# The picture turns into the surface slowly, so that the tile's corners are not seen.
+inner = Image.fromarray((np.clip((0.95 - nearness(TILE)) / 0.2, 0, 1) * 255).astype(np.uint8))
+square.paste(middle(SOURCE, wide), mask=middle(inner, wide))
 ios = square.resize((1024, 1024), LANCZOS)
 write("apps/ios/Flashdance/Assets.xcassets/AppIcon.appiconset/icon.png", data(ios))
 
@@ -127,13 +133,14 @@ back = ground(side, cards)
 # Android's themed icons have one colour, so the cards are told apart by gaps.
 first = Image.new("L", (SIDE, SIDE))
 ImageDraw.Draw(first).polygon(FRONT, fill=255)
-first = ImageChops.multiply(first, cards)
+# A blur cut at its half rounds the corners.
+first = first.filter(ImageFilter.GaussianBlur(ROUND / 2)).point(lambda value: 255 if value > 127 else 0)
+wider = first.filter(ImageFilter.GaussianBlur(16)).point(lambda value: 255 if value > 8 else 0)
 gap = Image.new("L", (SIDE, SIDE))
 pen = ImageDraw.Draw(gap)
-pen.line([*FRONT, FRONT[0], FRONT[1]], fill=255, width=44, joint="curve")
 for line in LINES:
-    pen.line(line, fill=255, width=34)
-behind = ImageChops.subtract(ImageChops.subtract(cards, first), gap).point(lambda value: value * 6 // 10)
+    pen.line(line, fill=255, width=30)
+behind = ImageChops.subtract(cards, wider).point(lambda value: value * 6 // 10)
 shape = ImageChops.lighter(behind, ImageChops.subtract(first, gap))
 themed = Image.new("RGBA", (SIDE, SIDE), (255, 255, 255, 0))
 themed.putalpha(shape)

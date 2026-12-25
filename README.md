@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="packaging/linux/icons/256.png" width="128" height="128" alt="Flashdance's icon: a stack of lined index cards on dark blue, the one in front saying 2×4">
+  <img src="packaging/linux/icons/256.png" width="128" height="128" alt="Flashdance's icon: a stack of index cards in white, yellow, pink and green on blue">
 </p>
 
 <h1 align="center">Flashdance</h1>

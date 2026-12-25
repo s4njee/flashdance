@@ -6,7 +6,7 @@ one.
 
 ## Not released yet
 
-- A new icon: a stack of index cards on dark blue.
+- A new icon: a stack of coloured index cards on blue.
 - Flashdance is under the MIT License, 0.1.0 too, whose files were made before that was chosen and still say otherwise.
 
 ## 0.1.0, 2026-12-25
