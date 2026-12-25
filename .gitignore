@@ -23,5 +23,6 @@ apps/ios/build/
 *.keystore
 *.p12
 *.mobileprovision
+apps/ios/Local.xcconfig
 .env
 __pycache__/

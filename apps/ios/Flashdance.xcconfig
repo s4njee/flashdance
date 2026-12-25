@@ -1,0 +1,6 @@
+// Who signs the app, and under which id. What only holds for one Mac goes into Local.xcconfig beside this file, which
+// git ignores: PRODUCT_BUNDLE_IDENTIFIER, DEVELOPMENT_TEAM, and JAVA_HOME where the Mac has no Java of its own.
+PRODUCT_BUNDLE_IDENTIFIER = dev.flashdance.app
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

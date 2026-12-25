@@ -121,6 +121,9 @@ cd flashdance
 | Android, on a connected device | `./gradlew :apps:android:installDebug` | Flashdance on the device |
 | iOS, on a Mac with Xcode | open `apps/ios/Flashdance.xcodeproj` and run it | Flashdance in the simulator |
 
+On your own iPhone it needs your Apple team and an id nobody else uses. Put both into `apps/ios/Local.xcconfig`, which
+git ignores: see `apps/ios/Flashdance.xcconfig`.
+
 The Mac app isn't signed with an Apple certificate. [What that means for opening it](packaging/macos/README.md).
 
 Lint and tests run with `./gradlew check`. [`AGENTS.md`](AGENTS.md) has the rest: tests on a device, screenshots,

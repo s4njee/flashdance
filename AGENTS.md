@@ -94,7 +94,7 @@ Android needs its SDK: `sdk.dir=…` in `local.properties`, or `ANDROID_HOME`.
 | Windows installer and zip (on Windows) | `./gradlew :apps:desktop:windowsInstaller :apps:desktop:windowsZip`, into `apps/desktop/build/windows` |
 | Try a finished package | `packaging/linux/try.sh` in a container, `packaging/macos/try.sh`, `packaging/windows/try.ps1`; all run `packaging/check.py`, and CI runs them |
 | Android | `./gradlew :apps:android:installDebug`, then open Flashdance |
-| iOS (on a Mac) | open `apps/ios/Flashdance.xcodeproj` and run; Xcode builds the Kotlin framework itself |
+| iOS (on a Mac) | open `apps/ios/Flashdance.xcodeproj` and run; Xcode builds the Kotlin framework itself. A real iPhone needs a team and an id of one's own, in `apps/ios/Local.xcconfig`, never in git |
 | A sample collection | `./gradlew :shared:data:runJvm --args="$PWD/sample/flashdance.db"`, or add `--cards 100000` |
 
 Debug menu: Ctrl+Shift+D on the desktop; on touch, a long press on the headline of Decks or on the

@@ -34,6 +34,7 @@
 		5EC700000000000000000002 = {
 			isa = PBXGroup;
 			children = (
+				5EC700000000000000000012,
 				5EC700000000000000000004,
 				5EC700000000000000000003,
 			);
@@ -60,6 +61,12 @@
 				5EC700000000000000000011,
 			);
 			path = Flashdance;
+			sourceTree = "<group>";
+		};
+		5EC700000000000000000012 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Flashdance.xcconfig;
 			sourceTree = "<group>";
 		};
 		5EC700000000000000000005 = {
@@ -177,38 +184,36 @@
 		};
 		5EC70000000000000000000F = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5EC700000000000000000012;
 			name = Debug;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				FRAMEWORK_SEARCH_PATHS = "$(inherited) \"$(SRCROOT)/../../shared/ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)\"";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Flashdance/Info.plist;
 				MARKETING_VERSION = 0.1.0;
 				OTHER_LDFLAGS = "$(inherited) -framework FlashdanceUi -lsqlite3";
-				PRODUCT_BUNDLE_IDENTIFIER = dev.flashdance.app;
 				PRODUCT_NAME = Flashdance;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 		};
 		5EC700000000000000000010 = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5EC700000000000000000012;
 			name = Release;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				FRAMEWORK_SEARCH_PATHS = "$(inherited) \"$(SRCROOT)/../../shared/ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)\"";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Flashdance/Info.plist;
 				MARKETING_VERSION = 0.1.0;
 				OTHER_LDFLAGS = "$(inherited) -framework FlashdanceUi -lsqlite3";
-				PRODUCT_BUNDLE_IDENTIFIER = dev.flashdance.app;
 				PRODUCT_NAME = Flashdance;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
