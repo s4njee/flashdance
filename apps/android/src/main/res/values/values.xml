@@ -3,7 +3,6 @@
     <string name="app_name">Flashdance</string>
     <string name="reminder_channel">Daily reminder</string>
     <color name="canvas">#040303</color>
-    <color name="icon">#0c0909</color>
     <style name="Theme.Flashdance" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/canvas</item>
     </style>

@@ -795,7 +795,7 @@ tried on a real phone or on Windows; the Mac is in §4.9.
 | S13.8 Odd texts | `OddTextsTest`. Arabic and Hebrew were set as if written from the left, and are not any more |
 | S13.9 Device matrix | Emulators of a phone, a tablet and a foldable, folded in the middle of a card. **Open: everything real; an iPad, whose hand test was left out at the owner's wish on 2026-12-23; Windows** |
 | S13.10 Dogfood log | **Not begun: the owner's** |
-| S14.1 Icon | Done: `design/icon/make.py` draws every size from the wordmark. **Open: store art** |
+| S14.1 Icon | Done: `design/icon/make.py` makes every size from the owner's picture, `design/icon/icon.jpeg`, since 2026-12-25; before, from the wordmark. **Open: store art; the icon on a real phone** |
 | S14.2 Android release | Shrinking works: 10 MB instead of 23. The shrunk build imported the real deck and showed and played it; sync was not tried in it. **Open: signing, the bundle, the listing** |
 | S14.3 iOS release | The privacy manifest is there. **Open: all else** |
 | S14.4 Linux packages | A tarball with an installer, .deb, .rpm and an Arch package, all with the same files. CI installs, starts and removes each in a fresh Debian, Ubuntu, Fedora and Arch (§4.11). **Open: a homepage for the metadata** |
@@ -1338,7 +1338,7 @@ it is built before S11.13's soak and E13, so that neither has to be done twice. 
 
 ### E14 — Release (M8)
 
-- **S14.1 Icons and store art** (M). The app icon from the wordmark's stacked cards in every
+- **S14.1 Icons and store art** (M). The app icon from `design/icon/icon.jpeg`, a stack of index cards, in every
   size and format each platform needs; store screenshots generated from the screenshot tests.
 - **S14.2 Android release** (M). Signing, shrinking, an app bundle; the Play listing, data-safety
   form, content rating and target-API requirements; the closed test, then production.

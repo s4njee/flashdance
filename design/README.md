@@ -100,8 +100,9 @@ are meant:
 - Colours that were too close to read are changed, so that text has a contrast of 4.5 : 1 (S13.4): buttons in the
   green accent are darker, and on the chosen row of Browse's table and of the sidebar the faint text is the muted one.
 - Text runs in the direction of its own script, so Arabic and Hebrew start on the right.
-- The app icon has no artboard: the wordmark's two cards in white on the canvas's near-black
-  (`design/icon/make.py`).
+- The app icon has no artboard. It is the owner's picture of a stack of index cards, `design/icon/icon.jpeg`, chosen on
+  2026-12-25; `design/icon/make.py` makes every size from it. Desktops show its rounded tile. iOS and Android cut out a
+  shape of their own, so there the cards lie on the tile's blue without its rim. The wordmark in the app stays as designed.
 
 `DesignSizesTest` holds every view at three sizes that no artboard has: a small phone, a large phone and an
 Android tablet.

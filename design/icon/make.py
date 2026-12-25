@@ -1,134 +1,186 @@
 #!/usr/bin/env python3
-"""Draws the app's icon for every platform from the wordmark's two cards.
+"""Makes the app's icon for every platform from one picture, `icon.jpeg`.
 
     python3 design/icon/make.py
 
-Needs rsvg-convert and ImageMagick. What it writes is checked in, so a build needs neither.
+Needs Pillow and NumPy. What it writes is checked in, so a build needs neither.
+
+The picture shows a rounded tile on a dark ground. Linux, Windows and macOS get the tile, cut out. iOS and Android cut
+out a shape of their own, so they get the cards on the tile's colours without its rim: else there would be a tile in a
+tile.
 """
 
-import re
+import base64
+import io
 import struct
-import subprocess
-import tempfile
 from pathlib import Path
 
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
 ROOT = Path(__file__).resolve().parents[2]
-MARK = ROOT / "shared/ui/src/commonMain/composeResources/drawable/icon_wordmark.xml"
-CANVAS = "#0c0909"
-EDGE = "#383636"
-WHITE = "#fafafa"
-# The mark stands in a square of 24, and fills 18 of it.
-GRID = 24
-FILLS = 18
+SOURCE = Image.open(Path(__file__).with_name("icon.jpeg")).convert("RGB")
+SIDE = 2048
+assert SOURCE.size == (SIDE, SIDE)
+MIDDLE = (SIDE - 1) / 2
 
-paths = re.findall(r'pathData="([^"]+)"', MARK.read_text())
-assert len(paths) == 2
+# Measured in the picture: half the tile's width, and how its corners bend.
+TILE = 820
+FLAT = 440
+BEND = 2.3
+# The cards reach this far from the middle.
+CARDS = 725
+# The card in front, and the lines on it that are still seen when the icon is small.
+FRONT = [(385, 704), (1557, 540), (1666, 1348), (494, 1511)]
+LINES = [((401, 829), (1573, 664)), ((431, 1064), (1605, 899)), ((462, 1298), (1636, 1133))]
 
-
-def mark(size: float, share: float) -> str:
-    """The cards in the middle of a square, as wide as `share` of it."""
-    scale = size * share / FILLS
-    at = size / 2 - GRID / 2 * scale
-    lines = "".join(f'<path d="{path}"/>' for path in paths)
-    return (
-        f'<g transform="translate({at:.3f} {at:.3f}) scale({scale:.4f})" fill="none" stroke="{WHITE}" '
-        f'stroke-width="2" stroke-linejoin="round">{lines}</g>'
-    )
+LANCZOS = Image.Resampling.LANCZOS
 
 
-def svg(size: int, plate: str, share: float) -> str:
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">'
-        f"{plate}{mark(size, share)}</svg>\n"
-    )
+def tile_mask(half: float) -> Image.Image:
+    """The tile's shape, white on black, `half` as wide to each side of the middle."""
+    away = np.abs(np.arange(SIDE) - MIDDLE) * TILE / half
+    bent = np.maximum(away - FLAT, 0) / (TILE - FLAT)
+    line = bent**BEND
+    inside = 1 - (line[:, None] + line[None, :]) ** (1 / BEND)
+    return Image.fromarray((np.clip(inside * (TILE - FLAT) * half / TILE + 0.5, 0, 1) * 255).astype(np.uint8))
 
 
-def rounded(size: int, margin: int, radius: int) -> str:
-    side = size - 2 * margin - 2
-    return (
-        f'<rect x="{margin + 1}" y="{margin + 1}" width="{side}" height="{side}" rx="{radius}" '
-        f'fill="{CANVAS}" stroke="{EDGE}" stroke-width="2"/>'
-    )
+def cards_mask() -> Image.Image:
+    """The stack of cards: what is bright within the rim, with the writing on it."""
+    bright = SOURCE.convert("L").point(lambda value: 255 if value > 118 else 0)
+    bright = ImageChops.multiply(bright, tile_mask(760).point(lambda value: 255 if value == 255 else 0))
+    # A median takes specks away. What the ground cannot reach is writing, and belongs to the cards.
+    ground = bright.filter(ImageFilter.MedianFilter(5))
+    ImageDraw.floodfill(ground, (0, 0), 128)
+    cards = ground.point(lambda value: 0 if value == 128 else 255)
+    # A little smaller, so that no blue from the ground is left at the edges.
+    return cards.filter(ImageFilter.MinFilter(5))
 
 
-def png(source: str, size: int, to: Path) -> bytes:
-    to.parent.mkdir(parents=True, exist_ok=True)
-    run = ["rsvg-convert", "-w", str(size), "-h", str(size), "-o", str(to)]
-    subprocess.run(run, input=source.encode(), check=True)
-    return to.read_bytes()
+def ground(side: int, cards: Image.Image) -> Image.Image:
+    """The tile's blue without cards, shadows and rim, `side` of the picture's pixels wide.
 
+    A smooth surface is laid through what is seen of it, and goes on where the picture has something else.
+    """
+    step = 8
+    near = cards.resize((SIDE // step, SIDE // step)).filter(ImageFilter.MaxFilter(25))
+    seen = np.asarray(tile_mask(740).resize(near.size)) == 255
+    seen &= np.asarray(near) == 0
+    small = np.asarray(SOURCE.resize(near.size, Image.Resampling.BOX), dtype=float)
+
+    def terms(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        # Even from left to right, and level far from the middle.
+        x, y = np.tanh(x), np.tanh(y)
+        return np.stack([np.ones_like(x), y, x * x, y * y, y * x * x, y**3], axis=-1)
+
+    at = (np.arange(SIDE // step) * step + step / 2 - MIDDLE) / TILE
+    x, y = np.meshgrid(at, at)
+    weights = np.linalg.lstsq(terms(x[seen], y[seen]), small[seen], rcond=None)[0]
+    size = 512
+    at = ((np.arange(size) + 0.5) / size - 0.5) * side / TILE
+    x, y = np.meshgrid(at, at)
+    surface = terms(x, y) @ weights
+    # Noise of less than a step of colour hides the steps.
+    surface += np.random.default_rng(1).uniform(-0.5, 0.5, surface.shape)
+    return Image.fromarray(np.clip(np.rint(surface), 0, 255).astype(np.uint8))
+
+
+def middle(picture: Image.Image, side: int) -> Image.Image:
+    """The middle of a picture, or more than all of it with nothing around."""
+    start = (SIDE - side) // 2
+    return picture.crop((start, start, start + side, start + side))
+
+
+def data(picture: Image.Image, kind: str = "PNG", **options) -> bytes:
+    to = io.BytesIO()
+    picture.save(to, kind, **options)
+    return to.getvalue()
+
+
+def write(to: str, what: bytes) -> None:
+    path = ROOT / to
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(what)
+
+
+cards = cards_mask()
 
 # iOS rounds the corners itself, and wants no transparency.
-square = svg(1024, f'<rect width="1024" height="1024" fill="{CANVAS}"/>', 0.54)
-ios = ROOT / "apps/ios/Flashdance/Assets.xcassets/AppIcon.appiconset/icon.png"
-png(square, 1024, ios)
-subprocess.run(["magick", ios, "-alpha", "off", "-strip", f"PNG24:{ios}"], check=True)
+wide = 2 * TILE
+square = ground(wide, cards).resize((wide, wide), Image.Resampling.BICUBIC)
+inner = tile_mask(735).filter(ImageFilter.GaussianBlur(16))
+# The blur may not reach a card.
+square.paste(middle(SOURCE, wide), mask=middle(ImageChops.lighter(inner, cards), wide))
+ios = square.resize((1024, 1024), LANCZOS)
+write("apps/ios/Flashdance/Assets.xcassets/AppIcon.appiconset/icon.png", data(ios))
 
-# Android cuts out its own shape, and lets only the middle of the picture through for certain.
-size, share = 108, 0.36
-scale = size * share / FILLS
-at = size / 2 - GRID / 2 * scale
-lines = "".join(
-    f"""
-        <path
-            android:pathData="{path}"
-            android:strokeColor="{WHITE}"
-            android:strokeWidth="2"
-            android:strokeLineJoin="round" />"""
-    for path in paths
-)
-res = ROOT / "apps/android/src/main/res"
-(res / "drawable/ic_launcher_foreground.xml").write_text(
-    f"""<?xml version="1.0" encoding="utf-8"?>
-<!-- Made by design/icon/make.py. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="{size}dp"
-    android:height="{size}dp"
-    android:viewportWidth="{size}"
-    android:viewportHeight="{size}">
-    <group
-        android:scaleX="{scale:.4f}"
-        android:scaleY="{scale:.4f}"
-        android:translateX="{at:.3f}"
-        android:translateY="{at:.3f}">{lines}
-    </group>
-</vector>
-"""
-)
-(res / "mipmap-anydpi").mkdir(exist_ok=True)
-(res / "mipmap-anydpi/ic_launcher.xml").write_text(
-    """<?xml version="1.0" encoding="utf-8"?>
-<!-- Made by design/icon/make.py. -->
-<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/icon" />
-    <foreground android:drawable="@drawable/ic_launcher_foreground" />
-    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
-</adaptive-icon>
-"""
-)
+# Android cuts out its own shape and may move the layers. Of 108 units a circle of 66 is seen for certain.
+side = round(CARDS * 108 / 33)
+stack = SOURCE.convert("RGBA")
+stack.putalpha(cards)
+shadow = Image.new("RGBA", (SIDE, SIDE), (8, 12, 28, 0))
+shadow.putalpha(ImageChops.offset(cards, 0, 18).filter(ImageFilter.GaussianBlur(22)).point(lambda value: value // 2))
+front = middle(Image.alpha_composite(shadow, stack), side)
+back = ground(side, cards)
 
-# Linux and Windows show the picture as it is.
-desktop = svg(512, rounded(512, 16, 104), 0.5)
-linux = ROOT / "packaging/linux/icons"
-linux.mkdir(parents=True, exist_ok=True)
-(linux / "dev.flashdance.app.svg").write_text(desktop)
-sizes = (16, 24, 32, 48, 64, 128, 256, 512)
-images = {n: png(desktop, n, linux / f"{n}.png") for n in sizes}
-for n in (16, 32, 48, 128):
-    (ROOT / f"apps/desktop/src/main/resources/icon/{n}.png").parent.mkdir(parents=True, exist_ok=True)
-    (ROOT / f"apps/desktop/src/main/resources/icon/{n}.png").write_bytes(images[n])
-icons = ROOT / "apps/desktop/icons"
-icons.mkdir(exist_ok=True)
-(icons / "flashdance.png").write_bytes(images[512])
-windows = [linux / f"{n}.png" for n in (16, 24, 32, 48, 64, 128, 256)]
-subprocess.run(["magick", *windows, icons / "flashdance.ico"], check=True)
+# Android's themed icons have one colour, so the cards are told apart by gaps.
+first = Image.new("L", (SIDE, SIDE))
+ImageDraw.Draw(first).polygon(FRONT, fill=255)
+first = ImageChops.multiply(first, cards)
+gap = Image.new("L", (SIDE, SIDE))
+pen = ImageDraw.Draw(gap)
+pen.line([*FRONT, FRONT[0], FRONT[1]], fill=255, width=44, joint="curve")
+for line in LINES:
+    pen.line(line, fill=255, width=34)
+behind = ImageChops.subtract(ImageChops.subtract(cards, first), gap).point(lambda value: value * 6 // 10)
+shape = ImageChops.lighter(behind, ImageChops.subtract(first, gap))
+themed = Image.new("RGBA", (SIDE, SIDE), (255, 255, 255, 0))
+themed.putalpha(shape)
+themed = middle(themed, side)
+
+for name, density in {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}.items():
+    pixels = round(108 * density)
+    for layer, picture in {"background": back, "foreground": front, "monochrome": themed}.items():
+        small = picture.resize((pixels, pixels), LANCZOS)
+        webp = data(small, "WEBP", quality=92, method=6, lossless=layer == "monochrome")
+        write(f"apps/android/src/main/res/mipmap-{name}/ic_launcher_{layer}.webp", webp)
+
+# Linux, Windows and macOS show the picture as it is.
+tile = SOURCE.convert("RGBA")
+tile.putalpha(tile_mask(TILE - 1))
+
+
+def desktop(size: int, share: float) -> Image.Image:
+    """The tile, as wide as `share` of a square."""
+    return middle(tile, round(wide / share)).resize((size, size), LANCZOS)
+
+
+images = {size: desktop(size, 480 / 512) for size in (16, 24, 32, 48, 64, 128, 256, 512)}
+for size, picture in images.items():
+    write(f"packaging/linux/icons/{size}.png", data(picture))
+    if size in (16, 32, 48, 128):
+        write(f"apps/desktop/src/main/resources/icon/{size}.png", data(picture))
+write("apps/desktop/icons/flashdance.png", data(images[512]))
+# Linux looks for a drawing too. There is none, so it holds the picture; without it an older icon would stay in place.
+inside = base64.b64encode(data(images[512])).decode()
+write(
+    "packaging/linux/icons/dev.flashdance.app.svg",
+    f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" '
+    f'viewBox="0 0 512 512"><image width="512" height="512" xlink:href="data:image/png;base64,{inside}"/></svg>\n'.encode(),
+)
+windows = [images[size] for size in (16, 24, 32, 48, 64, 128, 256)]
+sizes = [picture.size for picture in windows]
+# As bitmaps, which every part of Windows reads.
+write(
+    "apps/desktop/icons/flashdance.ico",
+    data(windows[-1], "ICO", sizes=sizes, append_images=windows[:-1], bitmap_format="bmp"),
+)
 
 # macOS leaves room around the picture for its shadow.
-with tempfile.TemporaryDirectory() as folder:
-    mac = svg(1024, rounded(1024, 100, 185), 0.42)
-    kinds = {b"icp4": 16, b"icp5": 32, b"ic07": 128, b"ic08": 256, b"ic09": 512, b"ic10": 1024}
-    parts = b"".join(
-        kind + struct.pack(">I", len(data) + 8) + data
-        for kind, data in ((k, png(mac, n, Path(folder) / f"{n}.png")) for k, n in kinds.items())
-    )
-(icons / "flashdance.icns").write_bytes(b"icns" + struct.pack(">I", len(parts) + 8) + parts)
+kinds = {b"icp4": 16, b"icp5": 32, b"ic07": 128, b"ic08": 256, b"ic09": 512, b"ic10": 1024}
+parts = b"".join(
+    kind + struct.pack(">I", len(png) + 8) + png
+    for kind, png in ((kind, data(desktop(size, 824 / 1024))) for kind, size in kinds.items())
+)
+write("apps/desktop/icons/flashdance.icns", b"icns" + struct.pack(">I", len(parts) + 8) + parts)

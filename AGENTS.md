@@ -92,7 +92,7 @@ Android needs its SDK: `sdk.dir=…` in `local.properties`, or `ANDROID_HOME`.
 | Desktop package | `./gradlew :apps:desktop:createDistributable`, then `apps/desktop/build/compose/binaries/main/app/Flashdance/bin/Flashdance` |
 | Linux packages | `./gradlew :apps:desktop:linuxTarball`, into `apps/desktop/build/linux`; `packaging/linux/packages.sh` makes the .deb and .rpm from it, `arch.sh` the Arch package |
 | Mac app and image (on a Mac) | `./gradlew :apps:desktop:macImage`, into `apps/desktop/build/macos`; what being unsigned means is in `packaging/macos/README.md` |
-| The icon, after a change to the wordmark | `python3 design/icon/make.py` |
+| The icon, after a change to `design/icon/icon.jpeg` | `python3 design/icon/make.py` |
 | Windows installer and zip (on Windows) | `./gradlew :apps:desktop:windowsInstaller :apps:desktop:windowsZip`, into `apps/desktop/build/windows` |
 | Try a finished package | `packaging/linux/try.sh` in a container, `packaging/macos/try.sh`, `packaging/windows/try.ps1`; all run `packaging/check.py`, and CI runs them |
 | Android | `./gradlew :apps:android:installDebug`, then open Flashdance |
