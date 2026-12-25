@@ -640,6 +640,9 @@ Decided while building:
 
 ### 4.6 Where M5 stands
 
+A way to the owner's daily use, with a small server at home, is proposed in [`backlog-sync.md`](backlog-sync.md)
+(E16, 2026-12-25). Nothing of it is decided or built.
+
 Written for WebDAV. By hand, three copies of the packaged Linux app shared a collection through Apache:
 cards and reviews arrived, a card added while the server was away outlived a killed process, and cards on
 both sides were merged after a backup, and one copy replaced the synced cards, which the other then said.
