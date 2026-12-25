@@ -36,6 +36,8 @@ and run on Linux. **iOS and the macOS desktop app need a Mac with Xcode** to bui
 CI's macOS runners cover building and testing, but device testing and store submission need one
 in hand (D10).
 
+The Linux machine on which most of what follows was tried by hand was erased on 2026-12-25: §4.12.
+
 State on 2026-12-23: M0 to M4 are written as far as the owner's Linux machine allows, and M5 (sync) over
 WebDAV: tried on the Linux desktop, an Android emulator and an iPhone simulator, on every pair of them. M5
 stays open. M6 (import, export, backups) is written but for beta builds; that iPhone backups leave the cards
@@ -640,8 +642,9 @@ Decided while building:
 
 ### 4.6 Where M5 stands
 
-A way to the owner's daily use, with a small server at home, is proposed in [`backlog-sync.md`](backlog-sync.md)
-(E16, 2026-12-25). Nothing of it is decided or built.
+The way to the owner's daily use is a small server at home, designed in [`backlog-sync.md`](backlog-sync.md) (E16),
+which the owner approved on 2026-12-25. The server and what to do when it is lost (S16.1, S16.5) are built and tested in
+private. Nothing is installed at home yet.
 
 Written for WebDAV. By hand, three copies of the packaged Linux app shared a collection through Apache:
 cards and reviews arrived, a card added while the server was away outlived a killed process, and cards on
@@ -927,6 +930,27 @@ and has said no more. So Java was made again from its release files of November:
 packages is the same but for labels and signatures. The files of 0.1.0 were made
 before the owner chose the MIT License, and still say that none was chosen. To release the next one: a new version in
 `gradle/libs.versions.toml`, a green run, its files with their checksums on a tag at that run's commit.
+
+### 4.12 Without the first Linux machine
+
+The owner's Linux machine was erased on 2026-12-25. Results named in this plan stand, but these ran only there and have
+to be set up again elsewhere:
+
+| What ran only there | How it runs now |
+|---|---|
+| Storage tests on an Android emulator | In CI, on every push (`android-storage`) |
+| The app by hand on emulators of a phone, a tablet and a foldable | **Not yet.** The owner's Mac has an SDK and an Android 16 system image; an emulator of Flashdance's own has to be made there |
+| The packaged Linux app by hand: windows, typing Japanese, the keyring | Packages are installed, started twice and removed in CI, where nobody looks at the window. **By hand: open** until there is a Linux desktop again |
+| 100,000 cards: start, search and scrolling on Linux and on the emulator (`PERFORMANCE.md`) | `check` on any machine tests what is right, not how fast. On the Mac it was measured once (§4.9). **New numbers for Linux and Android: open**; old and new ones are not comparable |
+| WebDAV against Nextcloud 32 | Against `tools/sync-server`'s Apache, on the Mac and in CI. Nextcloud can run in a container again when it matters |
+| Comparing imports with Anki itself, with simulated and real collections | The owner's deck is still on the Mac. The scripts are gone and have to be written again when the importer changes |
+| `check` before every push | In CI on Linux, whole. On the Mac all but the stored images: macOS draws text a little differently, and 77 tests say so. There: `./gradlew check -x :shared:ui:jvmTest` |
+
+**The key that signed debug builds for Android is gone.** A new one makes itself with the next debug build on each
+machine. An installed debug build can't be updated with it: export an archive, remove the app, install the new one,
+import. No key for releases existed (D2).
+
+---
 
 ## 5. Epics and stories
 

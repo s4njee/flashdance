@@ -1,6 +1,7 @@
 # Syncing with the Linux box — design and backlog
 
-Status: **a proposal of 2026-12-25, for the owner to read. Nothing here is built, installed or switched on.**
+Status: **the owner approved this design on 2026-12-25, with Tailscale. S16.1 and S16.5 are built and tested on a
+development machine (§6). Nothing is installed or switched on at home; that is asked for again first.**
 It adds to `plan.md`: §3.7 says how sync works, §3.8 how pictures and sounds travel, and §4.6 what has been tested.
 
 **In short:** the app needs no change to begin. A standard file server, Apache with WebDAV, runs in a small
@@ -38,7 +39,7 @@ iPhone's Keychain.
 |---|---|---|---|
 | Change to the app | None | None | A new protocol, on every platform |
 | To run | One container, plain files | Web app, database, scheduled jobs, upgrades in order | One container, and our own code to keep safe |
-| Memory | Small; measured in S16.1 | The largest of the three | Small |
+| Memory | Small: about 10 MB, and what it keeps of files (S16.1) | The largest of the three | Small |
 | What it adds | Nothing beyond sync | Files, calendar, a web interface | Instant updates; checks on the server |
 | Tested with Flashdance | Apache: yes | Yes | Does not exist |
 
@@ -139,8 +140,7 @@ Flashdance on the Linux box uses the same `https` address, so that all devices a
 **What the container may do.** An ordinary user without extra rights; its own files read-only; one writable folder;
 reachable only from the box itself. Only the modules WebDAV needs, and not HTTP/2, which had
 [serious holes in 2026](https://httpd.apache.org/security/vulnerabilities_24.html). First limits: 128 MB of memory
-and no swap, a low share of the processor, a cap on the size of one upload and on the log. S16.1 measures whether
-they fit.
+and no swap, a low share of the processor, a cap on the size of one upload and on the log. They fit (S16.1).
 
 **Storage.**
 
@@ -165,10 +165,10 @@ they fit.
 
 - What to keep is an **archive exported from the app**, once a week, on another machine than the box. The app's own
   backups name pictures and sounds but don't contain them; an archive does.
-- **Don't put an old copy of the server's folder back.** By my reading of the code, a device doesn't send again what
-  it has already sent, so another device could miss reviews until the next snapshot. Instead: empty the folder,
-  connect the device with the latest cards, then connect the others and choose to merge. A device that connects
-  sends everything it has. S16.5 tries both.
+- **Don't put an old copy of the server's folder back.** A device doesn't send again what it has already sent, so another
+  device can miss reviews; S16.5 showed it. Instead: empty the folder, connect the device with the latest cards, then
+  connect the others and choose to merge. A device that connects sends everything it has. That also repairs a folder
+  that was put back. The steps are in the user guide.
 
 **Moving to another server.** Pause sync, copy the folder, then disconnect and connect each device with the new
 address and merge. The app can't change an address in place. Nothing depends on this server's software.
@@ -208,6 +208,15 @@ Sizes as in `plan.md`: S up to half a day, M one to two days, L three to five.
   collection with 110 MB of pictures and sounds goes up and comes down; and a full folder, a killed container and a
   wrong password give the messages of §4. *Tested* on a development machine, through a stand-in for `tailscale
   serve`. *Sanjee:* nothing.
+  **Built on 2026-12-25**, in [`tools/sync-server/`](tools/sync-server/README.md), with an installer that says first
+  what it will do, and an undo. Through `https` with HTTP/2 before it: the WebDAV tests pass, and so does the simulated
+  fortnight, with 14 devices killed between steps and the server killed once as well. With 110 MB of made-up sounds up
+  to it and down to two devices it took 124 MB of its 128 at most, nearly all of it files that Linux keeps in memory
+  while there is room; Apache itself had 9. It never came to the limit. A full folder answers 507 and too large a file
+  413, for both of which the app says that there is no room; a wrong password 401. *Found:* the small `alpine` image of
+  httpd 2.4.72 crashes when a file is deleted, so the larger one is used.
+  **Open:** the installer on a real Linux. It ran in containers with stand-ins for systemd and Docker; the CI job
+  `sync-server` does it for real, and has not run yet.
 - **S16.2 The private network** (S). A neutral name for the box, names and https on, Funnel off, access rules,
   connection on demand on the iPhone.
   *Done when* the iPhone opens a test page on the box over `https` without a warning, on Wi-Fi and on mobile data,
@@ -227,6 +236,11 @@ Sizes as in `plan.md`: S up to half a day, M one to two days, L three to five.
   folder back and see what is missing; read an archive into an empty install.
   *Done when* each ends with every review on every device, and the steps are in the user guide. *Tested* with
   three desktop copies, automatically where possible. *Sanjee:* nothing.
+  **Done on 2026-12-25**, as `LostServerTest`: three devices with real files and databases, which do what a person can do
+  in Settings, in every `check` over a storage in memory and also against the server of S16.1. A deleted folder: each
+  device says that the copy is gone, and after connecting again all have every review and sound. An old folder put back:
+  a review was indeed missing on one device, and connecting again brought it. An archive read into an empty install was
+  tested already (`ArchiveTest`, S12.1). **Not done:** the same by hand in the packaged app.
 - **S16.6 Two weeks of daily use** (S of work, 14 days). The iPhone every day, the Mac or Linux box on some, at
   least one day with the box off, and two reinstalls of the iPhone app. A line a day: what was late, wrong or
   puzzling. *Done when* 14 days have passed, every device shows the same number of reviews and no review is missing.
@@ -256,8 +270,7 @@ taking up again if the server ever leaves the house.
 
 ## 7. Questions for Sanjee
 
-1. **Is an account with Tailscale all right?** Recommended: yes. Without it, sync works at home at most, or
-   something has to be open to the internet.
+1. ~~Is an account with Tailscale all right?~~ Yes, on 2026-12-25.
 2. **May the server be installed on the Linux box** once S16.1 and S16.5 have passed: one container, 128 MB of
 memory, 5 GB of disk? Recommended: yes, asked again on the day.
 3. **Which devices take part?** Recommended: the iPhone, the Mac and the Linux box itself. The more that hold
@@ -273,7 +286,7 @@ device.
 Read in the code on 2026-12-25: what sync asks of a server, how the app checks addresses and certificates, tidying,
 and what a device sends when it connects. Links were read the same day.
 
-Not tried yet: anything on a real iPhone, Tailscale with Flashdance, the memory limit, and putting back an old copy.
+Not tried yet: anything on a real iPhone, and Tailscale with Flashdance.
 Two smaller doubts, both for S16.4: whether iOS asks for access to the local network (it
 [shouldn't for a
 VPN](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy)), and

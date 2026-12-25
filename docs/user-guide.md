@@ -101,6 +101,23 @@ connection. If two devices changed the same card, the later change stays. No rev
 
 On phones, pictures and sounds wait for Wi-Fi unless you turn on "Pictures and sounds on mobile data".
 
+### If the synced copy is lost
+
+Every device has all your cards and reviews, so nothing of yours is gone when the server breaks or its folder is
+deleted. Flashdance then says that the synced copy is gone. To make a new one:
+
+1. Leave the folder on the server empty. **Don't put an old copy of it back.** Devices don't send again what they
+   have already sent, and reviews could be missing on some of them.
+2. On every device, open Settings and choose **Disconnect**.
+3. On the device you used last, choose **Set up sync…** and connect.
+4. Connect the other devices, one after the other, and choose **Merge both** when asked.
+5. Open Flashdance on each once more. All devices now show the same.
+
+If an old copy was put back already, the same steps repair it, as long as the devices still have their cards.
+
+An archive (**Export…**) holds all your cards, reviews, pictures and sounds. Keep one now and then on a machine other than
+the server. Imported into an empty Flashdance, it gives you everything back.
+
 ## Backups, and moving to another device
 
 Flashdance makes a backup on every day you use it, and before anything big. Settings, **Backups…** lists them and

@@ -1,0 +1,267 @@
+#!/bin/sh
+# Sets up and looks after the sync server of Flashdance on a Linux box. See README.md beside this file.
+#
+#   flashdance-sync plan               says what "install" would do, and does nothing
+#   flashdance-sync install --yes      does it (as root)
+#   flashdance-sync add <device>       makes a login for a device and shows its password, once
+#   flashdance-sync remove <device>    takes a device's login away
+#   flashdance-sync status [<name>]    how it is; with the https name, also how long its certificate holds
+#   flashdance-sync undo [--yes]       takes everything away again, and keeps the synced files in a dated folder
+set -eu
+
+IMAGE='docker.io/library/httpd:2.4.72@sha256:1d8c9f08f254f0c26dd44956602919754ee47cc82290f6ab57ea8b89ee9490fc'
+NAME=flashdance-sync
+ROOT=${FLASHDANCE_SYNC_ROOT:-/var/lib/flashdance-sync}
+UNITS=${FLASHDANCE_SYNC_UNITS:-/etc/systemd/system}
+PORT=${FLASHDANCE_SYNC_PORT:-8420}
+SIZE=${FLASHDANCE_SYNC_SIZE:-5G}
+MEMORY=${FLASHDANCE_SYNC_MEMORY:-128m}
+# The image's own user without rights.
+OWNER=33:33
+HERE=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+
+DISK=$ROOT/disk.img
+DATA=$ROOT/data
+LOGINS=$ROOT/logins
+SERVICE=$UNITS/$NAME.service
+
+say() { printf '%s\n' "$*"; }
+fail() { printf '%s\n' "$*" >&2; exit 1; }
+root() { [ "$(id -u)" = 0 ] || fail "This needs root: sudo $0 $*"; }
+
+runner() {
+    for one in docker podman; do
+        if command -v "$one" >/dev/null 2>&1; then command -v "$one"; return; fi
+    done
+    return 1
+}
+
+mount_unit() { printf '%s/%s' "$UNITS" "$(systemd-escape --path --suffix=mount "$DATA")"; }
+
+# What is missing, and how this distribution gets it. Nothing is installed by this script.
+missing() {
+    lacks=''
+    command -v systemctl >/dev/null 2>&1 || fail 'This needs a Linux with systemd.'
+    runner >/dev/null || lacks="$lacks docker"
+    command -v curl >/dev/null 2>&1 || lacks="$lacks curl"
+    command -v mkfs.ext4 >/dev/null 2>&1 || lacks="$lacks e2fsprogs"
+    [ -n "$lacks" ] || return 0
+    say "Missing:$lacks"
+    # shellcheck source=/dev/null
+    kind=$(. /etc/os-release 2>/dev/null && printf ' %s %s ' "${ID:-}" "${ID_LIKE:-}" || true)
+    case $kind in
+        *' arch '*) say "  sudo pacman -S$lacks && sudo systemctl enable --now docker" ;;
+        *' fedora '*) say "  sudo dnf install$(printf '%s' "$lacks" | sed 's/docker/podman/')" ;;
+        *' debian '* | *' ubuntu '*)
+            say "  sudo apt install$(printf '%s' "$lacks" | sed 's/docker/docker.io/')" ;;
+        *) say '  Install them the way your distribution does.' ;;
+    esac
+    return 1
+}
+
+plan() {
+    say "Flashdance's sync server, as it would be set up here:"
+    say
+    say "  1. $DISK"
+    say "     A file of $SIZE that serves as a disk, so that synced files can never fill the real one."
+    say "     It takes room only as it fills up."
+    say "  2. $(mount_unit)"
+    say "     Mounts it at $DATA at every start."
+    say "  3. $LOGINS"
+    say "     One login for each device, as hashes. It begins empty: nobody gets in."
+    say "  4. $ROOT/httpd.conf"
+    say "     The server's configuration, a copy of $HERE/httpd.conf"
+    say "  5. The image ${IMAGE%@*}"
+    say "     Fetched from Docker Hub, and only this very version of it."
+    say "  6. $SERVICE"
+    say "     Runs it in a container: no rights, $MEMORY of memory and no swap, half a processor at most,"
+    say "     and to be reached only at http://127.0.0.1:$PORT on this machine."
+    say
+    say "It opens no port to the network, and changes no firewall, no other service and nothing of Tailscale."
+    say "\"$0 undo\" takes it all away and keeps the synced files."
+}
+
+service() {
+    program=$1
+    needs=''
+    case $program in */docker) needs='docker.service' ;; esac
+    cat <<UNIT
+[Unit]
+Description=Sync server of Flashdance
+Wants=network-online.target
+After=network-online.target $needs
+${needs:+Requires=$needs}
+RequiresMountsFor=$DATA
+StartLimitIntervalSec=0
+
+[Service]
+# Without its disk it must not start: an empty folder would look to the devices as if everything were deleted.
+ExecStartPre=/usr/bin/test -f $DATA/this-is-the-disk
+ExecStartPre=-$program rm -f $NAME
+ExecStart=$program run --rm --name $NAME \\
+    --user $OWNER --read-only --tmpfs /tmp:size=1m,mode=1777 \\
+    --cap-drop ALL --security-opt no-new-privileges --security-opt label=disable \\
+    --memory $MEMORY --memory-swap $MEMORY --pids-limit 64 --cpus 0.5 --cpu-shares 128 \\
+    --log-driver none \\
+    --publish 127.0.0.1:$PORT:8080 \\
+    --mount type=bind,src=$ROOT/httpd.conf,dst=/usr/local/apache2/conf/httpd.conf,readonly \\
+    --mount type=bind,src=$LOGINS,dst=/logins,readonly \\
+    --mount type=bind,src=$DATA,dst=/data \\
+    $IMAGE
+ExecStop=$program stop --time 20 $NAME
+Restart=always
+RestartSec=10
+Nice=10
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+}
+
+install_all() {
+    root install --yes
+    missing || fail 'Nothing was changed.'
+    [ ! -e "$SERVICE" ] || fail "It is installed already: $SERVICE"
+    [ ! -e "$DISK" ] || fail "There is a disk already, $DISK. Nothing was changed."
+    program=$(runner)
+    unit=$(mount_unit)
+    "$program" pull "$IMAGE"
+    mkdir -p "$DATA" "$LOGINS"
+    chmod 755 "$ROOT"
+    truncate -s "$SIZE" "$DISK"
+    chmod 600 "$DISK"
+    mkfs.ext4 -q -m 0 -L flashdance "$DISK"
+    cat >"$unit" <<UNIT
+[Unit]
+Description=Disk of Flashdance's sync server
+
+[Mount]
+What=$DISK
+Where=$DATA
+Type=ext4
+Options=loop,noatime,nodev,nosuid,noexec
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+    systemctl daemon-reload
+    systemctl enable --now "$(basename "$unit")"
+    mkdir -p "$DATA/dav"
+    : >"$DATA/this-is-the-disk"
+    chown "$OWNER" "$DATA/dav"
+    : >"$LOGINS/passwords"
+    chown -R "$OWNER" "$LOGINS"
+    chmod 700 "$LOGINS"
+    chmod 600 "$LOGINS/passwords"
+    install -m 644 "$HERE/httpd.conf" "$ROOT/httpd.conf"
+    service "$program" >"$SERVICE"
+    systemctl daemon-reload
+    systemctl enable --now "$NAME"
+    say "It runs. Next: $0 add iphone"
+}
+
+named() {
+    case ${1:-} in
+        '' | *[!a-z0-9-]* | -*) fail 'Name the device with small letters, digits and hyphens: iphone, mac, linux.' ;;
+    esac
+}
+
+# With the image's own program, so that nothing else has to be installed. The word comes from its input.
+htpasswd() {
+    "$(runner)" run --rm -i --network none --user "$OWNER" --cap-drop ALL --read-only \
+        --security-opt label=disable \
+        --mount "type=bind,src=$LOGINS,dst=/logins" "$IMAGE" htpasswd "$@"
+}
+
+# Twenty signs from 32 that are not mistaken for each other: 100 bits.
+word() {
+    LC_ALL=C tr -dc 'a-hjkmnp-z2-9' </dev/urandom | head -c 20 | sed 's/...../&-/g; s/-$//'
+}
+
+add() {
+    named "${1:-}"
+    root add "$1"
+    ! grep -q "^$1:" "$LOGINS/passwords" || fail "There is a login for $1 already. Remove it first."
+    password=$(word)
+    # A light bcrypt: the server checks it at every request, and what is random and this long is not guessed.
+    printf '%s\n' "$password" | htpasswd -i -B -C 5 /logins/passwords "$1" 2>/dev/null
+    say "User name:  $1"
+    say "Password:   $password"
+    say 'It is shown only now. Enter both in Flashdance: Settings, Set up sync.'
+}
+
+remove() {
+    named "${1:-}"
+    root remove "$1"
+    grep -q "^$1:" "$LOGINS/passwords" || fail "There is no login for $1."
+    htpasswd -D /logins/passwords "$1" 2>/dev/null
+    say "$1 can't sync any more. Its cards stay on it. Remove it from the devices in Flashdance's settings too."
+}
+
+ago() {
+    minutes=$((($(date +%s) - $1) / 60))
+    if [ "$minutes" -lt 2 ]; then say 'just now'
+    elif [ "$minutes" -lt 120 ]; then say "$minutes minutes ago"
+    elif [ "$minutes" -lt 2880 ]; then say "$((minutes / 60)) hours ago"
+    else say "$((minutes / 1440)) days ago"; fi
+}
+
+status() {
+    root status
+    bad=0
+    # Without a login it has to say 401: then it runs, and lets nobody in who has none.
+    code=$(curl -s -o /dev/null -m 10 -w '%{http_code}' "http://127.0.0.1:$PORT/" || true)
+    if [ "$code" = 401 ]; then say 'Server:      runs'; else say "Server:      DOES NOT ANSWER ($code)"; bad=1; fi
+    if [ -f "$DATA/this-is-the-disk" ]; then
+        df -Pk "$DATA" | awk 'NR == 2 { printf "Room:        %d MB used, %d MB left%s\n", $3 / 1024, $4 / 1024, ($4 < 524288 ? "  ALMOST FULL" : "") }'
+    else say 'Room:        THE DISK IS NOT THERE'; bad=1; fi
+    say "Logins:      $(cut -d: -f1 "$LOGINS/passwords" | paste -sd ' ' -)"
+    say 'Devices:'
+    # The highest number of each device's files is the one that holds.
+    for device in "$DATA"/dav/recto/*/devices/*/; do
+        [ -d "$device" ] || continue
+        file=$(find "$device" -maxdepth 1 -name '*.json' | sort | tail -n 1)
+        [ -n "$file" ] || continue
+        who=$(sed -n 's/.*"face":{"name":"\([^"]*\)".*/\1/p' "$file" | tr -d '[:cntrl:]')
+        say "  ${who:-unnamed}: $(ago "$(stat -c %Y "$file")")"
+    done
+    if command -v journalctl >/dev/null 2>&1; then
+        wrong=$(journalctl -u "$NAME" --since -7days -o cat 2>/dev/null | grep -cE 'AH0161[78]' || true)
+        say "Wrong logins in 7 days: ${wrong:-0}"
+    fi
+    if [ -n "${1:-}" ]; then
+        end=$(echo | openssl s_client -connect "$1:443" -servername "$1" 2>/dev/null |
+            openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2 || true)
+        if [ -n "$end" ]; then say "Certificate: until $end"; else say 'Certificate: CAN NOT BE READ'; bad=1; fi
+    fi
+    return "$bad"
+}
+
+undo() {
+    kept=$ROOT-kept-$(date +%Y-%m-%d-%H%M%S)
+    say 'This stops the server and takes away:'
+    say "  $SERVICE"
+    say "  $(mount_unit)"
+    say "The disk with the synced files, the logins and the configuration go to $kept"
+    say "The image stays: $(runner || echo docker) rmi $IMAGE"
+    [ "${1:-}" = --yes ] || { say; say "Nothing was done. To do it: $0 undo --yes"; return; }
+    root undo --yes
+    unit=$(mount_unit)
+    systemctl disable --now "$NAME" 2>/dev/null || true
+    systemctl disable --now "$(basename "$unit")" 2>/dev/null || true
+    ! mountpoint -q "$DATA" || fail "$DATA is still in use. Nothing was moved."
+    rm -f "$SERVICE" "$unit"
+    systemctl daemon-reload
+    if [ -d "$ROOT" ]; then mv "$ROOT" "$kept"; fi
+    say 'Done.'
+}
+
+case ${1:-} in
+    plan) plan; say; missing || true ;;
+    install) if [ "${2:-}" = --yes ]; then install_all; else plan; say; missing || true; say "Nothing was done. To do it: sudo $0 install --yes"; fi ;;
+    add) add "${2:-}" ;;
+    remove) remove "${2:-}" ;;
+    status) status "${2:-}" ;;
+    undo) undo "${2:-}" ;;
+    *) sed -n '2,10s/^# \{0,1\}//p' "$0"; exit 2 ;;
+esac

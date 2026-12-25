@@ -61,6 +61,8 @@ emulator or device:
   "*WebDavServersTest*" -Pwebdav=<address>,<user>,<password>`, with a throwaway server on this machine.
   Without `-Pwebdav` those tests are skipped. The emulator reaches such a server at `localhost` after
   `adb reverse tcp:<port> tcp:<port>`, in debug builds only.
+- After a change in `tools/sync-server`, its CI job `sync-server` must pass. It sets the server up on a real Linux,
+  runs the tests of sync through it, and takes it away. On a Mac: `tools/sync-server/README.md`, "Testing it".
 - After a change in `shared/io`'s readers, damage many files: `./gradlew :shared:io:jvmTest --tests
   "*ManyDamagedTest*" -Pdamaged=300`, each of the 300 being 300 files. Watch the memory: what it takes should
   not grow.

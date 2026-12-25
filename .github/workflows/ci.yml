@@ -69,6 +69,65 @@ jobs:
           name: android-storage-reports
           path: "**/build/reports/"
 
+  # The server of tools/sync-server, set up on a real Linux with systemd, used by Flashdance and taken away again.
+  sync-server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - *java
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Set it up
+        working-directory: tools/sync-server
+        run: |
+          shellcheck flashdance-sync
+          ./flashdance-sync plan
+          test ! -e /var/lib/flashdance-sync
+          sudo ./flashdance-sync install --yes
+          password="$(sudo ./flashdance-sync add tester | sed -n 's/^Password: *//p')"
+          echo "::add-mask::$password"
+          echo "WORD=$password" >> "$GITHUB_ENV"
+          timeout 60 sh -c 'until sudo ./flashdance-sync status; do sleep 1; done'
+      - name: Only this machine reaches it
+        run: |
+          address="$(hostname -I | cut -d' ' -f1)"
+          ! curl -s -m 5 "http://$address:8420/"
+      - name: Something with https before it
+        run: |
+          mkdir "$RUNNER_TEMP/tls"
+          nohup go run tools/sync-server/test/serve.go "$RUNNER_TEMP/tls/ca.pem" http://127.0.0.1:8420 > "$RUNNER_TEMP/serve.log" 2>&1 &
+          timeout 90 sh -c 'until curl -s -o /dev/null --cacert "$RUNNER_TEMP/tls/ca.pem" https://localhost:8443/; do sleep 1; done'
+          "$JAVA_HOME/bin/keytool" -importcert -noprompt -alias test -file "$RUNNER_TEMP/tls/ca.pem" \
+            -keystore "$RUNNER_TEMP/tls/trust.p12" -storepass changeit
+      - name: Flashdance's tests through it, with 110 MB of sounds
+        run: >
+          ./gradlew :shared:sync:jvmTest --tests "*WebDavServersTest*" --tests "*LostServerTest*" -Pmedia=110
+          "-Pwebdav=https://localhost:8443/,tester,$WORD" "-Ptrust=$RUNNER_TEMP/tls/trust.p12"
+          --no-configuration-cache
+      - name: It comes back by itself, but not without its disk
+        working-directory: tools/sync-server
+        run: |
+          sudo docker kill flashdance-sync
+          sleep 3
+          timeout 60 sh -c 'until sudo ./flashdance-sync status; do sleep 2; done'
+          sudo systemctl stop flashdance-sync var-lib-flashdance\\x2dsync-data.mount
+          test ! -e /var/lib/flashdance-sync/data/this-is-the-disk
+          sudo systemctl start flashdance-sync
+          timeout 60 sh -c 'until sudo ./flashdance-sync status; do sleep 2; done'
+          mountpoint /var/lib/flashdance-sync/data
+      - name: Take it away
+        working-directory: tools/sync-server
+        run: |
+          sudo ./flashdance-sync undo --yes
+          test ! -e /var/lib/flashdance-sync
+          test ! -e /etc/systemd/system/flashdance-sync.service
+          test -s "$(echo /var/lib/flashdance-sync-kept-*)/disk.img"
+      - if: failure()
+        run: |
+          sudo journalctl -u flashdance-sync -u docker -n 100 --no-pager
+          cat "$RUNNER_TEMP/serve.log"
+
   ios:
     runs-on: macos-latest
     timeout-minutes: 60

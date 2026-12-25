@@ -35,5 +35,14 @@ tasks.withType<Test>().configureEach {
     systemProperty("flashdance.simulations", providers.gradleProperty("simulations").getOrElse("3000"))
     systemProperty("flashdance.webdav", providers.gradleProperty("webdav").getOrElse(""))
     systemProperty("flashdance.soak", providers.gradleProperty("soak").getOrElse(""))
+    // Megabytes of sounds for WebDavServersTest, to see how a server does with many.
+    val media = providers.gradleProperty("media")
+    systemProperty("flashdance.media", media.getOrElse("12"))
+    if (media.isPresent) maxHeapSize = "3g"
+    // A test server's own certificate authority, as a Java key store: also for the processes that the tests start.
+    providers.gradleProperty("trust").orNull?.let {
+        val store = "-Djavax.net.ssl.trustStore=$it"
+        environment("JAVA_TOOL_OPTIONS", "$store -Djavax.net.ssl.trustStorePassword=changeit")
+    }
     testLogging.showStandardStreams = providers.gradleProperty("soak").isPresent
 }

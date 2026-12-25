@@ -122,8 +122,9 @@ class WebDavServersTest {
                 assertEquals(1, locals.map { it.rows.view() }.toSet().size)
                 assertEquals(3, engines[0].devices().size)
                 assertFalse(storage.list("recto/$collection/snapshots/").isEmpty())
-                // 25 sounds of half a megabyte: more than one pack.
-                val sounds = List(25) { Random(it).nextBytes(500_000) }
+                // Sounds of half a megabyte: more than one pack.
+                val count = 2 * System.getProperty("flashdance.media").toInt()
+                val sounds = List(count) { Random(it).nextBytes(500_000) }
                 val stores = List(3) { MemoryMedia() }
                 val editor = Editor(clock)
                 val deck = locals[0].run(editor, Command.CreateDeck("Sounds")).deck!!
@@ -139,9 +140,9 @@ class WebDavServersTest {
                 engines.forEach { it.pass(collection) }
                 locals.zip(stores).forEach { (local, store) ->
                     assertTrue(MediaSync(local, store, storage, clock).pass(collection).isNone)
-                    assertTrue(local.look { media() }.let { all -> all.size == 25 && all.all(store::has) })
+                    assertTrue(local.look { media() }.let { all -> all.size == count && all.all(store::has) })
                 }
-                assertTrue(storage.list("recto/$collection/media/").size >= 6)
+                assertTrue(storage.list("recto/$collection/media/").size >= count / 5)
             } finally {
                 storage.list("recto/$collection/").forEach { storage.delete(it) }
             }

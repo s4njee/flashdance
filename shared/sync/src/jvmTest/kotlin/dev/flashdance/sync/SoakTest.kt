@@ -145,12 +145,14 @@ class SoakTest {
             assertEquals(first.cards, it.cards, "${device.name} shows other cards")
             assertEquals(0, it.missingFiles, "${device.name} misses sounds")
         }
-        val confirmed = devices.flatMap { it.out.readLines() }.filter { it.startsWith("A ") }
+        // A review that sync brings in at that very moment is written down by the device that gets it too.
+        val lines = devices.flatMap { it.out.readLines() }.filter { it.startsWith("A ") }
+        val confirmed = lines.toSet()
         val kept = first.changes.filterIsInstance<Change.OfReview>().filter { it.review.grade != null }
         val tooMany = kept.size - confirmed.size
         println(
-            "${first.cards.size} cards, ${kept.size} answers, ${confirmed.size} of them confirmed, " +
-                "${first.files} sounds, $kills killed, $offline without a network",
+            "${first.cards.size} cards, ${kept.size} answers, ${confirmed.size} of them confirmed " +
+                "(${lines.size} lines), ${first.files} sounds, $kills killed, $offline without a network",
         )
         assertTrue(
             kept
