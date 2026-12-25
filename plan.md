@@ -851,7 +851,7 @@ Found while doing this, and mended:
   on every desktop, and the window is there at once again.
 
 The day's backup is made only once the window has been in front, so `packaging/macos/try.sh` says there is none when it runs
-while the Mac's screen is locked.
+while the Mac's screen is locked, or while someone works in another app.
 
 The window of the packaged app is there after 1.7 to 2.5 s with 100,000 cards, measured while the Mac was busy. **To be
 measured again on a quiet one.**
@@ -910,6 +910,9 @@ Debian, Ubuntu, Fedora and Arch, where only the package says what it needs. Nobo
 - **Windows:** the installer needs no administrator, and offers Flashdance for its own archives, not for `.apkg`, which
   it would take from Anki.
 - The actions are named by commit, the token can only read, and there are no secrets.
+- The first run with all eight packages was
+  [51707432918](https://github.com/s4njee/flashdance/actions/runs/51707432918), of 7d235bc on 2026-12-25 (UTC). In the run before,
+  GitHub lost the Intel Mac after 53 minutes and kept no log. The next one took 9 minutes, so why is not known.
 
 ## 5. Epics and stories
 
