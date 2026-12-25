@@ -13,6 +13,7 @@
   <img src="https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5.0">
   <img src="https://img.shields.io/badge/Compose_Multiplatform-1.13.0-4285F4?logo=jetpackcompose&logoColor=white" alt="Compose Multiplatform 1.13.0">
   <img src="https://img.shields.io/badge/platforms-Android_%7C_iOS_%7C_Linux_%7C_macOS_%7C_Windows-555555" alt="Platforms: Android, iOS, Linux, macOS, Windows">
+  <a href="https://github.com/s4njee/flashdance/releases/latest"><img src="https://img.shields.io/github/v/release/s4njee/flashdance?label=release&color=C93C42" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/status-early_development-C93C42" alt="Status: early development">
 </p>
 
@@ -76,9 +77,7 @@ These are pictures of the running app, with made-up cards and reviews.
 
 ## Installing it on a desktop
 
-Every push to `main` that passes the tests makes packages for all desktops. Open the newest green run under
-[Actions, CI](https://github.com/s4njee/flashdance/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess) and take
-yours from "Artifacts" at the bottom. You need to be signed in to GitHub, and GitHub deletes them after 90 days.
+Take your file from the [latest release](https://github.com/s4njee/flashdance/releases/latest):
 
 | System | File | How |
 |---|---|---|
@@ -96,6 +95,11 @@ yours from "Artifacts" at the bottom. You need to be signed in to GitHub, and Gi
 **The packages aren't signed.** macOS refuses to open the app at first;
 [what that means](packaging/macos/README.md). Windows may show "Windows protected your PC"; "More info" then offers
 "Run anyway". Do that only if you trust where the file came from.
+
+What has changed since the release is in the packages that every push to `main` makes, once it has passed the tests: open
+the newest green run under
+[Actions, CI](https://github.com/s4njee/flashdance/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess) and look for
+"Artifacts" at the bottom. You need to be signed in to GitHub, which deletes them after 90 days.
 
 ## Building it
 

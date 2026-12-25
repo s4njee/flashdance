@@ -792,7 +792,7 @@ tried on a real phone or on Windows; the Mac is in §4.9.
 | S14.3 iOS release | The privacy manifest is there. **Open: all else** |
 | S14.4 Linux packages | A tarball with an installer, .deb, .rpm and an Arch package, all with the same files. CI installs, starts and removes each in a fresh Debian, Ubuntu, Fedora and Arch (§4.11). **Open: a project licence and a homepage for the metadata** |
 | S14.5 Other desktops | An unsigned Mac app and disk image, `./gradlew :apps:desktop:macImage` (§4.9). The same for Intel chips, and an installer and a zip for Windows, made and tried in CI (§4.11). **Open: a certificate, notarisation, and a person who uses it on Windows and on an Intel Mac** |
-| S14.6 Pipeline | CI makes all desktop packages on every push to `main`, with checksums (§4.11). **Open: tags, a GitHub release, signing, phones, stores** |
+| S14.6 Pipeline | CI makes all desktop packages on every push to `main`, with checksums (§4.11). 0.1.0 was released by hand on 2026-12-25. **Open: a release made from a tag by CI, signing, phones, stores** |
 | S14.7 Guide and privacy | `docs/user-guide.md`, and `docs/privacy.md` as a draft. **Open: a contact address, a page, pictures** |
 | S14.8 Changelog | `CHANGELOG.md` |
 
@@ -895,7 +895,7 @@ sees it; another name would gain nothing:
 Since 2026-12-24 `.github/workflows/ci.yml` makes the desktop packages on every push to `main`, and by hand, of what
 has passed the tests: a tarball, .deb, .rpm and Arch package for Linux; disk images for Macs with an M and with an
 Intel chip; an installer and a zip for Windows. They are artifacts of the run for 90 days, the longest there is.
-Nothing is signed, tagged or released. When all are there, one job writes their checksums, so `SHA256SUMS` says that
+Nothing is signed, and CI tags and releases nothing. When all are there, one job writes their checksums, so `SHA256SUMS` says that
 the run is whole.
 
 Each package is tried where it was made, before it is uploaded (`packaging/check.py`): installed or unpacked, started
@@ -913,6 +913,14 @@ Debian, Ubuntu, Fedora and Arch, where only the package says what it needs. Nobo
 - The first run with all eight packages was
   [51707432918](https://github.com/s4njee/flashdance/actions/runs/51707432918), of 7d235bc on 2026-12-25 (UTC). In the run before,
   GitHub lost the Intel Mac after 53 minutes and kept no log. The next one took 9 minutes, so why is not known.
+
+**0.1.0 is released** since 2026-12-25, when the owner asked for it:
+[v0.1.0](https://github.com/s4njee/flashdance/releases/tag/v0.1.0), on 7d235bc, with the files of that run and nothing for phones.
+Looked at before: nothing private is in the packages; the .rpm has the .deb's files; JLayer is as its makers published it,
+and the notes say where its source and Java's are. Adoptium had taken its API offline on 2026-12-24 over "a security incident",
+and has said no more. So Java was made again from its release files of November: every class and native file in the
+packages is the same but for labels and signatures. To release the next one: a new version in
+`gradle/libs.versions.toml`, a green run, its files with their checksums on a tag at that run's commit.
 
 ## 5. Epics and stories
 

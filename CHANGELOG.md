@@ -4,9 +4,9 @@ What people who use Flashdance notice. Versions follow [Semantic Versioning](htt
 format and the format of synced files have version numbers of their own: an older Flashdance says so when it meets a newer
 one.
 
-## 0.1.0, not released yet
+## 0.1.0, 2026-12-25
 
-The first version.
+The first version, [released for desktops](https://github.com/s4njee/flashdance/releases/tag/v0.1.0).
 
 - The app is called Flashdance. It was Recto until 2026-12-23. On a desktop it brings Recto's cards, backups and
   settings along and leaves the old ones in place; on phones and tablets you move them with an archive or by sync.
@@ -20,5 +20,5 @@ The first version.
 - Sync between devices through a WebDAV server of your own.
 - Daily backups.
 - A daily reminder on phones and tablets.
-- Android, iOS, Linux, macOS and Windows. For the desktop there are test packages: `.deb`, `.rpm`, an Arch package and a
+- Android, iOS, Linux, macOS and Windows. For the desktop there are packages: `.deb`, `.rpm`, an Arch package and a
   tarball, disk images for Macs with an M or an Intel chip, and an installer and a zip for Windows. None is signed.
