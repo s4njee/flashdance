@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/platforms-Android_%7C_iOS_%7C_Linux_%7C_macOS_%7C_Windows-555555" alt="Platforms: Android, iOS, Linux, macOS, Windows">
   <a href="https://github.com/s4njee/flashdance/releases/latest"><img src="https://img.shields.io/github/v/release/s4njee/flashdance?label=release&color=C93C42" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-555555" alt="Licence: MIT"></a>
-  <img src="https://img.shields.io/badge/status-early_development-C93C42" alt="Status: early development">
+  <img src="https://img.shields.io/badge/status-before_1.0-C93C42" alt="Status: before 1.0">
 </p>
 
 <p align="center">
@@ -26,8 +26,10 @@
 Flashdance shows you a card, you try to remember what is on its back, and you say how well it went. Cards you know come
 back after days, then weeks, then months. Cards you forget come back in minutes.
 
-**Flashdance is in early development.** There are no releases yet. For the desktop there are
-[test packages](#installing-it-on-a-desktop); for phones you build it yourself.
+**The app works from end to end.** What is left before 1.0 is mostly trying it on real devices, syncing through Google
+Drive, and the app stores. The first release, [0.1.0](https://github.com/s4njee/flashdance/releases/tag/v0.1.0), is out
+[for Linux, macOS and Windows](#installing-it-on-a-desktop). For phones you [build it yourself](#building-it).
+[Where it stands](#where-it-stands) says what is done and what isn't.
 
 Until December 2026 it was called Recto. If you used it under that name, see
 [how your cards come along](docs/user-guide.md#if-you-used-recto).
@@ -35,15 +37,20 @@ Until December 2026 it was called Recto. If you used it under that name, see
 ## What it does
 
 - **Study** with spaced repetition (SM-2), daily limits for new cards and reviews, and undo for nearly everything.
-- **Write cards** with a front and a back, in both directions, or as sentences with gaps to fill (cloze).
+- **Write cards** with a front and a back, in both directions, or as sentences with gaps to fill (cloze). Sort them into
+  decks and sub-decks, and tag them.
 - **Browse** all cards with search, filters and sorting, and change several at once.
 - **Statistics:** what is due in the coming days, how many cards you know well, the ones you forget most, and a
   heatmap of your reviews.
-- **Import Anki decks** (`.apkg`) with their pictures, sounds and schedules, and tables (`.csv`, `.tsv`).
-- **Export** everything as one archive, or the cards as a table. Flashdance also makes daily backups.
-- **Sync** through a WebDAV folder of your own, such as Nextcloud. There is no Flashdance account.
+- **Import Anki decks** (`.apkg`, in Anki's old and current formats) with their pictures, sounds and schedules, and
+  tables (`.csv`, `.tsv`).
+- **Export** everything as one archive, or the cards as a table. Flashdance also makes daily backups and restores them.
+- **Sync** your devices through a [WebDAV folder of your own](#sync). There is no Flashdance account.
+- **On the desktop**, study, write and browse [with the keyboard alone](docs/user-guide.md#keys). **On phones and tablets**,
+  get a daily reminder.
 
-Not everything in an Anki deck comes along: card layouts, colours and formulas don't.
+Not everything in an Anki deck comes along: card layouts, colours and formulas don't. Pictures and sounds
+come with an import; you can't add them to a card by hand yet.
 
 ## Screenshots
 
@@ -64,17 +71,30 @@ These are pictures of the running app, with made-up cards and reviews.
   <img src="docs/images/android-statistics.png" width="30%" alt="Statistics on an Android phone">
 </p>
 
-## Where it runs
+## Where it stands
+
+| Part | State |
+|---|---|
+| Decks, studying, adding, Browse, Statistics, Settings | Done, in layouts for phone, tablet and desktop |
+| Import, export, backups | Done. Of a real Anki deck with pictures and sounds, 2,163 of 2,164 notes came through. Schedules were compared with Anki's own, with simulated reviews |
+| Sync over WebDAV | Done, and tested against Nextcloud and Apache. Not yet used every day, or on a real phone |
+| A sync server for home | Written, and tested on GitHub's Linux machines. Not yet run at anyone's home |
+| Desktop packages | Released as 0.1.0, unsigned |
+| Google Drive sync | Not begun |
+| App Store and Google Play | Not begun |
+
+And by platform:
 
 | Platform | State |
 |---|---|
 | **Linux** (x64) | Used by hand as a package: studying, import, export and sync. |
 | **macOS** (M chip, Intel) | Used by hand on one Mac with an M chip. Setting up sync, restoring a backup and VoiceOver haven't been tried by hand there yet. The Intel package is only tried by GitHub's machines. |
 | **Android** (8 or later) | Used by hand on emulators of a phone, a tablet and a foldable, not yet on a real device. |
-| **iOS** (16 or later) | Used by hand on a simulated iPhone. Not tried on a real iPhone, or on an iPad. |
+| **iOS** (16 or later) | Used by hand on a simulated iPhone, sync included. Not tried on a real iPhone, or on an iPad. |
 | **Windows** (x64) | GitHub's machines install it, start it and remove it. No person has used it yet. |
 
-[`plan.md`](plan.md) lists what is open.
+Every push to `main` is tested on Linux, macOS and Windows, on an iPhone simulator and on an Android emulator.
+[`plan.md`](plan.md) lists every milestone and what is open in it.
 
 ## Installing it on a desktop
 
@@ -102,6 +122,20 @@ the newest green run under
 [Actions, CI](https://github.com/s4njee/flashdance/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess) and look for
 "Artifacts" at the bottom. You need to be signed in to GitHub, which deletes them after 90 days.
 
+## Sync
+
+Each device holds the whole collection and works offline. When they sync, changes are merged: if two devices changed
+the same card, the later change stays, and no review is ever dropped. In a simulation, a million random orders of
+events ended with every device the same and no review missing.
+
+You need a server that speaks WebDAV over `https`:
+
+- **One you have**, such as Nextcloud. [How to set it up](docs/user-guide.md#several-devices).
+- **A small one of your own**, on a Linux box at home: [`tools/sync-server`](tools/sync-server/README.md) sets up Apache
+  in a container, which Tailscale makes reachable from your devices only. It is new; its page says what has been tried.
+
+The user guide also says what to do [if the synced copy is lost](docs/user-guide.md#if-the-synced-copy-is-lost).
+
 ## Building it
 
 You need JDK 21, and the Android SDK, whose place you give as `ANDROID_HOME` or as `sdk.dir=…` in `local.properties`.
@@ -122,7 +156,8 @@ cd flashdance
 | iOS, on a Mac with Xcode | open `apps/ios/Flashdance.xcodeproj` and run it | Flashdance in the simulator |
 
 On your own iPhone it needs your Apple team and an id nobody else uses. Put both into `apps/ios/Local.xcconfig`, which
-git ignores: see `apps/ios/Flashdance.xcconfig`.
+git ignores: see `apps/ios/Flashdance.xcconfig`. With a free Apple account the app has to be installed again every seven
+days.
 
 The Mac app isn't signed with an Apple certificate. [What that means for opening it](packaging/macos/README.md).
 
@@ -141,6 +176,7 @@ sample collections and the rules of the code.
 | `apps` | The Android, iOS and desktop apps around it |
 | `design` | The artboards the interface follows, and its colours |
 | `packaging` | Packages for Linux, macOS and Windows, and what tries them |
+| `tools/sync-server` | A sync server for a Linux box at home |
 | `spikes` | Early experiments and what they measured. The app doesn't use them |
 
 ## Your data
@@ -154,6 +190,7 @@ a draft.
 
 - [User guide](docs/user-guide.md)
 - [Plan: milestones, decisions and what is open](plan.md)
+- [Syncing with a server at home: design and what comes next](backlog-sync.md)
 - [Changelog](CHANGELOG.md)
 - [Performance: goals and measurements](PERFORMANCE.md)
 - [Design notes](design/README.md)
