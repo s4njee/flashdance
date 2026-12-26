@@ -26,10 +26,10 @@
 Flashdance shows you a card, you try to remember what is on its back, and you say how well it went. Cards you know come
 back after days, then weeks, then months. Cards you forget come back in minutes.
 
-**It is compatible with [Anki](https://apps.ankiweb.net/) decks.** Anki is a widely used flashcard program that made this
-way of learning popular: it asks for each card again around the time you would forget it. People use it for languages,
-medicine and much else, and share [thousands of ready-made decks](https://ankiweb.net/shared/decks). Flashdance is a
-separate app that opens the same deck files (`.apkg`), so you can start with a shared deck or bring your own:
+**It is compatible with [Anki](https://apps.ankiweb.net/) decks.** Anki is a well-known flashcard program that works in
+this way: it asks for each card again around the time you would forget it. People use it for languages, medicine and much
+else, and share [ready-made decks](https://ankiweb.net/shared/decks). Flashdance is a separate app that opens the same
+deck files (`.apkg`), so you can start with a shared deck or bring your own:
 
 - **What comes along:** the words on your cards, pictures, sounds, tags and decks, gap (cloze) cards, and, if you like,
   your schedule and past reviews, so that you go on where you left off.
